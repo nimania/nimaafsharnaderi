@@ -494,6 +494,10 @@ TOPICS = [
     ("هنر و سرگرمی", ["عکاسی", "نقاشی و روایت‌های شخصی", "جدول و معما"]),
 ]
 topics = "".join(f'<div class="group"><p class="label">{g}</p>{opts("موضوع‌ها", items)}</div>' for g, items in TOPICS)
+SOCIALS = [("instagram", "اینستاگرام"), ("telegram", "تلگرام"), ("x", "ایکس (توییتر)"), ("youtube", "یوتیوب"), ("facebook", "فیسبوک"), ("linkedin", "لینکدین"), ("site", "وب‌سایت یا صفحهٔ دیگر")]
+# هر دو فهرست از assets/iran-cities.json (برگرفته از بستهٔ iran-cities-json، مجوز MIT)
+PROVINCES = "".join(f"<option>{p}</option>" for p in json.loads((ROOT / "assets/iran-cities.json").read_text("utf-8")))
+socials = "".join(f'<div class="field"><label class="label" for="n-{k}">{t}</label><input id="n-{k}" type="text" name="{t}" data-key="{k}" data-social dir="ltr" autocapitalize="off" spellcheck="false" maxlength="200"></div>' for k, t in SOCIALS)
 PRIVACY = ("<p>اطلاعاتتان در فهرستی خصوصی در حساب گوگل من ثبت می‌شود و روی سایت نمی‌آید.</p>" if SIGNUP else
            "<p>این صفحه چیزی را ذخیره نمی‌کند. متن درخواست در مرورگر خودتان ساخته می‌شود و خودتان آن را در تلگرام برای من می‌فرستید.</p>")
 
@@ -512,15 +516,23 @@ NAMEH = f"""<div class="wrap page">
 <p class="err" role="alert"></p></fieldset>
 <div class="field"><label class="label" for="n-other">موضوع دیگری در نظر دارید؟ <span class="hint">اختیاری</span></label><input id="n-other" type="text" name="موضوع دیگر" data-key="other_topic" maxlength="200"></div>
 <div class="field"><label class="label" for="n-mail">ایمیل</label><input id="n-mail" type="email" name="ایمیل" data-key="email" dir="ltr" autocomplete="email" maxlength="254" required></div>
-<div class="field"><label class="label" for="n-name">نام <span class="hint">اختیاری</span></label><input id="n-name" type="text" name="نام" data-key="name" autocomplete="name" maxlength="100"></div>
-<div class="field"><label class="label" for="n-social">صفحهٔ شما در شبکه‌های اجتماعی <span class="hint">اختیاری</span></label><input id="n-social" type="text" name="شبکه‌های اجتماعی" data-key="social" dir="ltr" maxlength="200"></div>
+<div class="field"><label class="label" for="n-name">نام و نام خانوادگی <span class="hint" data-optional>اختیاری</span></label><input id="n-name" type="text" name="نام" data-key="name" autocomplete="name" maxlength="100"></div>
+<fieldset><legend>صفحه‌های شما در شبکه‌های اجتماعی <span class="hint">همه اختیاری</span></legend>
+<p class="hint">نام کاربری یا لینک صفحه را بنویسید.</p>
+<div class="pair">{socials}</div></fieldset>
 <fieldset><legend>نامهٔ کاغذی</legend>
 <label class="opt"><input type="checkbox" name="نامهٔ کاغذی" value="بله" data-key="paper" data-paper><span>اگر روزی نامهٔ کاغذی فرستادید، برای من هم بفرستید.</span></label>
 <p class="hint">قولش را نمی‌دهم، اما شاید یک روز پستچی نامه‌ای از من برایتان بیاورد.</p>
-<div data-paper-fields hidden>
-<div class="field"><label class="label" for="n-addr">نشانی پستی و کد پستی <span class="hint">اختیاری</span></label><textarea id="n-addr" name="نشانی" data-key="address" rows="3" autocomplete="street-address" maxlength="500"></textarea></div>
+<div class="postal" data-paper-fields hidden><div class="pair">
+<div class="field"><label class="label" for="n-prov">استان</label><select id="n-prov" name="استان" data-key="province" data-need><option value="">انتخاب کنید</option>{PROVINCES}<option>خارج از ایران</option></select></div>
+<div class="field" data-city-list><label class="label" for="n-city">شهر</label><select id="n-city" name="شهر" data-need disabled><option value="">اول استان را انتخاب کنید</option></select></div>
+<div class="field" data-city-text hidden><label class="label" for="n-city2">نام شهر</label><input id="n-city2" type="text" name="نام شهر" data-need autocomplete="off" maxlength="80"></div>
+</div>
+<div class="field"><label class="label" for="n-addr">بقیهٔ نشانی</label><textarea id="n-addr" name="نشانی" data-key="street" data-need rows="3" autocomplete="street-address" maxlength="300" aria-describedby="n-addr-h"></textarea><p class="hint" id="n-addr-h">خیابان، کوچه، پلاک و واحد</p></div>
+<div class="pair">
+<div class="field"><label class="label" for="n-zip">کد پستی <span class="hint">اختیاری</span></label><input id="n-zip" type="text" name="کد پستی" data-key="postal_code" dir="ltr" inputmode="numeric" autocomplete="postal-code" maxlength="20"></div>
 <div class="field"><label class="label" for="n-tel">شمارهٔ تلفن <span class="hint">اختیاری، برای پستچی</span></label><input id="n-tel" type="tel" name="تلفن" data-key="phone" dir="ltr" autocomplete="tel" maxlength="30"></div>
-</div></fieldset>
+</div></div></fieldset>
 <label class="opt"><input type="checkbox" name="رضایت" value="بله" data-key="consent" required><span>موافقم نامه و اطلاعات مربوط به این موضوع‌ها برایم فرستاده شود.</span></label>
 <div class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="actions"><button class="btn dark">{"عضو می‌شوم" if SIGNUP else "آماده کردن درخواست"}</button></div>

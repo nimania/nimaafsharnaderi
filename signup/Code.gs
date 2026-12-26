@@ -1,6 +1,8 @@
 /** ثبت عضوهای «نامه» در یک Google Sheet خصوصی. راهنمای نصب: signup/README.md */
-var COLS = ['created_at', 'updated_at', 'email', 'name', 'who', 'topics', 'other_topic', 'social', 'paper', 'address', 'phone', 'consent', 'status'];
-var LIMITS = { email: 254, name: 100, who: 300, topics: 600, other_topic: 200, social: 200, paper: 5, address: 500, phone: 30 };
+var COLS = ['created_at', 'updated_at', 'email', 'name', 'who', 'topics', 'other_topic', 'social', 'paper', 'address', 'phone', 'consent', 'status',
+  'instagram', 'telegram', 'x', 'youtube', 'facebook', 'linkedin', 'site', 'province', 'city', 'street', 'postal_code']; // ستون تازه فقط به انتها اضافه شود
+var LIMITS = { email: 254, name: 100, who: 300, topics: 600, other_topic: 200, social: 800, paper: 5, address: 500, phone: 30,
+  instagram: 100, telegram: 100, x: 100, youtube: 100, facebook: 100, linkedin: 100, site: 200, province: 40, city: 80, street: 300, postal_code: 20 };
 
 /** یک بار از داخل ویرایشگر اجرا شود؛ شیت خصوصی را می‌سازد. */
 function setup() {
@@ -29,11 +31,12 @@ function doPost(e) {
     Object.keys(LIMITS).forEach(function (k) { d[k] = clean_(p[k], LIMITS[k]); });
     d.email = d.email.toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || !d.topics || p.consent !== 'yes') return json_({ ok: false, code: 'INVALID' });
-    if (d.paper !== 'yes') { d.address = ''; d.phone = ''; }
+    if (d.paper !== 'yes') ['address', 'phone', 'province', 'city', 'street', 'postal_code'].forEach(function (k) { d[k] = ''; });
     d.consent = 'yes'; d.status = 'new';
     lock.waitLock(20000);
     var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
     var sh = SpreadsheetApp.openById(id).getSheetByName('Members');
+    if (sh.getLastColumn() < COLS.length) sh.getRange(1, 1, 1, COLS.length).setValues([COLS]);
     var now = new Date().toISOString(), last = sh.getLastRow(), row = 0;
     d.created_at = now; d.updated_at = now;
     if (last > 1) {
