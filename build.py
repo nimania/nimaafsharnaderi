@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).parent
 
 def shell(path, title, desc, body, up="", schema=None, index=True):
     home = up or "./"
-    cur = ' aria-current="page"' if path == "about/" else ""
+    cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "social-responsibility/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     robots = "" if index else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
@@ -45,8 +45,9 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <li><a href="{home}#videos">ویدئوها</a></li>
 <li><a href="{home}#writing">نوشته‌ها</a></li>
 <li><a href="{home}#books">کتاب‌ها</a></li>
+<li><a href="{up}social-responsibility/"{cur["social-responsibility/"]}>مسئولیت اجتماعی</a></li>
 <li><a href="{N}/">نیما داینر</a></li>
-<li><a href="{up}about/"{cur}>دربارهٔ من</a></li>
+<li><a href="{up}about/"{cur["about/"]}>دربارهٔ من</a></li>
 <li><a href="#contact">تماس</a></li>
 </ul></nav>
 </div></header>
@@ -70,7 +71,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 """
 
 
-TAAGHCHE = "https://taaghche.com/author/%D9%86%DB%8C%D9%85%D8%A7-%D8%A7%D9%81%D8%B4%D8%A7%D8%B1%D9%86%D8%A7%D8%AF%D8%B1%DB%8C"
+FIDIBO = "https://fidibo.com/book/67054-%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B9%DA%A9%D8%B3-%D9%86%D8%A7%D8%A8"
 BOOKS = [("01", "مرجع جامع مدیریت رستوران"), ("02", "کوچک شروع کن"), ("03", "دوام بیاور"),
          ("06", "شف"), ("05", "منوی سودده")]
 books = "".join(f'<li><a href="{N}/library/{n}/"><img src="assets/book-{n}.webp" alt="کتاب {t}" width="200" height="284" loading="lazy"></a></li>' for n, t in BOOKS)
@@ -111,9 +112,21 @@ HOME = f"""<section class="hero"><div class="wrap">
 
 <section class="sec" id="books"><div class="wrap">
 <div class="head"><h2>کتاب‌ها</h2><a class="more" href="#diner">کتاب‌های رستوران‌داری</a></div>
+<div class="bookrow">
+<figure><img src="assets/ordinary-people.webp" alt="پرترهٔ مردی خندان با سربند، از کتاب آدم‌های معمولی ایران" width="803" height="1138" loading="lazy"><figcaption>سنندج، از کتاب آدم‌های معمولی ایران</figcaption></figure>
+<ul class="pieces">
+<li><p class="meta">کتاب عکس، شورآفرین، ۱۳۹۵</p><h3 class="big">آدم‌های معمولی ایران</h3><p>عکس‌هایم از زندگی روزمرهٔ آدم‌هایی که نه بازیگرند، نه سیاستمدار، نه ورزشکار؛ از تهران و سنندج تا جواهرده و بندر ترکمن.</p></li>
+<li><p class="meta">ترجمه، شورآفرین</p><h3><a href="{FIDIBO}">عکس ناب</a></h3><p>۷۱ نکته برای عکاسی، نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ.</p></li>
+<li><p class="meta">پژوهش، خانه کتاب، ۱۳۹۶</p><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><p>ناشر، کتاب‌فروش و مروج کتاب از شبکه‌های اجتماعی چه استفاده‌ای می‌توانند بکنند.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section class="sec" id="social"><div class="wrap">
+<div class="head"><h2>مسئولیت اجتماعی</h2><a class="more" href="social-responsibility/">شرح پروژه‌ها</a></div>
 <ul class="programs two">
-<li><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><p>پژوهش؛ خانه کتاب، ۱۳۹۶.</p></li>
-<li><h3><a href="{TAAGHCHE}">عکس ناب</a></h3><p>۷۱ نکته برای عکاسی؛ نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ، ترجمهٔ من.</p></li>
+<li><h3><a href="social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a></h3><p>کارگاه روزنامه‌دیواری در ۱۲ مدرسهٔ تهران، با پشتیبانی یونسکو؛ ۱۳۸۸.</p></li>
+<li><h3><a href="social-responsibility/#reading">ترویج کتاب‌خوانی</a></h3><p>پیشخوان کتاب، نشست‌های گروهی همخوان و پژوهشی دربارهٔ شبکه‌های اجتماعی.</p></li>
 </ul>
 </div></section>
 
@@ -137,8 +150,9 @@ ABOUT = f"""<div class="wrap page">
 </ul></div></section>
 
 <section><h2>کتاب‌ها</h2><div class="prose"><ul>
-<li><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><p>پژوهش؛ خانه کتاب، ۱۳۹۶.</p></li>
-<li><h3>عکس ناب</h3><p>۷۱ نکته برای عکاسی، نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ. ترجمه کرده‌ام و نسخهٔ الکترونیکی‌اش در <a href="{TAAGHCHE}">طاقچه</a> است.</p></li>
+<li><h3>آدم‌های معمولی ایران</h3><p>کتاب عکس، شورآفرین، ۱۳۹۵.</p></li>
+<li><h3>عکس ناب</h3><p>ترجمه، شورآفرین. نسخهٔ الکترونیکی در <a href="{FIDIBO}">فیدیبو</a>.</p></li>
+<li><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><p>پژوهش، خانه کتاب، ۱۳۹۶.</p></li>
 <li><h3>کتابخانهٔ نیما داینر</h3><p>مجموعهٔ کتاب‌هایم دربارهٔ رستوران‌داری، در <a href="{N}/library/">سایت نیما داینر</a>.</p></li>
 </ul></div></section>
 
@@ -156,6 +170,27 @@ ABOUT = f"""<div class="wrap page">
 </div></section>
 </div>"""
 
+SOCIAL = f"""<div class="wrap page">
+<h1>مسئولیت اجتماعی</h1>
+<p class="intro">پروژه‌هایی که در آن‌ها رسانه وسیلهٔ آموزش و مشارکت بوده است.</p>
+
+<section id="school"><h2>آموزش روزنامه‌نگاری در مدرسه</h2><div class="prose">
+<p class="meta">تهران، بهمن ۱۳۸۸. مدیر پروژه</p>
+<p>دانش‌آموزان ۱۲ مدرسهٔ دخترانه و پسرانه، از دبستان تا دبیرستان، در سه هفته یاد گرفتند خبر و گزارش بنویسند، مصاحبه کنند و روزنامه‌دیواری خودشان را دربیاورند. از هر مدرسه گروهی پنج‌نفره در کارگاه بود.</p>
+<p>اخلاق روزنامه‌نگاری، انصاف و کار گروهی هم بخشی از آموزش بود. گروه‌ها سوژه، نام روزنامه و مطلب اول را با هم انتخاب می‌کردند.</p>
+<p>طراحی و اجرا با مؤسسهٔ پندار بود، با پشتیبانی دفتر منطقه‌ای یونسکو در ایران و همکاری آموزش و پرورش. برای رابطان مدرسه‌ها هم راهنمای کارگاه نوشتیم و جلسهٔ آموزشی گذاشتیم.</p>
+</div></section>
+
+<section id="reading"><h2>ترویج کتاب‌خوانی</h2><div class="prose">
+<h3>پیشخوان کتاب</h3>
+<p>رسانه و جمعی آنلاین برای کتاب‌خوان‌های ایرانی: خبر و ویدئوی کتاب، گفت‌وگو و نظرسنجی از خواننده‌ها.</p>
+<h3>همخوان</h3>
+<p>شش هفته نشست کتاب‌خوانی گروهی در کافه‌کتاب‌های تهران، دربارهٔ کتاب‌های کارآفرینی.</p>
+<h3>پژوهش</h3>
+<p>«ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی»، که خانه کتاب در ۱۳۹۶ منتشر کرد.</p>
+</div></section>
+</div>"""
+
 person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
     "@type": "Person", "name": "نیما افشارنادری", "alternateName": "Nima Afshar Naderi", "jobTitle": ROLE,
     "url": ORIGIN + "/", "image": ORIGIN + "/assets/portrait.webp",
@@ -165,8 +200,10 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "index.html").write_text(shell("", T, "سایت شخصی نیما افشارنادری: ویدئوها، نوشته‌ها، کتاب‌ها و مشاورهٔ نیما داینر.", HOME, schema=person), "utf-8")
 (ROOT / "about").mkdir(exist_ok=True)
 (ROOT / "about/index.html").write_text(shell("about/", "دربارهٔ نیما افشارنادری", "نیما افشارنادری کیست، امروز چه می‌کند و پیش از این چه کرده است.", ABOUT, up="../"), "utf-8")
+(ROOT / "social-responsibility").mkdir(exist_ok=True)
+(ROOT / "social-responsibility/index.html").write_text(shell("social-responsibility/", "مسئولیت اجتماعی | نیما افشارنادری", "پروژه‌های اجتماعی نیما افشارنادری: آموزش روزنامه‌نگاری در مدرسه و ترویج کتاب‌خوانی.", SOCIAL, up="../"), "utf-8")
 nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url></urlset>\n', "utf-8")
