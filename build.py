@@ -44,7 +44,8 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <nav aria-label="ناوبری اصلی"><ul>
 <li><a href="{home}#videos">ویدئوها</a></li>
 <li><a href="{home}#writing">نوشته‌ها</a></li>
-<li><a href="{home}#diner">نیما داینر</a></li>
+<li><a href="{home}#books">کتاب‌ها</a></li>
+<li><a href="{N}/">نیما داینر</a></li>
 <li><a href="{up}about/"{cur}>دربارهٔ من</a></li>
 <li><a href="#contact">تماس</a></li>
 </ul></nav>
@@ -69,6 +70,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 """
 
 
+TAAGHCHE = "https://taaghche.com/author/%D9%86%DB%8C%D9%85%D8%A7-%D8%A7%D9%81%D8%B4%D8%A7%D8%B1%D9%86%D8%A7%D8%AF%D8%B1%DB%8C"
 BOOKS = [("01", "مرجع جامع مدیریت رستوران"), ("02", "کوچک شروع کن"), ("03", "دوام بیاور"),
          ("06", "شف"), ("05", "منوی سودده")]
 books = "".join(f'<li><a href="{N}/library/{n}/"><img src="assets/book-{n}.webp" alt="کتاب {t}" width="200" height="284" loading="lazy"></a></li>' for n, t in BOOKS)
@@ -107,6 +109,14 @@ HOME = f"""<section class="hero"><div class="wrap">
 </div>
 </div></section>
 
+<section class="sec" id="books"><div class="wrap">
+<div class="head"><h2>کتاب‌ها</h2><a class="more" href="#diner">کتاب‌های رستوران‌داری</a></div>
+<ul class="programs two">
+<li><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><p>پژوهش؛ خانه کتاب، ۱۳۹۶.</p></li>
+<li><h3><a href="{TAAGHCHE}">عکس ناب</a></h3><p>۷۱ نکته برای عکاسی؛ نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ، ترجمهٔ من.</p></li>
+</ul>
+</div></section>
+
 <section class="diner" id="diner"><div class="wrap">
 <div>
 <h2>نیما داینر</h2>
@@ -124,6 +134,12 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
 <li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم.</p></li>
+</ul></div></section>
+
+<section><h2>کتاب‌ها</h2><div class="prose"><ul>
+<li><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><p>پژوهش؛ خانه کتاب، ۱۳۹۶.</p></li>
+<li><h3>عکس ناب</h3><p>۷۱ نکته برای عکاسی، نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ. ترجمه کرده‌ام و نسخهٔ الکترونیکی‌اش در <a href="{TAAGHCHE}">طاقچه</a> است.</p></li>
+<li><h3>کتابخانهٔ نیما داینر</h3><p>مجموعهٔ کتاب‌هایم دربارهٔ رستوران‌داری، در <a href="{N}/library/">سایت نیما داینر</a>.</p></li>
 </ul></div></section>
 
 <section><h2>پیش از این</h2><div class="prose"><ul>
