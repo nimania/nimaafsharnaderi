@@ -214,3 +214,13 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:860px){.vfeat{grid-template-columns:1fr;gap:14px}.vgrid{grid-template-columns:repeat(2,1fr);gap:26px 18px}}
 @media(max-width:480px){.vgrid{grid-template-columns:1fr}}
 @media(max-width:480px){#videos .vgrid{grid-template-columns:repeat(2,1fr);gap:20px 14px}#videos .vgrid h4{font-size:15px}}
+[data-video] img{transition:opacity .15s}
+[data-video]:hover img{opacity:.88}
+.player{width:min(1040px,calc(100vw - 32px));max-height:none;margin:auto;padding:0;border:0;border-radius:4px;background:var(--night);color:#fff}
+.player::backdrop{background:#000c}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 190px);border:0;background:#000}
+.player .bar{padding:14px 20px 18px}
+.player h2{font-size:19px;font-weight:680;line-height:1.7}
+.player p{font-size:14px;color:#cfcfcd}
+.player .actions{margin-top:12px}
+.player button{border:0;font-family:inherit;cursor:pointer}

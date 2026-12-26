@@ -42,7 +42,7 @@ def logos(up, *names):
 
 
 def shell(path, title, desc, body, up="", schema=None, index=True):
-    script = f'\n<script src="{up}assets/site.js" defer></script>' if "data-telegram" in body or "data-filter" in body else ""
+    script = f'\n<script src="{up}assets/site.js" defer></script>' if "data-telegram" in body or "data-video" in body or "data-filter" in body else ""
     home = up or "./"
     cur = {p: ' aria-current="page"' if path.startswith(p) else "" for p in ("videos/", "writing/", "about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
@@ -146,7 +146,7 @@ def vmeta(v):
 
 
 def vcard(v, up, h="h3"):
-    return (f'<li data-k="{v["program"] or "other"}"><a href="https://www.youtube.com/watch?v={v["id"]}"><img src="{up}assets/videos/{v["id"]}.webp" alt="" width="640" height="360" loading="lazy">'
+    return (f'<li data-k="{v["program"] or "other"}"><a data-video="{v["id"]}" href="https://www.youtube.com/watch?v={v["id"]}"><img src="{up}assets/videos/{v["id"]}.webp" alt="" width="640" height="360" loading="lazy">'
             f'<{h}>{vtitle(v)}</{h}></a><p class="meta">{vmeta(v)}</p></li>')
 
 
@@ -183,7 +183,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 
 <section class="sec" id="videos"><div class="wrap">
 <div class="head"><h2>ویدئوها</h2><a class="more" href="videos/">همهٔ ویدئوها</a></div>
-<a class="vfeat" href="https://www.youtube.com/watch?v={feat_v["id"]}"><img src="assets/videos/{feat_v["id"]}.webp" alt="" width="640" height="360" loading="lazy"><span><strong>{vtitle(feat_v)}</strong><span class="note">{VCFG["featured_note"]}</span><span class="meta">{vmeta(feat_v)}</span></span></a>
+<a class="vfeat" data-video="{feat_v["id"]}" data-title="{vtitle(feat_v)}" href="https://www.youtube.com/watch?v={feat_v["id"]}"><img src="assets/videos/{feat_v["id"]}.webp" alt="" width="640" height="360" loading="lazy"><span><strong>{vtitle(feat_v)}</strong><span class="note">{VCFG["featured_note"]}</span><span class="meta">{vmeta(feat_v)}</span></span></a>
 <h3 class="sub">تازه‌ترین‌ها</h3>
 <ul class="vgrid">{"".join(vcard(v, "", "h4") for v in latest_v)}</ul>
 </div></section>
@@ -379,7 +379,7 @@ PROJECTS = f"""<div class="wrap page">
 </div></section>
 </div>"""
 
-BACK = '<p class="meta"><a href="../">پروژه‌ها</a></p>'
+BACK = '<p class="meta"><a href="../../projects/">پروژه‌ها</a></p>'
 
 RETRO = f"""<div class="wrap page">
 {BACK}
@@ -415,12 +415,14 @@ RETRO = f"""<div class="wrap page">
 
 <section><h2>اجرا</h2><div class="prose">
 <p>پیگیری ساخت و تجهیز، نوشتن روال‌های کاری و باز کردن رستوران.</p>
+<p>شعبهٔ نوشهر امروز به‌صورت خودگردان به کارش ادامه می‌دهد.</p>
 </div></section>
 
 <section><h2>همکاران</h2><div class="prose"><ul class="dots">
 <li><strong>ایده و کانسپت:</strong> نیما افشارنادری و صوفیا عبداللهی</li>
 <li><strong>سس‌های دورهٔ اول:</strong> صوفیا عبداللهی</li>
 <li><strong>طراحی:</strong> موحد شکیبا و ابراهیم گرانپایه</li>
+<li><strong>سرمایه‌گذار شعبهٔ نخست:</strong> مهدی محمدی</li>
 <li><strong>راهنمایی:</strong> عیسی بهزادی، بنیان‌گذار باروک نوشهر</li>
 </ul></div></section>
 </div>"""
