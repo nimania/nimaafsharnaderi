@@ -21,6 +21,7 @@ LOGOS = {
     "isar": "کمپین ایثار", "unesco": "یونسکو", "cheshmeh": "نشر چشمه",
     "rasht-municipality": "شهرداری رشت", "tehran-municipality": "شهرداری تهران",
     "maktab-tehran": "مکتب تهران", "cinere": "سینره",
+    "tabiat-zendeh": "طبیعت زنده", "zardband": "زردبند",
 }
 
 
@@ -153,7 +154,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <div class="duo">
 <a href="projects/#retro"><img src="assets/retro-room.webp" alt="میز و صندلی قرمز هات‌داگ رترو با جعبهٔ برند روی میز" width="1200" height="851" loading="lazy"><h3>هات‌داگ رترو</h3><p>از ایده تا اجرای یک رستوران ۱۶ صندلی در نوشهر؛ ۱۴۰۵.</p></a>
 <ul class="pieces">
-<li><h3><a href="projects/#meshki">مشکی مدیا</a></h3><p>کانال یوتیوبی دربارهٔ سریال‌های ترکی.</p></li>
+<li><h3><a href="projects/#meshki">مشکی مدیا</a></h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها.</p></li>
 <li><h3><a href="projects/#pendar">پندار</a></h3><p>سایت فرهنگی‌هنری که از ۱۳۷۹ منتشرش کردم، و مؤسسه‌ای با همین نام.</p></li>
 <li><h3><a href="projects/#pishkhan">پیشخوان کتاب</a></h3><p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک و سه فروشگاه در رشت، تهران و کرمان.</p></li>
 <li><h3><a href="projects/#badbadak">بادبادک</a></h3><p>برنامهٔ ویدئویی سبک زندگی برای جوان‌ها؛ ۱۳۹۰.</p></li>
@@ -187,7 +188,7 @@ ABOUT = f"""<div class="wrap page">
 <section><h2>امروز</h2><div class="prose"><ul>
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
-<li><h3>مشکی مدیا</h3><p>کانال یوتیوبی دربارهٔ سریال‌های ترکی. <a href="../projects/#meshki">شرح</a></p></li>
+<li><h3>مشکی مدیا</h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها. <a href="../projects/#meshki">شرح</a></p></li>
 <li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. روی دورهٔ تازهٔ مجلهٔ پیام جدول هم کار می‌کنم.</p>{logos("../", "payam-ma", "payam-jadval")}</li>
 </ul></div></section>
 
@@ -205,6 +206,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/#pishkhan">شرح</a></p></li>
 <li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/#badbadak">شرح</a></p></li>
+<li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره و زردبند.</p></li>
 <li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/#graffiti">شرح</a></p></li>
 <li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p>{logos("../", "cheshmeh")}</li>
 </ul></div></section>
@@ -236,7 +238,11 @@ PROJECTS = f"""<div class="wrap page">
 
 <section id="meshki"><h2>مشکی مدیا</h2><div class="prose">
 {logos("../", "meshki-media")}
-<p>کانال یوتیوبی دربارهٔ سریال‌های ترکی. در «پاورقی»ها داستان هر قسمت به فارسی تعریف می‌شود.</p>
+<p>کانال یوتیوبی دربارهٔ سریال‌های ترکی، با دو بخش:</p>
+<ul class="dots">
+<li>ری‌کپ و پاورقی: داستان هر قسمت به فارسی تعریف می‌شود.</li>
+<li>ارزیابی و تحلیل: ریتینگ روزانهٔ سریال‌ها چه می‌گوید و کدام سریال بالا یا پایین رفته است.</li>
+</ul>
 <p><a href="https://www.youtube.com/@meshkimedia">مشکی مدیا در یوتیوب</a></p>
 </div></section>
 
@@ -271,18 +277,27 @@ PROJECTS = f"""<div class="wrap page">
 <p class="meta">۱۳۹۰</p>
 <p>برنامه‌ای ویدئویی دربارهٔ سبک زندگی، با محوریت جوان‌ها: از معرفی پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز.</p>
 <p>برنامه را با مهران افشارنادری می‌ساختم. مجری‌هایش مهرنوش گرگانی و مهران افشارنادری بودند.</p>
-<p>بعدها وب‌سایت بادبادک با همکاری شرکت سینره کار کرد. سایت امروز فعال نیست.</p>
+<p>بعدها وب‌سایت بادبادک با همکاری سینره، برند شرکت طبیعت زنده، کار کرد. سایت امروز فعال نیست.</p>
+</div></section>
+
+<section id="consulting"><h2>مشاورهٔ شبکه‌های اجتماعی</h2><div class="prose">
+{logos("../", "tabiat-zendeh", "cinere", "zardband")}
+<p>مشاور شبکه‌های اجتماعی شرکت طبیعت زنده بودم، برای برندهایی مثل سینره و زردبند.</p>
 </div></section>
 
 <section id="graffiti"><h2>گرافیتی‌ها</h2><div class="prose">
 {logos("../", "graffiti")}
 <p class="meta">تهران، ۱۳۸۵ و ۱۳۸۶. عکاسی</p>
 <p>عکس‌هایم از نوشته‌ها و نقاشی‌های روی دیوارهای تهران: اسم‌ها، امضاها و صورت‌هایی که آدم‌ها با اسپری و ماژیک در شهر جا گذاشته بودند.</p>
-<p>در نمایشگاه گروهی «گرافیتی ایرانی» در گالری مهروا هم شرکت کردم؛ تهران، ۲۰۰۸.</p>
+<p>یکی از شرکت‌کنندگان نمایشگاه گروهی «گرافیتی ایرانی» در گالری مهروای تهران بودم؛ ۲۰۰۸، به مدیریت محسن رسول‌اف.</p>
 <ul class="shots">
+<li class="wide"><img src="../assets/graffiti-eye.webp" alt="پیکری زرد و آبی که چشمی بزرگ در دست دارد، کنار نوشته‌ای سبز" width="1000" height="665" loading="lazy"></li>
 <li><img src="../assets/graffiti-elina.webp" alt="نام Elina با اسپری نارنجی روی دیوار بتنی" width="1000" height="750" loading="lazy"></li>
 <li><img src="../assets/graffiti-telesm.webp" alt="نوشته‌هایی با ماژیک و اسپری روی جعبهٔ فلزی کنار پیاده‌رو" width="1000" height="750" loading="lazy"></li>
 <li class="wide"><img src="../assets/graffiti-face.webp" alt="طرح سادهٔ صورتی عینکی با اسپری سیاه روی دیوار" width="1200" height="920" loading="lazy"></li>
+<li><img src="../assets/graffiti-nima.webp" alt="نام Nima با حروف سفید روی دیوار قرمز و آبی" width="750" height="1125" loading="lazy"></li>
+<li><img src="../assets/graffiti-amir.webp" alt="نام Amir با حروف قرمز و سیاه روی دیوار" width="750" height="1125" loading="lazy"></li>
+<li class="wide"><img src="../assets/graffiti-bulb.webp" alt="برچسب لامپی با دو چشم روی زمینهٔ نارنجی" width="750" height="500" loading="lazy"></li>
 </ul>
 </div></section>
 </div>"""
