@@ -38,8 +38,9 @@ def logos(up, *names):
 
 
 def shell(path, title, desc, body, up="", schema=None, index=True):
+    script = f'\n<script src="{up}assets/site.js" defer></script>' if "data-telegram" in body else ""
     home = up or "./"
-    cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "projects/", "social-responsibility/")}
+    cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     robots = "" if index and not DRAFT else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
@@ -72,8 +73,10 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <li><a href="{home}#writing">نوشته‌ها</a></li>
 <li><a href="{home}#books">کتاب‌ها</a></li>
 <li><a href="{up}projects/"{cur["projects/"]}>پروژه‌ها</a></li>
+<li><a href="{up}jadval/"{cur["jadval/"]}>جدول</a></li>
 <li><a href="{up}social-responsibility/"{cur["social-responsibility/"]}>مسئولیت اجتماعی</a></li>
 <li><a href="{N}/">نیما داینر</a></li>
+<li><a href="{up}nameh/"{cur["nameh/"]}>نامه</a></li>
 <li><a href="{up}about/"{cur["about/"]}>دربارهٔ من</a></li>
 <li><a href="#contact">تماس</a></li>
 </ul></nav>
@@ -92,7 +95,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <li><a href="https://x.com/nimania">ایکس</a></li>
 <li><a href="{N}/photography/">عکاسی</a></li>
 </ul>
-</div></footer>
+</div></footer>{script}
 </body>
 </html>
 """
@@ -165,6 +168,13 @@ HOME = f"""<section class="hero"><div class="wrap">
 </div>
 </div></section>
 
+<section class="sec" id="more"><div class="wrap">
+<ul class="programs two">
+<li><h3><a href="jadval/">جدول و سرگرمی</a></h3><p>طراحی جدول برای روزنامه، کافه، رستوران و سازمان؛ با یک جدول کوچک که همان‌جا حل می‌شود.</p></li>
+<li><h3><a href="nameh/">نامه</a></h3><p>ماهی یک نامه از من، دربارهٔ موضوع‌هایی که خودتان انتخاب می‌کنید.</p></li>
+</ul>
+</div></section>
+
 <section class="sec" id="social"><div class="wrap">
 <div class="head"><h2>مسئولیت اجتماعی</h2><a class="more" href="social-responsibility/">شرح پروژه‌ها</a></div>
 <ul class="programs">
@@ -191,7 +201,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
 <li><h3>مشکی مدیا</h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها. <a href="../projects/#meshki">شرح</a></p></li>
-<li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. روی دورهٔ تازهٔ مجلهٔ پیام جدول هم کار می‌کنم.</p>{logos("../", "payam-ma", "payam-jadval")}</li>
+<li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. روی دورهٔ تازهٔ مجلهٔ پیام جدول هم کار می‌کنم. <a href="../jadval/">نمونه و سفارش</a></p>{logos("../", "payam-ma", "payam-jadval")}</li>
 </ul></div></section>
 
 <section><h2>کتاب‌ها</h2><div class="prose"><ul>
@@ -378,6 +388,145 @@ REPORT = f"""<div class="wrap page">
 {(ROOT / "report-2010.html").read_text("utf-8")}
 </div>"""
 
+PJ = "https://nimania.github.io/payamejadval/"
+RESULT = f"""<div class="result" hidden>
+<label class="label" for="ID">متن آماده است</label>
+<textarea id="ID" rows="7" readonly></textarea>
+<div class="actions"><button type="button" class="btn dark" data-copy>کپی متن</button><a class="btn" href="{TG}" target="_blank" rel="noopener">باز کردن تلگرام</a></div>
+<p class="hint" role="status"></p>
+</div>"""
+
+
+def opts(name, items, kind="checkbox"):
+    return "".join(f'<label class="opt"><input type="{kind}" name="{name}" value="{v}"><span>{v}</span></label>' for v in items)
+
+
+across = ["نجیبِ چهارنعل", "قفل بی آن باز نمی‌شود", "درخشان", "سرباز و وزیرِ شطرنج", "نیمهٔ روشن شبانه‌روز"]
+down = ["خرما به زبان عربی", "پیچیده در سکنجبین", "رشته‌کوهی که دماوند دارد", "رنگ خانه‌های بستهٔ همین جدول", "تن"]
+clue = lambda items: "".join(f"<li>{'۱۲۳۴۵'[i]}. {c}</li>" for i, c in enumerate(items))
+
+JADVAL = f"""<div class="wrap page">
+<h1>جدول و سرگرمی</h1>
+<p class="intro">جدول کلمات متقاطع، سودوکو و سرگرمی فارسی طراحی می‌کنم؛ برای روزنامه و مجله، و برای کسب‌وکاری که می‌خواهد مشتری‌اش چند دقیقه سرگرم شود.</p>
+<div class="actions"><a class="btn dark" href="#order">سفارش جدول</a><a class="btn line" href="#play">حل جدول</a></div>
+
+<section id="work"><h2>نمونه‌کارها</h2><div class="prose">
+{logos("../", "payam-ma", "payam-jadval")}
+<h3>جدول روزانهٔ پیام ما</h3>
+<p>شنبه تا چهارشنبه در روزنامهٔ پیام ما، با چاشنی محیط زیست و توسعهٔ پایدار. پاسخ‌نامه در شمارهٔ بعد چاپ می‌شود.</p>
+<p><a href="https://payamema.ir/%d8%ac%d8%af%d9%88%d9%84-%d8%a7%d9%85%d8%b1%d9%88%d8%b2/">جدول امروز</a>، <a href="https://payamema.ir/jadval/">آرشیو جدول‌ها</a></p>
+<h3>پیام جدول</h3>
+<p>ماهنامهٔ جدول و سرگرمی، وابسته به پیام ما. شمارهٔ اول دورهٔ تازه: دی ۱۴۰۵.</p>
+<p><a href="https://www.instagram.com/payamejadval">اینستاگرام پیام جدول</a></p>
+</div></section>
+
+<section id="play"><h2>حل جدول</h2><div class="prose">
+<h3>جدول کوچک</h3>
+<div class="mini" data-mini="##اسب|#کلید|تابان|مهره#|روز##">
+<div class="mini-wrap">
+<div><div class="mini-grid" role="group" aria-label="جدول پنج در پنج"></div>
+<div class="actions"><button type="button" class="btn dark" data-check>بررسی</button><button type="button" class="btn line" data-show>پاسخ</button><button type="button" class="btn line" data-clear>پاک کردن</button></div>
+<p role="status"></p></div>
+<div><h3>افقی</h3><ul class="clues">{clue(across)}</ul><h3>عمودی</h3><ul class="clues">{clue(down)}</ul></div>
+</div>
+<noscript><p>برای حل آنلاین، جاوااسکریپت مرورگر باید روشن باشد.</p></noscript>
+</div>
+<h3>بازی‌های بیشتر</h3>
+<ul class="shops">
+<li><a href="{PJ}?type=sudoku">سودوکوی روزانه در سه سطح</a></li>
+<li><a href="{PJ}kalamechin.html">کلمه‌چین</a></li>
+<li><a href="{PJ}kids.html">جدول کودک</a></li>
+<li><a href="{PJ}">همهٔ بازی‌ها در سایت پیام جدول</a></li>
+</ul>
+</div></section>
+
+<section id="types"><h2>انواع جدول</h2><div class="prose">
+<ul class="dots">
+<li><strong>متقاطع:</strong> از ۵ در ۵ تا ۱۵ در ۱۵، با موضوع دلخواه.</li>
+<li><strong>شرح در متن:</strong> سؤال‌ها داخل خانه‌های جدول‌اند.</li>
+<li><strong>سودوکو:</strong> ۶ در ۶ و ۹ در ۹.</li>
+<li><strong>ابجد و آشفته:</strong> برای مجله و ویژه‌نامه.</li>
+<li><strong>جدول کودک:</strong> با واژه‌های ساده.</li>
+</ul>
+<ul class="shots"><li><img src="../assets/jadval-sudoku.webp" alt="نمونهٔ سودوکوی شش در شش با لوگوی پیام جدول" width="900" height="1125" loading="lazy"></li></ul>
+</div></section>
+
+<section id="offers"><h2>برای کسب‌وکارها</h2><div class="prose">
+<ul class="offers">
+<li><h3>رستوران و کافه</h3><p>جدول روی زیربشقابی یا پشت منو، با واژه‌های غذا، قهوه و خود شما.</p></li>
+<li><h3>روزنامه، مجله و سایت</h3><p>جدول روزانه، هفتگی یا ماهانه با پاسخ‌نامه؛ برای چاپ یا حل آنلاین.</p></li>
+<li><h3>برند و سازمان</h3><p>جدول اختصاصی برای تقویم، بسته‌بندی، مناسبت یا نشریهٔ داخلی.</p></li>
+<li><h3>همایش و آموزش</h3><p>جدول با واژه‌ها و مفهوم‌های همان موضوع.</p></li>
+<li><h3>شبکه‌های اجتماعی</h3><p>جدول کوچک و سودوکو در قالب تصویر آمادهٔ انتشار.</p></li>
+</ul>
+</div></section>
+
+<section id="order"><h2>سفارش جدول</h2><div class="prose">
+<p>این چند مورد را پر کنید و در تلگرام برایم بفرستید. قیمت و زمان تحویل را بعد از دیدن سفارش می‌گویم.</p>
+<form class="form" data-telegram data-title="سفارش جدول">
+<div class="field"><label class="label" for="o-who">نام و کسب‌وکار</label><input id="o-who" type="text" name="نام و کسب‌وکار" required></div>
+<div class="field"><label class="label" for="o-type">نوع جدول</label><select id="o-type" name="نوع جدول"><option>متقاطع</option><option>شرح در متن</option><option>سودوکو</option><option>ابجد</option><option>آشفته</option><option>جدول کودک</option><option>هنوز نمی‌دانم</option></select></div>
+<div class="field"><label class="label" for="o-topic">موضوع <span class="hint">اختیاری</span></label><input id="o-topic" type="text" name="موضوع"></div>
+<div class="field"><label class="label" for="o-count">تعداد یا دورهٔ انتشار</label><input id="o-count" type="text" name="تعداد" required></div>
+<fieldset><legend>کجا استفاده می‌شود؟</legend>{opts("کاربرد", ["چاپ", "سایت", "شبکه‌های اجتماعی"])}</fieldset>
+<div class="field"><label class="label" for="o-when">تا چه تاریخی لازم دارید؟ <span class="hint">اختیاری</span></label><input id="o-when" type="text" name="زمان"></div>
+<div class="actions"><button class="btn dark">آماده کردن متن سفارش</button></div>
+{RESULT.replace("ID", "o-out")}
+</form>
+</div></section>
+</div>"""
+
+NAMEH = f"""<div class="wrap page">
+<h1>نامه</h1>
+<p class="intro">ماهی یک نامه برایتان می‌نویسم: یک یادداشت کوتاه، چند خط دربارهٔ موضوعی که خودتان انتخاب کرده‌اید، و یک معما.</p>
+<div class="actions"><a class="btn dark" href="#join">می‌خواهم نامه بگیرم</a></div>
+
+<section id="what"><h2>نامه چیست؟</h2><div class="prose">
+<p>نوشته‌ای است از من به شما، نه از یک رسانه به مخاطبانش. چیزی را می‌نویسم که در ویدئو جا نمی‌شود: فکری که هنوز کامل نیست، آدمی که از او یاد گرفته‌ام، یا پرسشی که جوابش را ندارم.</p>
+<h3>در هر نامه</h3>
+<ul class="dots">
+<li>یک یادداشت، حدود سیصد کلمه.</li>
+<li>یکی دو تکهٔ کوتاه از موضوع‌هایی که انتخاب کرده‌اید.</li>
+<li>یک معمای کوچک که پاسخش در نامهٔ بعد می‌آید.</li>
+<li>یک پرسش از شما. جواب بدهید؛ خودم می‌خوانم.</li>
+</ul>
+</div></section>
+
+<section id="difference"><h2>چه فرقی با خبرنامه دارد؟</h2><div class="prose">
+<ul class="dots">
+<li>خبرنامه خبر کارهای تازه را می‌دهد. نامه خودش نوشته‌ای تازه است و اول به دست شما می‌رسد.</li>
+<li>خبرنامه برای همه یکی است. بخشی از نامه به انتخاب شما بستگی دارد.</li>
+<li>خبرنامه یک‌طرفه است. نامه جواب هم دارد.</li>
+<li>ماهی یکی است، نه هر روز.</li>
+</ul>
+</div></section>
+
+<section id="join"><h2>نامه بگیرید</h2><div class="prose">
+<form class="form" data-telegram data-title="می‌خواهم نامه بگیرم">
+<fieldset data-min-one><legend>دربارهٔ چه چیزهایی برایتان بنویسم؟</legend>
+{opts("علاقه‌مندی‌ها", ["تحلیل رفتار و تصمیم", "جان کلام و کتاب", "رستوران و کافه", "جدول و سرگرمی", "عکس، نقاشی و روایت‌های شخصی"])}
+<p class="err" role="alert"></p></fieldset>
+<div class="field"><label class="label" for="n-mail">ایمیل</label><input id="n-mail" type="email" name="ایمیل" dir="ltr" autocomplete="email" required></div>
+<div class="field"><label class="label" for="n-name">نام <span class="hint">اختیاری</span></label><input id="n-name" type="text" name="نام" autocomplete="name"></div>
+<div class="field"><label class="label" for="n-social">صفحهٔ شما در شبکه‌های اجتماعی <span class="hint">اختیاری</span></label><input id="n-social" type="text" name="شبکه‌های اجتماعی" dir="ltr"></div>
+<fieldset><legend>نامهٔ کاغذی</legend>
+<label class="opt"><input type="checkbox" name="نامهٔ کاغذی" value="بله" data-paper><span>اگر روزی نامهٔ کاغذی فرستادم، برای من هم بفرست.</span></label>
+<p class="hint">قولش را نمی‌دهم، اما شاید یک روز پستچی نامه‌ای از من برایتان بیاورد.</p>
+<div data-paper-fields hidden>
+<div class="field"><label class="label" for="n-addr">نشانی پستی و کد پستی <span class="hint">اختیاری</span></label><textarea id="n-addr" name="نشانی" rows="3" autocomplete="street-address"></textarea></div>
+<div class="field"><label class="label" for="n-tel">شمارهٔ تلفن <span class="hint">اختیاری، برای پستچی</span></label><input id="n-tel" type="tel" name="تلفن" dir="ltr" autocomplete="tel"></div>
+</div></fieldset>
+<div class="actions"><button class="btn dark">آماده کردن درخواست</button></div>
+{RESULT.replace("ID", "n-out")}
+</form>
+</div></section>
+
+<section id="privacy"><h2>اطلاعات شما</h2><div class="prose">
+<p>این صفحه چیزی را ذخیره نمی‌کند. متن درخواست در مرورگر خودتان ساخته می‌شود و خودتان آن را در تلگرام برای من می‌فرستید.</p>
+<p>اطلاعاتتان را فقط برای فرستادن نامه استفاده می‌کنم و به کسی نمی‌دهم. هر وقت نخواستید، در تلگرام بنویسید تا پاکشان کنم.</p>
+</div></section>
+</div>"""
+
 person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
     "@type": "Person", "name": "نیما افشارنادری", "alternateName": "Nima Afshar Naderi", "jobTitle": ROLE,
     "url": ORIGIN + "/", "image": ORIGIN + "/assets/portrait.webp",
@@ -393,8 +542,12 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "social-responsibility/index.html").write_text(shell("social-responsibility/", "مسئولیت اجتماعی | نیما افشارنادری", "پروژه‌های اجتماعی نیما افشارنادری: همکاری با یونسکو در آموزش روزنامه‌نگاری، کمپین ایثار و ترویج کتاب‌خوانی.", SOCIAL, up="../"), "utf-8")
 (ROOT / "social-responsibility/report-2010").mkdir(exist_ok=True)
 (ROOT / "social-responsibility/report-2010/index.html").write_text(shell("social-responsibility/report-2010/", "گزارش کارگاه روزنامه‌دیواری، ۱۳۸۸ | نیما افشارنادری", "متن کامل گزارش پروژهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، با همکاری یونسکو، مارس ۲۰۱۰.", REPORT, up="../../"), "utf-8")
+(ROOT / "jadval").mkdir(exist_ok=True)
+(ROOT / "jadval/index.html").write_text(shell("jadval/", "جدول و سرگرمی؛ نمونه و سفارش | نیما افشارنادری", "طراحی جدول کلمات متقاطع، سودوکو و سرگرمی فارسی برای روزنامه، رستوران، کافه و سازمان؛ نمونه‌کار، حل آنلاین و سفارش.", JADVAL, up="../"), "utf-8")
+(ROOT / "nameh").mkdir(exist_ok=True)
+(ROOT / "nameh/index.html").write_text(shell("nameh/", "نامه | نیما افشارنادری", "ماهی یک نامه از نیما افشارنادری: یک یادداشت کوتاه، موضوع‌هایی که خودتان انتخاب می‌کنید و یک معما.", NAMEH, up="../"), "utf-8")
 nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
