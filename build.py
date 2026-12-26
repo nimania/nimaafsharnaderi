@@ -90,6 +90,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <div class="actions"><a class="btn" href="{TG}">پیام در تلگرام</a></div>
 <ul class="links">
 <li><a href="{YT}">یوتیوب</a></li>
+<li><a href="https://shows.acast.com/audio-novel">پادکست</a></li>
 <li><a href="https://t.me/thenimaafsharnaderi">کانال تلگرام</a></li>
 <li><a href="https://www.instagram.com/nima.afsharnaderi">اینستاگرام</a></li>
 <li><a href="https://x.com/nimania">ایکس</a></li>
@@ -159,9 +160,10 @@ HOME = f"""<section class="hero"><div class="wrap">
 <a href="projects/#retro"><img src="assets/retro-room.webp" alt="میز و صندلی قرمز هات‌داگ رترو با جعبهٔ برند روی میز" width="1200" height="851" loading="lazy"><h3>هات‌داگ رترو</h3><p>از ایده تا اجرای یک رستوران ۱۶ صندلی در نوشهر؛ ۱۴۰۵.</p></a>
 <ul class="pieces">
 <li><h3><a href="projects/#meshki">مشکی مدیا</a></h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها.</p></li>
-<li><h3><a href="projects/#pendar">پندار</a></h3><p>سایت فرهنگی‌هنری که از ۱۳۷۹ منتشرش کردم، و مؤسسه‌ای با همین نام.</p></li>
+<li><h3><a href="projects/#pendar">پندار</a></h3><p>سایت فرهنگی‌هنری از ۱۳۷۹، از نخستین پادکست‌های فارسی، و مؤسسه‌ای با همین نام.</p></li>
 <li><h3><a href="projects/#pishkhan">پیشخوان کتاب</a></h3><p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک و سه فروشگاه در رشت، تهران و کرمان.</p></li>
 <li><h3><a href="projects/#badbadak">بادبادک</a></h3><p>برنامهٔ ویدئویی سبک زندگی برای جوان‌ها؛ ۱۳۹۰.</p></li>
+<li><h3><a href="projects/#documentary">مستندسازی</a></h3><p>مستند عبدالرحیم جعفری، و «کی می‌رسد باران؟» دربارهٔ نیما یوشیج.</p></li>
 <li><h3><a href="projects/#painting">نقاشی و طراحی</a></h3><p>چهره‌هایی از شاعرها، نویسنده‌ها و آدم‌های تاریخ معاصر.</p></li>
 <li><h3><a href="projects/#graffiti">گرافیتی‌ها</a></h3><p>عکس‌هایم از دیوارنوشته‌های تهران؛ ۱۳۸۵ و ۱۳۸۶.</p></li>
 </ul>
@@ -198,7 +200,7 @@ ABOUT = f"""<div class="wrap page">
 <p class="intro">نیما افشارنادری هستم، {ROLE}. موضوع کارم از سیاست و رسانه تا فرهنگ و رستوران عوض می‌شود، اما پرسشم معمولاً یکی است: چه انگیزه‌ها و محدودیت‌هایی این اتفاق را ساخته‌اند؟</p>
 
 <section><h2>امروز</h2><div class="prose"><ul>
-<li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم.</p></li>
+<li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم. نسخهٔ صوتی‌شان در <a href="https://shows.acast.com/audio-novel">پادکست</a> هست.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
 <li><h3>مشکی مدیا</h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها. <a href="../projects/#meshki">شرح</a></p></li>
 <li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. روی دورهٔ تازهٔ مجلهٔ پیام جدول هم کار می‌کنم. <a href="../jadval/">نمونه و سفارش</a></p>{logos("../", "payam-ma", "payam-jadval")}</li>
@@ -213,6 +215,8 @@ ABOUT = f"""<div class="wrap page">
 
 <section><h2>پیش از این</h2><div class="prose"><ul>
 <li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="../projects/#pendar">شرح</a></p></li>
+<li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="../projects/#podcast">شرح</a></p></li>
+<li><h3>وبلاگ‌نویسی</h3><p>از نخستین وبلاگ‌نویسان فارسی بودم.</p></li>
 <li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="../social-responsibility/#school">شرح و مدارک</a></p></li>
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
@@ -235,6 +239,7 @@ ABOUT = f"""<div class="wrap page">
 MAP = (ROOT / "map-iran.svg.html").read_text("utf-8")
 PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
+<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
 
 <section id="retro"><h2>هات‌داگ رترو</h2><div class="prose">
 {logos("../", "retro")}
@@ -267,6 +272,9 @@ PROJECTS = f"""<div class="wrap page">
 <h3>سایت پندار (پندارنت)</h3>
 <p>سایتی فرهنگی‌هنری دربارهٔ ادبیات، موسیقی، سینما و نمایش و هنرهای تجسمی، از سال‌های اول وب فارسی. در طرح «پندار ۸۳» بخش‌های زندگی و فناوری اطلاعات هم به آن اضافه شد و قرار شد هر مطلب بتواند عکس، صدا، فیلم و نظر خواننده داشته باشد.</p>
 <p>گفت‌وگوی دویچه‌وله با من دربارهٔ پندار، ۱۳۸۶: <a href="https://x.com/nimania/status/1763472676708921766">«توقف فعالیت سایت فرهنگی پندار»</a>.</p>
+<h3 id="podcast">پادکست پندار</h3>
+<p>از ۱۳۸۴، از نخستین پادکست‌های فارسی. تهیه‌کننده‌اش بودم. علاء محسنی در اپیزودهایی از نمایش‌های روی صحنهٔ تهران می‌گفت و یارعلی پورمقدم، نویسنده و صاحب کافه شوکا، داستان‌هایش را با صدای خودش می‌خواند.</p>
+<p><a href="https://weblog.hamidreza.com/archives/theatre/3918.php">نوشتهٔ وبلاگ حمیدرضا دربارهٔ اپیزودهای تئاتر، شهریور ۱۳۸۴</a></p>
 <h3>مؤسسهٔ فرهنگی هنری پندار</h3>
 <p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="#pishkhan">پیشخوان کتاب</a>، <a href="../social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
 <h3>شب ادبیات افغانستان</h3>
@@ -530,14 +538,14 @@ NAMEH = f"""<div class="wrap page">
 person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
     "@type": "Person", "name": "نیما افشارنادری", "alternateName": "Nima Afshar Naderi", "jobTitle": ROLE,
     "url": ORIGIN + "/", "image": ORIGIN + "/assets/portrait.webp",
-    "sameAs": [YT, "https://www.instagram.com/nima.afsharnaderi", "https://x.com/nimania", "https://t.me/thenimaafsharnaderi", N + "/"]}}
+    "sameAs": [YT, "https://www.instagram.com/nima.afsharnaderi", "https://x.com/nimania", "https://t.me/thenimaafsharnaderi", "https://shows.acast.com/audio-novel", N + "/"]}}
 
 T = f"نیما افشارنادری | {ROLE}"
-(ROOT / "index.html").write_text(shell("", T, "سایت شخصی نیما افشارنادری: ویدئوها، نوشته‌ها، کتاب‌ها و مشاورهٔ نیما داینر.", HOME, schema=person), "utf-8")
+(ROOT / "index.html").write_text(shell("", T, "سایت شخصی نیما افشارنادری: ویدئوها، نوشته‌ها، کتاب‌ها، پروژه‌ها، جدول و مشاورهٔ نیما داینر.", HOME, schema=person), "utf-8")
 (ROOT / "about").mkdir(exist_ok=True)
 (ROOT / "about/index.html").write_text(shell("about/", "دربارهٔ نیما افشارنادری", "نیما افشارنادری کیست، امروز چه می‌کند و پیش از این چه کرده است.", ABOUT, up="../"), "utf-8")
 (ROOT / "projects").mkdir(exist_ok=True)
-(ROOT / "projects/index.html").write_text(shell("projects/", "پروژه‌ها | نیما افشارنادری", "پروژه‌های نیما افشارنادری: هات‌داگ رترو از ایده تا اجرا، مشکی مدیا، گرافیتی‌ها، پندار، پیشخوان کتاب و بادبادک.", PROJECTS, up="../"), "utf-8")
+(ROOT / "projects/index.html").write_text(shell("projects/", "پروژه‌ها | نیما افشارنادری", "پروژه‌های نیما افشارنادری: هات‌داگ رترو، مشکی مدیا، پندار، پیشخوان کتاب، بادبادک، مستندسازی، نقاشی و عکس گرافیتی.", PROJECTS, up="../"), "utf-8")
 (ROOT / "social-responsibility").mkdir(exist_ok=True)
 (ROOT / "social-responsibility/index.html").write_text(shell("social-responsibility/", "مسئولیت اجتماعی | نیما افشارنادری", "پروژه‌های اجتماعی نیما افشارنادری: همکاری با یونسکو در آموزش روزنامه‌نگاری، کمپین ایثار و ترویج کتاب‌خوانی.", SOCIAL, up="../"), "utf-8")
 (ROOT / "social-responsibility/report-2010").mkdir(exist_ok=True)
