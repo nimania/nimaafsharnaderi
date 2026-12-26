@@ -1,0 +1,13 @@
+{
+  "channel": "UCYDOVO7EpX3QNEf9Ddk1-AQ",
+  "featured": "gvuXZt9CX34",
+  "keep": 240,
+  "programs": [
+    {"key": "barayand", "name": "برآیند", "about": "دیدگاه‌ها، شواهد و پرسش‌های رقیب کنار هم، تا معلوم شود از جمع آن‌ها چه برمی‌آید."},
+    {"key": "jan-e-majara", "name": "جان ماجرا", "playlist": "PLQUSUAMKIdM8", "about": "پشت یک خبر: چه تغییر کرده، سندش چیست و چه چیز هنوز روشن نیست."},
+    {"key": "jan-kalam", "name": "جان کلام", "playlist": "PL7LmGD9xOFR6qdn-5KaO6pkU4REpsJ5m9", "about": "روایت فشرده و وفادار از یک گفت‌وگو یا سخنرانی. نقل یک دیدگاه به معنی تأیید آن نیست."},
+    {"key": "karnameh", "name": "کارنامه", "playlist": "PLCoJwuTMWExc", "about": "وقتی موعد یک ادعا می‌رسد، سراغش می‌رویم و می‌سنجیم."},
+    {"key": "damasanj", "name": "دماسنج", "playlist": "PLfSijGhI3IqU", "about": ""},
+    {"key": "nokteha", "name": "نکته‌های نیما", "playlist": "PLIRYFVdD8mWY", "about": ""}
+  ]
+}
