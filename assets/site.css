@@ -135,3 +135,4 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 
 .withcover{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:start}
 .withcover img{width:104px;height:auto;border-radius:2px;box-shadow:0 6px 16px #5a45003d}
+.prose .dots+p,.prose .shops+h3{margin-top:18px}
