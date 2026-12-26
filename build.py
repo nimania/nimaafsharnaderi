@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""سازندهٔ سایت. متن‌ها همین‌جا هستند؛ پس از تغییر: python3 build.py
+برای اتصال دامنهٔ تازه فقط ORIGIN را عوض کنید (همهٔ لینک‌های داخلی نسبی‌اند)."""
+import json, pathlib
+
+ORIGIN = "https://nimania.github.io/nimaafsharnaderi"
+YT = "https://www.youtube.com/@nimaafsharnaderi"
+N = "https://nimania.net"
+TG = "https://t.me/nimaafsharnaderi"
+ROLE = "روزنامه‌نگار و تحلیلگر رفتار و استراتژی"
+ROOT = pathlib.Path(__file__).parent
+
+
+def shell(path, title, desc, body, up="", schema=None, index=True):
+    home = up or "./"
+    cur = ' aria-current="page"' if path == "about/" else ""
+    ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
+    robots = "" if index else '<meta name="robots" content="noindex">'
+    return f"""<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">{robots}
+<link rel="canonical" href="{ORIGIN}/{path}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{ORIGIN}/{path}">
+<meta property="og:image" content="{ORIGIN}/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{up}assets/Estedad.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}assets/site.css">
+{ld}
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="top"><div class="wrap">
+<a class="name" href="{home}">نیما افشارنادری</a>
+<nav aria-label="ناوبری اصلی"><ul>
+<li><a href="{home}#videos">ویدئوها</a></li>
+<li><a href="{home}#writing">نوشته‌ها</a></li>
+<li><a href="{home}#diner">نیما داینر</a></li>
+<li><a href="{up}about/"{cur}>دربارهٔ من</a></li>
+<li><a href="#contact">تماس</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+<h2>تماس</h2>
+<p>برای همکاری، گفت‌وگو و سفارش کتاب یا مشاوره، در تلگرام پیام بدهید.</p>
+<div class="actions"><a class="btn" href="{TG}">پیام در تلگرام</a></div>
+<ul class="links">
+<li><a href="{YT}">یوتیوب</a></li>
+<li><a href="https://t.me/thenimaafsharnaderi">کانال تلگرام</a></li>
+<li><a href="https://www.instagram.com/nima.afsharnaderi">اینستاگرام</a></li>
+<li><a href="https://x.com/nimania">ایکس</a></li>
+<li><a href="{N}/photography/">عکاسی</a></li>
+</ul>
+</div></footer>
+</body>
+</html>
+"""
+
+
+BOOKS = [("01", "مرجع جامع مدیریت رستوران"), ("02", "کوچک شروع کن"), ("03", "دوام بیاور"),
+         ("06", "شف"), ("05", "منوی سودده")]
+books = "".join(f'<li><a href="{N}/library/{n}/"><img src="assets/book-{n}.webp" alt="کتاب {t}" width="200" height="284" loading="lazy"></a></li>' for n, t in BOOKS)
+
+HOME = f"""<section class="hero"><div class="wrap">
+<div class="hero-copy">
+<h1>کشف منطق پنهان پشت اتفاقات آشکار</h1>
+<p class="role">{ROLE}</p>
+<p class="lead">جان کلامِ آن‌چه هر روز می‌فهمم را با شما در میان می‌گذارم.</p>
+<div class="actions"><a class="btn" href="{YT}">تماشا در یوتیوب</a><a class="btn line" href="about/">دربارهٔ من</a></div>
+</div>
+<img src="assets/portrait.webp" alt="پرترهٔ نیما افشارنادری" width="720" height="720" fetchpriority="high">
+</div></section>
+
+<section class="sec" id="videos"><div class="wrap">
+<div class="head"><h2>ویدئوها</h2><a class="more" href="{YT}/videos">همهٔ ویدئوها در یوتیوب</a></div>
+<ul class="programs">
+<li><h3><a href="{YT}">برآیند</a></h3><p>دیدگاه‌ها، شواهد و پرسش‌های رقیب کنار هم، تا معلوم شود از جمع آن‌ها چه برمی‌آید.</p></li>
+<li><h3><a href="{N}/jan-kalam/">جان کلام</a></h3><p>روایت فشرده و وفادار از یک گفت‌وگو یا سخنرانی، با منبع روشن.</p></li>
+<li><h3><a href="{N}/jan-e-majara/">جانِ ماجرا</a></h3><p>پشت یک خبر: چه تغییر کرده، سندش چیست و چه چیز هنوز روشن نیست.</p></li>
+</ul>
+</div></section>
+
+<section class="sec" id="writing"><div class="wrap">
+<div class="head"><h2>نوشته‌ها</h2><a class="more" href="{N}/media/">آرشیو آثار</a></div>
+<div class="writing">
+<article class="main-piece">
+<p class="meta">روزنامهٔ پیام ما، ۲۴ آذر ۱۴۰۵</p>
+<h3><a href="https://payamema.ir/payam/179011/tourism-second-homes-housing-northern-iran/">چرا شمال ایران دیگر برای شمالی‌ها ساخته نمی‌شود؟</a></h3>
+<p>گردشگری و خانهٔ دوم چگونه امکان سکونت را برای ساکنان دائمی شمال دشوارتر کرده‌اند.</p>
+</article>
+<ul class="pieces">
+<li><p class="meta">نکته‌های نیما</p><h3><a href="{N}/noktehaye-nima/baraye-emrooz-ham-are/">برای امروز هم می‌گفتی آره؟</a></h3><p>چرا وقت آزادِ دو هفتهٔ بعد را بیشتر از آنچه هست تصور می‌کنیم.</p></li>
+<li><p class="meta">جانِ ماجرا</p><h3><a href="{N}/jan-e-majara/bimarestanha-dar-jang/">بیمارستان‌ها در جنگ؛ قطعنامهٔ تازه چه می‌گوید؟</a></h3><p>اختلال دیجیتال در درمان هم وارد متن شورای امنیت شد.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section class="diner" id="diner"><div class="wrap">
+<div>
+<h2>نیما داینر</h2>
+<p>کتاب، ابزار و مشاوره برای کسی که رستوران یا کافه دارد، یا می‌خواهد داشته باشد.</p>
+<div class="actions"><a class="btn dark" href="{N}/consultation/">مشاورهٔ ۹۰ دقیقه‌ای</a><a class="btn line" href="{N}/library/">کتابخانه</a><a class="btn line" href="{N}/">سایت نیما داینر</a></div>
+</div>
+<ul class="books">{books}</ul>
+</div></section>"""
+
+ABOUT = f"""<div class="wrap page">
+<h1>دربارهٔ من</h1>
+<p class="intro">نیما افشارنادری هستم، {ROLE}. موضوع کارم از سیاست و رسانه تا فرهنگ و رستوران عوض می‌شود، اما پرسشم معمولاً یکی است: چه انگیزه‌ها و محدودیت‌هایی این اتفاق را ساخته‌اند؟</p>
+
+<section><h2>امروز</h2><div class="prose"><ul>
+<li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم.</p></li>
+<li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
+<li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم.</p></li>
+</ul></div></section>
+
+<section><h2>پیش از این</h2><div class="prose"><ul>
+<li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
+<li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
+<li><h3>پیشخوان کتاب</h3><p>گردهمایی آنلاین کتاب‌خوان‌های ایرانی.</p></li>
+<li><h3>بادبادک</h3><p>برنامهٔ ویدئویی آنلاین.</p></li>
+<li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p></li>
+</ul></div></section>
+
+<section><h2>چطور کار می‌کنم</h2><div class="prose">
+<p>از مسئله شروع می‌کنم، نه از نظریه. واقعیت، نقل‌قول، فرضیه و نظر خودم را از هم جدا می‌کنم و جایی که شواهد کافی نیست، همان را می‌گویم.</p>
+<p>در جان کلام، حرفِ گوینده را روایت می‌کنم. نقل یک دیدگاه به معنی تأیید آن نیست.</p>
+</div></section>
+</div>"""
+
+person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
+    "@type": "Person", "name": "نیما افشارنادری", "alternateName": "Nima Afshar Naderi", "jobTitle": ROLE,
+    "url": ORIGIN + "/", "image": ORIGIN + "/assets/portrait.webp",
+    "sameAs": [YT, "https://www.instagram.com/nima.afsharnaderi", "https://x.com/nimania", "https://t.me/thenimaafsharnaderi", N + "/"]}}
+
+T = f"نیما افشارنادری | {ROLE}"
+(ROOT / "index.html").write_text(shell("", T, "سایت شخصی نیما افشارنادری: ویدئوها، نوشته‌ها، کتاب‌ها و مشاورهٔ نیما داینر.", HOME, schema=person), "utf-8")
+(ROOT / "about").mkdir(exist_ok=True)
+(ROOT / "about/index.html").write_text(shell("about/", "دربارهٔ نیما افشارنادری", "نیما افشارنادری کیست، امروز چه می‌کند و پیش از این چه کرده است.", ABOUT, up="../"), "utf-8")
+nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
+# صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
+base = ORIGIN + "/"
+(ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url></urlset>\n', "utf-8")
