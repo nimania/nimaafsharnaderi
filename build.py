@@ -148,8 +148,10 @@ def vmeta(v):
     return f'{name}، {jalali(v["published"])}' if name else jalali(v["published"])
 
 
-def vcard(v, up, h="h3"):
-    return (f'<li data-k="{v["program"] or "other"}"><a data-video="{v["id"]}" href="https://www.youtube.com/watch?v={v["id"]}"><img src="{up}assets/videos/{v["id"]}.webp" alt="" width="640" height="360" loading="lazy">'
+def vcard(v, up, h="h3", play=True):
+    # صفحهٔ اول مستقیم به یوتیوب می‌رود (play=False)؛ در آرشیو، ویدئو همان‌جا پخش می‌شود.
+    act = f'data-video="{v["id"]}"' if play else 'target="_blank" rel="noopener"'
+    return (f'<li data-k="{v["program"] or "other"}"><a {act} href="https://www.youtube.com/watch?v={v["id"]}"><img src="{up}assets/videos/{v["id"]}.webp" alt="" width="640" height="360" loading="lazy">'
             f'<{h}>{vtitle(v)}</{h}></a><p class="meta">{vmeta(v)}</p></li>')
 
 
@@ -186,9 +188,9 @@ HOME = f"""<section class="hero"><div class="wrap">
 
 <section class="sec" id="videos"><div class="wrap">
 <div class="head"><h2>ویدئوها</h2><a class="more" href="videos/">همهٔ ویدئوها</a></div>
-<a class="vfeat" data-video="{feat_v["id"]}" data-title="{vtitle(feat_v)}" href="https://www.youtube.com/watch?v={feat_v["id"]}"><img src="assets/videos/{feat_v["id"]}.webp" alt="" width="640" height="360" loading="lazy"><span><strong>{vtitle(feat_v)}</strong><span class="note">{VCFG["featured_note"]}</span><span class="meta">{vmeta(feat_v)}</span></span></a>
+<a class="vfeat" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={feat_v["id"]}"><img src="assets/videos/{feat_v["id"]}.webp" alt="" width="640" height="360" loading="lazy"><span><strong>{vtitle(feat_v)}</strong><span class="note">{VCFG["featured_note"]}</span><span class="meta">{vmeta(feat_v)}</span></span></a>
 <h3 class="sub">تازه‌ترین‌ها</h3>
-<ul class="vgrid">{"".join(vcard(v, "", "h4") for v in latest_v)}</ul>
+<ul class="vgrid">{"".join(vcard(v, "", "h4", False) for v in latest_v)}</ul>
 </div></section>
 
 <section class="sec" id="writing"><div class="wrap">
@@ -553,7 +555,7 @@ SOCIAL = f"""<div class="wrap page">
 </div>"""
 
 UNESCO = f"""<div class="wrap page">
-<p class="meta"><a href="../">مسئولیت اجتماعی</a></p>
+<p class="meta"><a href="../../social-responsibility/">مسئولیت اجتماعی</a></p>
 <h1>همکاری با یونسکو</h1>
 {logos("../../", "unesco", "pendar")}
 <p class="meta">تهران، بهمن ۱۳۸۸. مدیر پروژه</p>
@@ -580,7 +582,7 @@ UNESCO = f"""<div class="wrap page">
 
 <section><h2>مدارک</h2><div class="prose">
 <ul class="shops">
-<li><a href="../report-2010/">متن کامل گزارش پروژه، مارس ۲۰۱۰</a></li>
+<li><a href="../../social-responsibility/report-2010/">متن کامل گزارش پروژه، مارس ۲۰۱۰</a></li>
 <li><a href="../../assets/docs/wall-newspaper-report-2010.pdf">نسخهٔ PDF گزارش</a></li>
 <li><a href="../../assets/docs/wall-newspaper-guide-1388.pdf">کتابچهٔ راهنمای کارگاه، PDF، ۲۴ صفحه</a></li>
 </ul>
@@ -589,7 +591,7 @@ UNESCO = f"""<div class="wrap page">
 </div>"""
 
 REPORT = f"""<div class="wrap page">
-<p class="meta"><a href="../unesco/">همکاری با یونسکو</a></p>
+<p class="meta"><a href="../../social-responsibility/unesco/">همکاری با یونسکو</a></p>
 <h1>گزارش کارگاه روزنامه‌دیواری</h1>
 <p class="intro">گزارش مؤسسهٔ پندار از پروژهٔ آزمایشی سال ۱۳۸۸، با همان متن اصلی. <a href="../../assets/docs/wall-newspaper-report-2010.pdf">دریافت PDF</a></p>
 {(ROOT / "report-2010.html").read_text("utf-8")}
