@@ -124,8 +124,9 @@ HOME = f"""<section class="hero"><div class="wrap">
 
 <section class="sec" id="social"><div class="wrap">
 <div class="head"><h2>مسئولیت اجتماعی</h2><a class="more" href="social-responsibility/">شرح پروژه‌ها</a></div>
-<ul class="programs two">
+<ul class="programs">
 <li><h3><a href="social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a></h3><p>کارگاه روزنامه‌دیواری در ۱۲ مدرسهٔ تهران، با پشتیبانی یونسکو؛ ۱۳۸۸.</p></li>
+<li><h3><a href="social-responsibility/#isar">کمپین ایثار</a></h3><p>کمپینی دربارهٔ کمک به دیگران در زندگی روزمره، با همکاری شهرداری تهران؛ ۱۳۹۳ و ۱۳۹۴.</p></li>
 <li><h3><a href="social-responsibility/#reading">ترویج کتاب‌خوانی</a></h3><p>پیشخوان کتاب، نشست‌های گروهی همخوان و پژوهشی دربارهٔ شبکه‌های اجتماعی.</p></li>
 </ul>
 </div></section>
@@ -181,6 +182,13 @@ SOCIAL = f"""<div class="wrap page">
 <p>طراحی و اجرا با مؤسسهٔ پندار بود، با پشتیبانی دفتر منطقه‌ای یونسکو در ایران و همکاری آموزش و پرورش. برای رابطان مدرسه‌ها هم راهنمای کارگاه نوشتیم و جلسهٔ آموزشی گذاشتیم.</p>
 </div></section>
 
+<section id="isar"><h2>کمپین ایثار</h2><div class="prose">
+<p class="meta">۱۳۹۳ و ۱۳۹۴. طراحی و اجرا</p>
+<p>کمپینی آنلاین که ایثار را در کارهای کوچک و روزمره نشان می‌داد: ترمز کردن برای عابر، یا یک دقیقه وقت گذاشتن برای کمک به کسی.</p>
+<p>وب‌سایت و صفحه‌های کمپین را راه انداختیم و با متن، عکس و ویدئو سراغ مخاطب رفتیم. از مردم می‌پرسیدیم ایثار برایشان چه معنایی دارد و واکنششان به هر قالب را می‌سنجیدیم.</p>
+<p>اجرا با مؤسسهٔ پندار بود، با همکاری شهرداری تهران.</p>
+</div></section>
+
 <section id="reading"><h2>ترویج کتاب‌خوانی</h2><div class="prose">
 <h3>پیشخوان کتاب</h3>
 <p>رسانه و جمعی آنلاین برای کتاب‌خوان‌های ایرانی: خبر و ویدئوی کتاب، گفت‌وگو و نظرسنجی از خواننده‌ها.</p>
@@ -201,7 +209,7 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "about").mkdir(exist_ok=True)
 (ROOT / "about/index.html").write_text(shell("about/", "دربارهٔ نیما افشارنادری", "نیما افشارنادری کیست، امروز چه می‌کند و پیش از این چه کرده است.", ABOUT, up="../"), "utf-8")
 (ROOT / "social-responsibility").mkdir(exist_ok=True)
-(ROOT / "social-responsibility/index.html").write_text(shell("social-responsibility/", "مسئولیت اجتماعی | نیما افشارنادری", "پروژه‌های اجتماعی نیما افشارنادری: آموزش روزنامه‌نگاری در مدرسه و ترویج کتاب‌خوانی.", SOCIAL, up="../"), "utf-8")
+(ROOT / "social-responsibility/index.html").write_text(shell("social-responsibility/", "مسئولیت اجتماعی | نیما افشارنادری", "پروژه‌های اجتماعی نیما افشارنادری: آموزش روزنامه‌نگاری در مدرسه، کمپین ایثار و ترویج کتاب‌خوانی.", SOCIAL, up="../"), "utf-8")
 nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
