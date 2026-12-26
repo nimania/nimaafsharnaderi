@@ -47,7 +47,7 @@ VER = {f: hashlib.sha256((ROOT / "assets" / f).read_bytes()).hexdigest()[:8] for
 def shell(path, title, desc, body, up="", schema=None, index=True):
     script = f'\n<script src="{up}assets/site.js?v={VER["site.js"]}" defer></script>' if "data-telegram" in body or "data-video" in body or "data-filter" in body else ""
     home = up or "./"
-    cur = {p: ' aria-current="page"' if path.startswith(p) else "" for p in ("videos/", "writing/", "about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
+    cur = {p: ' aria-current="page"' if path.startswith(p) else "" for p in ("videos/", "writing/", "ketab/", "about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     robots = "" if index and not DRAFT else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
@@ -78,7 +78,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <nav aria-label="ناوبری اصلی"><ul>
 <li><a href="{up}videos/"{cur["videos/"]}>ویدئوها</a></li>
 <li><a href="{up}writing/"{cur["writing/"]}>نوشته‌ها</a></li>
-<li><a href="{home}#books">کتاب‌ها</a></li>
+<li><a href="{up}ketab/"{cur["ketab/"]}>کتاب‌ها</a></li>
 <li><a href="{up}projects/"{cur["projects/"]}>پروژه‌ها</a></li>
 <li><a href="{up}jadval/"{cur["jadval/"]}>جدول</a></li>
 <li><a href="{up}social-responsibility/"{cur["social-responsibility/"]}>مسئولیت اجتماعی</a></li>
@@ -184,7 +184,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <h1>کشف منطق پنهان پشت اتفاقات آشکار</h1>
 <p class="role">{ROLE}</p>
 <p class="lead">جان کلامِ آن‌چه هر روز می‌فهمم را با شما در میان می‌گذارم.</p>
-<div class="actions"><a class="btn" href="{YT}">تماشا در یوتیوب</a><a class="btn line" href="about/">دربارهٔ من</a></div>
+<div class="actions"><a class="btn" href="{YT}">تماشا در یوتیوب</a><a class="btn line" href="about/">دربارهٔ من</a><a class="btn line" href="#contact">تماس</a></div>
 </div>
 <img src="assets/portrait.webp" alt="پرترهٔ نیما افشارنادری" width="720" height="720" fetchpriority="high">
 </div></section>
@@ -196,58 +196,40 @@ HOME = f"""<section class="hero"><div class="wrap">
 <ul class="vgrid">{"".join(vcard(v, "", "h4", False) for v in latest_v)}</ul>
 </div></section>
 
-<section class="sec" id="books"><div class="wrap">
-<div class="head"><h2>کتاب‌ها</h2><a class="more" href="#diner">کتاب‌های رستوران‌داری</a></div>
-<div class="bookrow">
-<figure><img src="assets/ordinary-people.webp" alt="پرترهٔ مردی خندان با سربند، از کتاب آدم‌های معمولی ایران" width="803" height="1138" loading="lazy"><figcaption>سنندج، از کتاب آدم‌های معمولی ایران</figcaption></figure>
-<ul class="pieces">
-<li><p class="meta">کتاب عکس، شورآفرین، ۱۳۹۵</p><h3 class="big">آدم‌های معمولی ایران</h3><p>عکس‌هایم از زندگی روزمرهٔ آدم‌هایی که نه بازیگرند، نه سیاستمدار، نه ورزشکار؛ از تهران و سنندج تا جواهرده و بندر ترکمن.</p></li>
-<li class="withcover"><img src="assets/book-aks-e-nab.webp" alt="جلد کتاب عکس ناب" width="211" height="289" loading="lazy"><div><p class="meta">ترجمه، شورآفرین، ۱۳۹۴</p><h3><a href="{FIDIBO}">عکس ناب</a></h3><p>۷۱ نکته برای عکاسی، نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ. <a href="https://x.com/nimania/status/1763240745710788920">متن کامل، رایگان</a></p></div></li>
-<li><p class="meta">پژوهش، خانه کتاب، ۱۳۹۶</p><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><p>ناشر، کتاب‌فروش و مروج کتاب از شبکه‌های اجتماعی چه استفاده‌ای می‌توانند بکنند.</p></li>
-</ul>
-</div>
-</div></section>
-
-<section class="sec" id="projects"><div class="wrap">
-<div class="head"><h2>پروژه‌ها</h2><a class="more" href="projects/">شرح پروژه‌ها</a></div>
-<div class="duo">
-<a href="projects/retro/"><img src="assets/retro-room.webp" alt="میز و صندلی قرمز هات‌داگ رترو با جعبهٔ برند روی میز" width="1200" height="851" loading="lazy"><h3>هات‌داگ رترو</h3><p>از ایده تا اجرای یک رستوران ۱۶ صندلی در نوشهر؛ ۱۴۰۵.</p></a>
-<ul class="pieces">
-<li><h3><a href="projects/#meshki">مشکی مدیا</a></h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها.</p></li>
-<li><h3><a href="projects/pendar/">پندار</a></h3><p>سایت فرهنگی‌هنری از ۱۳۷۹، از نخستین پادکست‌های فارسی، و مؤسسه‌ای با همین نام.</p></li>
-<li><h3><a href="projects/pishkhan/">پیشخوان کتاب</a></h3><p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک و سه فروشگاه در رشت، تهران و کرمان.</p></li>
-<li><h3><a href="projects/#badbadak">بادبادک</a></h3><p>برنامهٔ ویدئویی سبک زندگی برای جوان‌ها؛ ۱۳۹۰.</p></li>
-<li><h3><a href="projects/#documentary">مستندسازی</a></h3><p>مستند عبدالرحیم جعفری، و «کی می‌رسد باران؟» دربارهٔ نیما یوشیج.</p></li>
-<li><h3><a href="projects/#painting">نقاشی و طراحی</a></h3><p>چهره‌هایی از شاعرها، نویسنده‌ها و آدم‌های تاریخ معاصر.</p></li>
-<li><h3><a href="projects/graffiti/">گرافیتی‌ها</a></h3><p>عکس‌هایم از دیوارنوشته‌های تهران؛ ۱۳۸۵ و ۱۳۸۶.</p></li>
-</ul>
-</div>
-</div></section>
-
-<section class="sec" id="more"><div class="wrap">
-<ul class="programs two">
-<li><h3><a href="jadval/">جدول و سرگرمی</a></h3><p>طراحی جدول برای روزنامه، کافه، رستوران و سازمان؛ با یک جدول کوچک که همان‌جا حل می‌شود.</p></li>
-<li><h3><a href="nameh/">نامه</a></h3><p>عضو شوید و موضوع‌هایتان را انتخاب کنید: رستوران‌داری، آشپزی، عکاسی، اقتصاد رفتاری و چند موضوع دیگر.</p></li>
+<section class="sec" id="pages"><div class="wrap">
+<h2>صفحه‌ها</h2>
+<ul class="dir">
+<li id="books"><a href="ketab/"><h3>کتاب‌ها</h3><p>عکاسی، ترجمه، پژوهش و کتاب‌های رستوران‌داری</p></a></li>
+<li id="projects"><a href="projects/"><h3>پروژه‌ها</h3><p>هات‌داگ رترو، پندار، پیشخوان کتاب، مستند، نقاشی و گرافیتی</p></a></li>
+<li><a href="writing/"><h3>نوشته‌ها</h3><p>یادداشت‌ها، نکته‌ها و نقد رستوران و کافه</p></a></li>
+<li id="social"><a href="social-responsibility/"><h3>مسئولیت اجتماعی</h3><p>همکاری با یونسکو، کمپین ایثار و ترویج کتاب‌خوانی</p></a></li>
+<li id="more"><a href="jadval/"><h3>جدول و سرگرمی</h3><p>حل آنلاین و سفارش جدول</p></a></li>
+<li><a href="nameh/"><h3>نامه</h3><p>عضویت با ایمیل و انتخاب موضوع</p></a></li>
 </ul>
 </div></section>
 
-<section class="sec" id="social"><div class="wrap">
-<div class="head"><h2>مسئولیت اجتماعی</h2><a class="more" href="social-responsibility/">شرح پروژه‌ها</a></div>
-<ul class="programs">
-<li><h3><a href="social-responsibility/unesco/">همکاری با یونسکو</a></h3><p>دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران؛ ۱۳۸۸.</p></li>
-<li><h3><a href="social-responsibility/#isar">کمپین ایثار</a></h3><p>کمپینی دربارهٔ کمک به دیگران در زندگی روزمره، با همکاری شهرداری تهران؛ ۱۳۹۳ و ۱۳۹۴.</p></li>
-<li><h3><a href="social-responsibility/#reading">ترویج کتاب‌خوانی</a></h3><p>پیشخوان کتاب، نشست‌های گروهی همخوان و پژوهشی دربارهٔ شبکه‌های اجتماعی.</p></li>
-</ul>
-</div></section>
-
-<section class="diner" id="diner"><div class="wrap">
-<div>
-<h2>نیما داینر</h2>
-<p>کتاب، ابزار و مشاوره برای کسی که رستوران یا کافه دارد، یا می‌خواهد داشته باشد.</p>
-<div class="actions"><a class="btn dark" href="{N}/consultation/">مشاورهٔ ۹۰ دقیقه‌ای</a><a class="btn line" href="{N}/library/">کتابخانه</a><a class="btn line" href="{N}/diner/">سایت نیما داینر</a></div>
-</div>
-<ul class="books">{books}</ul>
+<section class="diner slim" id="diner"><div class="wrap">
+<div><h2>نیما داینر</h2><p>کتاب، ابزار و مشاوره برای رستوران و کافه</p></div>
+<div class="actions" id="get-book"><a class="btn dark" href="{N}/diner/">سایت نیما داینر</a><a class="btn line" href="{N}/consultation/">مشاوره</a><a class="btn line" href="{N}/library/">کتابخانه</a><a class="btn line" href="{N}/diner/advertising/">آگهی و همکاری</a></div>
 </div></section>"""
+
+KETAB = f"""<div class="wrap page list">
+<h1>کتاب‌ها</h1>
+<section><h2>عکاسی، ترجمه و پژوهش</h2>
+<div class="bookrow">
+<figure><img src="../assets/ordinary-people.webp" alt="پرترهٔ مردی خندان با سربند، از کتاب آدم‌های معمولی ایران" width="803" height="1138" loading="lazy"><figcaption>سنندج، از کتاب آدم‌های معمولی ایران</figcaption></figure>
+<ul class="pieces">
+<li><p class="meta">کتاب عکس، شورآفرین، ۱۳۹۵</p><h2 class="big">آدم‌های معمولی ایران</h2><p>عکس‌هایم از زندگی روزمرهٔ آدم‌هایی که نه بازیگرند، نه سیاستمدار، نه ورزشکار؛ از تهران و سنندج تا جواهرده و بندر ترکمن.</p></li>
+<li class="withcover"><img src="../assets/book-aks-e-nab.webp" alt="جلد کتاب عکس ناب" width="211" height="289" loading="lazy"><div><p class="meta">ترجمه، شورآفرین، ۱۳۹۴</p><h2><a href="{FIDIBO}">عکس ناب</a></h2><p>۷۱ نکته برای عکاسی، نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ. <a href="https://x.com/nimania/status/1763240745710788920">متن کامل، رایگان</a></p></div></li>
+<li><p class="meta">پژوهش، خانه کتاب، ۱۳۹۶</p><h2>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h2><p>ناشر، کتاب‌فروش و مروج کتاب از شبکه‌های اجتماعی چه استفاده‌ای می‌توانند بکنند.</p></li>
+</ul>
+</div>
+</section>
+<section><h2>رستوران‌داری</h2>
+<div><ul class="books shelf">{books.replace('src="assets/', 'src="../assets/')}</ul>
+<p class="intro">کتاب‌های نیما داینر برای صاحبان رستوران و کافه. <a href="{N}/library/">دیدن همه و سفارش</a></p></div>
+</section>
+</div>"""
 
 ABOUT = f"""<div class="wrap page">
 <h1>دربارهٔ من</h1>
@@ -766,6 +748,7 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "nameh/index.html").write_text(shell("nameh/", "نامه | نیما افشارنادری", "عضویت در نامه‌های نیما افشارنادری دربارهٔ رستوران‌داری، صنعت غذا، آشپزی، عکاسی، اقتصاد رفتاری و کتاب.", NAMEH, up="../"), "utf-8")
 for path, title, desc, body in [
     ("videos/", "ویدئوها | نیما افشارنادری", "ویدئوهای تازهٔ نیما افشارنادری بر اساس برنامه: برآیند، جان کلام، جان ماجرا، کارنامه، دماسنج و نکته‌های نیما.", VPAGE),
+    ("ketab/", "کتاب‌ها | نیما افشارنادری", "کتاب‌های نیما افشارنادری: آدم‌های معمولی ایران، ترجمهٔ عکس ناب، پژوهش ترویج کتابخوانی و کتاب‌های رستوران‌داری.", KETAB),
     ("writing/", "نوشته‌ها | نیما افشارنادری", "یادداشت‌های مطبوعاتی، نکته‌ها، نقد رستوران و کافه و متن‌های جان کلام و جان ماجرا، نوشتهٔ نیما افشارنادری.", WPAGE),
     ("projects/retro/", "هات‌داگ رترو؛ از ایده تا اجرا | نیما افشارنادری", "داستان ساخت هات‌داگ رترو، رستورانی ۱۶ صندلی در نوشهر: کانسپت، فضا، منو، بسته‌بندی و اجرا.", RETRO),
     ("projects/pendar/", "پندار؛ سایت، پادکست و مؤسسه | نیما افشارنادری", "پندار از ۱۳۷۹: سایت فرهنگی‌هنری پندارنت، پادکست پندار، مؤسسهٔ فرهنگی هنری پندار و شب ادبیات افغانستان.", PENDAR),
@@ -779,4 +762,4 @@ nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="i
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
