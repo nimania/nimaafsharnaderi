@@ -11,6 +11,9 @@ ROLE = "روزنامه‌نگار و تحلیلگر رفتار و استراتژ
 ROOT = pathlib.Path(__file__).parent
 
 
+# While the site is being edited on github.io, keep search engines out. nimania.net sets its own robots tag.
+DRAFT = True
+
 LOGOS = {
     "retro": "هات‌داگ رترو", "pendar": "پندار", "payam-ma": "روزنامهٔ پیام ما",
     "payam-jadval": "پیام جدول", "pishkhan": "پیشخوان کتاب", "badbadak": "بادبادک",
@@ -35,7 +38,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
     home = up or "./"
     cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "projects/", "social-responsibility/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
-    robots = "" if index else '<meta name="robots" content="noindex">'
+    robots = "" if index and not DRAFT else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
