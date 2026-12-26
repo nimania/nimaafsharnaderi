@@ -174,7 +174,7 @@
         var title = a.dataset.title || a.textContent.trim(), f = document.createElement("iframe");
         f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.video + "?autoplay=1&rel=0&hl=fa";
         f.title = title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.replaceChildren(f); dlg.querySelector("h2").textContent = title; dlg.querySelector("a").href = a.href; dlg.showModal();
+        frame.replaceChildren(f); dlg.querySelector("h2").textContent = title; dlg.querySelector("a").href = a.href; dlg.showModal(); dlg.querySelector("button").focus();
       });
     });
     dlg.querySelector("button").addEventListener("click", function () { dlg.close(); });
