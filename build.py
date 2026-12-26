@@ -17,6 +17,7 @@ DRAFT = True
 LOGOS = {
     "retro": "هات‌داگ رترو", "pendar": "پندار", "payam-ma": "روزنامهٔ پیام ما",
     "payam-jadval": "پیام جدول", "pishkhan": "پیشخوان کتاب", "badbadak": "بادبادک",
+    "meshki-media": "مشکی مدیا", "graffiti": "نمایشگاه گرافیتی",
     "isar": "کمپین ایثار", "unesco": "یونسکو", "cheshmeh": "نشر چشمه",
     "rasht-municipality": "شهرداری رشت", "tehran-municipality": "شهرداری تهران",
     "maktab-tehran": "مکتب تهران", "cinere": "سینره",
@@ -152,9 +153,11 @@ HOME = f"""<section class="hero"><div class="wrap">
 <div class="duo">
 <a href="projects/#retro"><img src="assets/retro-room.webp" alt="میز و صندلی قرمز هات‌داگ رترو با جعبهٔ برند روی میز" width="1200" height="851" loading="lazy"><h3>هات‌داگ رترو</h3><p>از ایده تا اجرای یک رستوران ۱۶ صندلی در نوشهر؛ ۱۴۰۵.</p></a>
 <ul class="pieces">
+<li><h3><a href="projects/#meshki">مشکی مدیا</a></h3><p>کانال یوتیوبی دربارهٔ سریال‌های ترکی.</p></li>
 <li><h3><a href="projects/#pendar">پندار</a></h3><p>سایت فرهنگی‌هنری که از ۱۳۷۹ منتشرش کردم، و مؤسسه‌ای با همین نام.</p></li>
 <li><h3><a href="projects/#pishkhan">پیشخوان کتاب</a></h3><p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک و سه فروشگاه در رشت، تهران و کرمان.</p></li>
 <li><h3><a href="projects/#badbadak">بادبادک</a></h3><p>برنامهٔ ویدئویی سبک زندگی برای جوان‌ها؛ ۱۳۹۰.</p></li>
+<li><h3><a href="projects/#graffiti">گرافیتی‌ها</a></h3><p>عکس‌هایم از دیوارنوشته‌های تهران؛ ۱۳۸۵ و ۱۳۸۶.</p></li>
 </ul>
 </div>
 </div></section>
@@ -184,6 +187,7 @@ ABOUT = f"""<div class="wrap page">
 <section><h2>امروز</h2><div class="prose"><ul>
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
+<li><h3>مشکی مدیا</h3><p>کانال یوتیوبی دربارهٔ سریال‌های ترکی. <a href="../projects/#meshki">شرح</a></p></li>
 <li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. روی دورهٔ تازهٔ مجلهٔ پیام جدول هم کار می‌کنم.</p>{logos("../", "payam-ma", "payam-jadval")}</li>
 </ul></div></section>
 
@@ -201,6 +205,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/#pishkhan">شرح</a></p></li>
 <li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/#badbadak">شرح</a></p></li>
+<li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/#graffiti">شرح</a></p></li>
 <li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p>{logos("../", "cheshmeh")}</li>
 </ul></div></section>
 
@@ -227,6 +232,12 @@ PROJECTS = f"""<div class="wrap page">
 <h3>کانسپت و داستان</h3><p>یک غذای ساده، در جایی که دلیلی برای نشستن بدهد: فیروزه‌ای، قرمز، شطرنجی و موسیقی همان سال‌ها.</p>
 <h3>منو</h3><p>منوی کوتاه با هات‌داگ در مرکز، تا آشپزخانهٔ کوچک از پسش بربیاید.</p>
 <h3>اجرا و راه‌اندازی</h3><p>پیگیری ساخت و تجهیز، نوشتن روال‌های کاری و باز کردن رستوران.</p>
+</div></section>
+
+<section id="meshki"><h2>مشکی مدیا</h2><div class="prose">
+{logos("../", "meshki-media")}
+<p>کانال یوتیوبی دربارهٔ سریال‌های ترکی. در «پاورقی»ها داستان هر قسمت به فارسی تعریف می‌شود.</p>
+<p><a href="https://www.youtube.com/@meshkimedia">مشکی مدیا در یوتیوب</a></p>
 </div></section>
 
 <section id="pendar"><h2>پندار</h2><div class="prose">
@@ -261,6 +272,18 @@ PROJECTS = f"""<div class="wrap page">
 <p>برنامه‌ای ویدئویی دربارهٔ سبک زندگی، با محوریت جوان‌ها: از معرفی پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز.</p>
 <p>برنامه را با مهران افشارنادری می‌ساختم. مجری‌هایش مهرنوش گرگانی و مهران افشارنادری بودند.</p>
 <p>بعدها وب‌سایت بادبادک با همکاری شرکت سینره کار کرد. سایت امروز فعال نیست.</p>
+</div></section>
+
+<section id="graffiti"><h2>گرافیتی‌ها</h2><div class="prose">
+{logos("../", "graffiti")}
+<p class="meta">تهران، ۱۳۸۵ و ۱۳۸۶. عکاسی</p>
+<p>عکس‌هایم از نوشته‌ها و نقاشی‌های روی دیوارهای تهران: اسم‌ها، امضاها و صورت‌هایی که آدم‌ها با اسپری و ماژیک در شهر جا گذاشته بودند.</p>
+<p>در نمایشگاه گروهی «گرافیتی ایرانی» در گالری مهروا هم شرکت کردم؛ تهران، ۲۰۰۸.</p>
+<ul class="shots">
+<li><img src="../assets/graffiti-elina.webp" alt="نام Elina با اسپری نارنجی روی دیوار بتنی" width="1000" height="750" loading="lazy"></li>
+<li><img src="../assets/graffiti-telesm.webp" alt="نوشته‌هایی با ماژیک و اسپری روی جعبهٔ فلزی کنار پیاده‌رو" width="1000" height="750" loading="lazy"></li>
+<li class="wide"><img src="../assets/graffiti-face.webp" alt="طرح سادهٔ صورتی عینکی با اسپری سیاه روی دیوار" width="1200" height="920" loading="lazy"></li>
+</ul>
 </div></section>
 </div>"""
 
@@ -320,7 +343,7 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "about").mkdir(exist_ok=True)
 (ROOT / "about/index.html").write_text(shell("about/", "دربارهٔ نیما افشارنادری", "نیما افشارنادری کیست، امروز چه می‌کند و پیش از این چه کرده است.", ABOUT, up="../"), "utf-8")
 (ROOT / "projects").mkdir(exist_ok=True)
-(ROOT / "projects/index.html").write_text(shell("projects/", "پروژه‌ها | نیما افشارنادری", "پروژه‌های نیما افشارنادری: هات‌داگ رترو از ایده تا اجرا، پندار، پیشخوان کتاب و بادبادک.", PROJECTS, up="../"), "utf-8")
+(ROOT / "projects/index.html").write_text(shell("projects/", "پروژه‌ها | نیما افشارنادری", "پروژه‌های نیما افشارنادری: هات‌داگ رترو از ایده تا اجرا، مشکی مدیا، گرافیتی‌ها، پندار، پیشخوان کتاب و بادبادک.", PROJECTS, up="../"), "utf-8")
 (ROOT / "social-responsibility").mkdir(exist_ok=True)
 (ROOT / "social-responsibility/index.html").write_text(shell("social-responsibility/", "مسئولیت اجتماعی | نیما افشارنادری", "پروژه‌های اجتماعی نیما افشارنادری: همکاری با یونسکو در آموزش روزنامه‌نگاری، کمپین ایثار و ترویج کتاب‌خوانی.", SOCIAL, up="../"), "utf-8")
 (ROOT / "social-responsibility/report-2010").mkdir(exist_ok=True)
