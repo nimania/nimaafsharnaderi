@@ -227,7 +227,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <li><h3><a href="projects/#badbadak">بادبادک</a></h3><p>برنامهٔ ویدئویی سبک زندگی برای جوان‌ها؛ ۱۳۹۰.</p></li>
 <li><h3><a href="projects/#documentary">مستندسازی</a></h3><p>مستند عبدالرحیم جعفری، و «کی می‌رسد باران؟» دربارهٔ نیما یوشیج.</p></li>
 <li><h3><a href="projects/#painting">نقاشی و طراحی</a></h3><p>چهره‌هایی از شاعرها، نویسنده‌ها و آدم‌های تاریخ معاصر.</p></li>
-<li><h3><a href="projects/#graffiti">گرافیتی‌ها</a></h3><p>عکس‌هایم از دیوارنوشته‌های تهران؛ ۱۳۸۵ و ۱۳۸۶.</p></li>
+<li><h3><a href="projects/graffiti/">گرافیتی‌ها</a></h3><p>عکس‌هایم از دیوارنوشته‌های تهران؛ ۱۳۸۵ و ۱۳۸۶.</p></li>
 </ul>
 </div>
 </div></section>
@@ -242,7 +242,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <section class="sec" id="social"><div class="wrap">
 <div class="head"><h2>مسئولیت اجتماعی</h2><a class="more" href="social-responsibility/">شرح پروژه‌ها</a></div>
 <ul class="programs">
-<li><h3><a href="social-responsibility/#school">همکاری با یونسکو</a></h3><p>دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران؛ ۱۳۸۸.</p></li>
+<li><h3><a href="social-responsibility/unesco/">همکاری با یونسکو</a></h3><p>دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران؛ ۱۳۸۸.</p></li>
 <li><h3><a href="social-responsibility/#isar">کمپین ایثار</a></h3><p>کمپینی دربارهٔ کمک به دیگران در زندگی روزمره، با همکاری شهرداری تهران؛ ۱۳۹۳ و ۱۳۹۴.</p></li>
 <li><h3><a href="social-responsibility/#reading">ترویج کتاب‌خوانی</a></h3><p>پیشخوان کتاب، نشست‌های گروهی همخوان و پژوهشی دربارهٔ شبکه‌های اجتماعی.</p></li>
 </ul>
@@ -279,14 +279,14 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="../projects/pendar/">شرح</a></p></li>
 <li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="../projects/pendar/#podcast">شرح</a></p></li>
 <li><h3>وبلاگ‌نویسی</h3><p>از نخستین وبلاگ‌نویسان فارسی بودم.</p></li>
-<li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="../social-responsibility/#school">شرح و مدارک</a></p></li>
+<li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="../social-responsibility/unesco/">شرح و مدارک</a></p></li>
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/pishkhan/">شرح</a></p></li>
 <li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/#badbadak">شرح</a></p></li>
 <li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره و زردبند.</p></li>
 <li><h3>نقاشی و طراحی</h3><p>بیشتر چهره می‌کشم. <a href="../projects/#painting">شرح</a></p></li>
-<li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/#graffiti">شرح</a></p></li>
+<li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/graffiti/">شرح</a></p></li>
 <li><h3>مستندسازی</h3><p>کارگردانی مشترک مستند عبدالرحیم جعفری، و دستیاری کارگردان در «کی می‌رسد باران؟» دربارهٔ نیما یوشیج. <a href="../projects/#documentary">شرح</a></p></li>
 <li><h3>پنداربازار</h3><p>فروشگاه آنلاین کتاب‌های پیشخوان کتاب، ۱۳۹۳. <a href="../projects/pishkhan/">شرح</a></p></li>
 <li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p>{logos("../", "cheshmeh")}</li>
@@ -366,20 +366,13 @@ PROJECTS = f"""<div class="wrap page">
 </ul>
 </div></section>
 
-<section id="graffiti"><h2>گرافیتی‌ها</h2><div class="prose">
-{logos("../", "graffiti")}
+<section id="graffiti"><h2><a href="../projects/graffiti/">گرافیتی‌ها</a></h2><div class="prose">
 <p class="meta">تهران، ۱۳۸۵ و ۱۳۸۶. عکاسی</p>
-<p>عکس‌هایم از نوشته‌ها و نقاشی‌های روی دیوارهای تهران: اسم‌ها، امضاها و صورت‌هایی که آدم‌ها با اسپری و ماژیک در شهر جا گذاشته بودند.</p>
-<p>یکی از شرکت‌کنندگان نمایشگاه گروهی «گرافیتی ایرانی» در گالری مهروای تهران بودم؛ ۲۰۰۸، به مدیریت محسن رسول‌اف.</p>
+<p>عکس‌هایم از نوشته‌ها و نقاشی‌های روی دیوارهای تهران، و شرکت در نمایشگاه گروهی «گرافیتی ایرانی».</p>
 <ul class="shots">
 <li class="wide"><img src="../assets/graffiti-eye.webp" alt="پیکری زرد و آبی که چشمی بزرگ در دست دارد، کنار نوشته‌ای سبز" width="1000" height="665" loading="lazy"></li>
-<li><img src="../assets/graffiti-elina.webp" alt="نام Elina با اسپری نارنجی روی دیوار بتنی" width="1000" height="750" loading="lazy"></li>
-<li><img src="../assets/graffiti-telesm.webp" alt="نوشته‌هایی با ماژیک و اسپری روی جعبهٔ فلزی کنار پیاده‌رو" width="1000" height="750" loading="lazy"></li>
-<li class="wide"><img src="../assets/graffiti-face.webp" alt="طرح سادهٔ صورتی عینکی با اسپری سیاه روی دیوار" width="1200" height="920" loading="lazy"></li>
-<li><img src="../assets/graffiti-nima.webp" alt="نام Nima با حروف سفید روی دیوار قرمز و آبی" width="750" height="1125" loading="lazy"></li>
-<li><img src="../assets/graffiti-amir.webp" alt="نام Amir با حروف قرمز و سیاه روی دیوار" width="750" height="1125" loading="lazy"></li>
-<li class="wide"><img src="../assets/graffiti-bulb.webp" alt="برچسب لامپی با دو چشم روی زمینهٔ نارنجی" width="750" height="500" loading="lazy"></li>
 </ul>
+<p><a href="../projects/graffiti/">دیدن همهٔ عکس‌ها</a></p>
 </div></section>
 </div>"""
 
@@ -448,12 +441,36 @@ PENDAR = f"""<div class="wrap page">
 </div></section>
 
 <section><h2>مؤسسهٔ فرهنگی هنری پندار</h2><div class="prose">
-<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="../../projects/pishkhan/">پیشخوان کتاب</a>، <a href="../../social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
+<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="../../projects/pishkhan/">پیشخوان کتاب</a>، <a href="../../social-responsibility/unesco/">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
 </div></section>
 
 <section><h2>شب ادبیات افغانستان</h2><div class="prose">
 {logos("../../", "bukhara")}
 <p>پندار با مجلهٔ بخارا در برگزاری شب ادبیات افغانستان همکاری کرد؛ فروردین ۱۳۸۶، خانهٔ هنرمندان ایران.</p>
+</div></section>
+</div>"""
+
+GRAFFITI = f"""<div class="wrap page">
+{BACK}
+<h1>گرافیتی‌ها</h1>
+{logos("../../", "graffiti")}
+<p class="meta">تهران، ۱۳۸۵ و ۱۳۸۶. عکاسی</p>
+
+<section><h2>عکس‌ها</h2><div class="prose">
+<p>عکس‌هایم از نوشته‌ها و نقاشی‌های روی دیوارهای تهران: اسم‌ها، امضاها و صورت‌هایی که آدم‌ها با اسپری و ماژیک در شهر جا گذاشته بودند.</p>
+<ul class="shots">
+<li class="wide"><img src="../../assets/graffiti-eye.webp" alt="پیکری زرد و آبی که چشمی بزرگ در دست دارد، کنار نوشته‌ای سبز" width="1000" height="665" loading="lazy"></li>
+<li><img src="../../assets/graffiti-elina.webp" alt="نام Elina با اسپری نارنجی روی دیوار بتنی" width="1000" height="750" loading="lazy"></li>
+<li><img src="../../assets/graffiti-telesm.webp" alt="نوشته‌هایی با ماژیک و اسپری روی جعبهٔ فلزی کنار پیاده‌رو" width="1000" height="750" loading="lazy"></li>
+<li class="wide"><img src="../../assets/graffiti-face.webp" alt="طرح سادهٔ صورتی عینکی با اسپری سیاه روی دیوار" width="1200" height="920" loading="lazy"></li>
+<li><img src="../../assets/graffiti-nima.webp" alt="نام Nima با حروف سفید روی دیوار قرمز و آبی" width="750" height="1125" loading="lazy"></li>
+<li><img src="../../assets/graffiti-amir.webp" alt="نام Amir با حروف قرمز و سیاه روی دیوار" width="750" height="1125" loading="lazy"></li>
+<li class="wide"><img src="../../assets/graffiti-bulb.webp" alt="برچسب لامپی با دو چشم روی زمینهٔ نارنجی" width="750" height="500" loading="lazy"></li>
+</ul>
+</div></section>
+
+<section><h2>نمایشگاه</h2><div class="prose">
+<p>یکی از شرکت‌کنندگان نمایشگاه گروهی «گرافیتی ایرانی» در گالری مهروای تهران بودم؛ ۲۰۰۸، به مدیریت محسن رسول‌اف.</p>
 </div></section>
 </div>"""
 
@@ -510,21 +527,11 @@ SOCIAL = f"""<div class="wrap page">
 <h1>مسئولیت اجتماعی</h1>
 <p class="intro">پروژه‌هایی که در آن‌ها رسانه وسیلهٔ آموزش و مشارکت بوده است.</p>
 
-<section id="school"><h2>همکاری با یونسکو</h2><div class="prose">
+<section id="school"><h2><a href="../social-responsibility/unesco/">همکاری با یونسکو</a></h2><div class="prose">
 {logos("../", "unesco", "pendar")}
 <p class="meta">تهران، بهمن ۱۳۸۸. مدیر پروژه</p>
-<h3>آموزش روزنامه‌نگاری در ۱۲ مدرسه</h3>
-<p>دانش‌آموزان ۱۲ مدرسهٔ دخترانه و پسرانه، از دبستان تا دبیرستان، در سه هفته یاد گرفتند خبر و گزارش بنویسند، مصاحبه کنند و روزنامه‌دیواری خودشان را دربیاورند. از هر مدرسه گروهی پنج‌نفره در کارگاه بود.</p>
-<p>اخلاق روزنامه‌نگاری، انصاف و کار گروهی هم بخشی از آموزش بود. گروه‌ها سوژه، نام روزنامه و مطلب اول را با هم انتخاب می‌کردند.</p>
-<p>طراحی و اجرا با مؤسسهٔ پندار بود، با پشتیبانی دفتر منطقه‌ای یونسکو در ایران و همکاری آموزش و پرورش. یونسکو دوربین و ضبط صوت خبرنگاری در اختیار مدرسه‌ها گذاشت. برای رابطان مدرسه‌ها هم راهنمای کارگاه تهیه کردیم و جلسهٔ آموزشی گذاشتیم.</p>
-<p>کارگاه‌ها با ۱۲ روزنامه‌دیواری تمام شد، از هر مدرسه یکی.</p>
-<h3>مدارک</h3>
-<ul class="shops">
-<li><a href="report-2010/">متن کامل گزارش پروژه، مارس ۲۰۱۰</a></li>
-<li><a href="../assets/docs/wall-newspaper-report-2010.pdf">نسخهٔ PDF گزارش</a></li>
-<li><a href="../assets/docs/wall-newspaper-guide-1388.pdf">کتابچهٔ راهنمای کارگاه، PDF، ۲۴ صفحه</a></li>
-</ul>
-<p class="meta">کتابچه: نوشتهٔ ولی‌الله خلیلی. اجرای پروژه: بهناز جلالی‌پور و مهران افشارنادری. ترجمه: فاطمه ضرابی و سحر اکبریان. گرافیک: زهرا رشید.</p>
+<p>۶۰ دانش‌آموز از ۱۲ مدرسهٔ دخترانه و پسرانه در سه هفته یاد گرفتند خبر و گزارش بنویسند، مصاحبه کنند و روزنامه‌دیواری خودشان را دربیاورند.</p>
+<p><a href="../social-responsibility/unesco/">شرح کارگاه‌ها، گزارش و کتابچه</a></p>
 </div></section>
 
 <section id="isar"><h2>کمپین ایثار</h2><div class="prose">
@@ -545,8 +552,44 @@ SOCIAL = f"""<div class="wrap page">
 </div></section>
 </div>"""
 
+UNESCO = f"""<div class="wrap page">
+<p class="meta"><a href="../">مسئولیت اجتماعی</a></p>
+<h1>همکاری با یونسکو</h1>
+{logos("../../", "unesco", "pendar")}
+<p class="meta">تهران، بهمن ۱۳۸۸. مدیر پروژه</p>
+<p class="intro">آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ دخترانه و پسرانه، از دبستان تا دبیرستان.</p>
+
+<section><h2>پروژه</h2><div class="prose">
+<p>از هر مدرسه گروهی پنج‌نفره در کارگاه بود؛ روی هم ۶۰ دانش‌آموز. در سه هفته یاد گرفتند خبر و گزارش بنویسند، مصاحبه کنند و روزنامه‌دیواری خودشان را دربیاورند.</p>
+<p>طراحی و اجرا با مؤسسهٔ پندار بود، با پشتیبانی دفتر منطقه‌ای یونسکو در ایران و همکاری آموزش و پرورش. یونسکو دوربین و ضبط صوت خبرنگاری در اختیار مدرسه‌ها گذاشت. برای رابطان مدرسه‌ها هم راهنمای کارگاه تهیه کردیم و یک جلسهٔ آموزشی چهارساعته گذاشتیم.</p>
+</div></section>
+
+<section><h2>چهار جلسه</h2><div class="prose">
+<ul class="shops">
+<li><strong>جلسهٔ اول</strong> خبر، گزارش و مصاحبه؛ اخلاق روزنامه‌نگاری و انصاف؛ انتخاب سوژه</li>
+<li><strong>جلسهٔ دوم</strong> خواندن و نقد گزارش‌ها؛ انتخاب نام و لوگوی روزنامه</li>
+<li><strong>جلسهٔ سوم</strong> اصلاح گزارش‌ها تا متن آمادهٔ انتشار</li>
+<li><strong>جلسهٔ چهارم</strong> شورای تیتر؛ انتخاب مطلب اول و چیدن صفحه</li>
+</ul>
+</div></section>
+
+<section><h2>نتیجه</h2><div class="prose">
+<p>کارگاه‌ها با ۱۲ روزنامه‌دیواری تمام شد، از هر مدرسه یکی. مربیان پندار بیش از ۴۲ ساعت در مدرسه‌ها بودند.</p>
+<p>گزارش پایانی، مشکل‌ها را هم ثبت کرده است: چهار ساعت آموزش برای رابطان کم بود و پیشنهاد شد دورهٔ بعد شش تا ده جلسه باشد.</p>
+</div></section>
+
+<section><h2>مدارک</h2><div class="prose">
+<ul class="shops">
+<li><a href="../report-2010/">متن کامل گزارش پروژه، مارس ۲۰۱۰</a></li>
+<li><a href="../../assets/docs/wall-newspaper-report-2010.pdf">نسخهٔ PDF گزارش</a></li>
+<li><a href="../../assets/docs/wall-newspaper-guide-1388.pdf">کتابچهٔ راهنمای کارگاه، PDF، ۲۴ صفحه</a></li>
+</ul>
+<p class="meta">کتابچه: نوشتهٔ ولی‌الله خلیلی. اجرای پروژه: بهناز جلالی‌پور و مهران افشارنادری. ترجمه: فاطمه ضرابی و سحر اکبریان. گرافیک: زهرا رشید.</p>
+</div></section>
+</div>"""
+
 REPORT = f"""<div class="wrap page">
-<p class="meta"><a href="../#school">همکاری با یونسکو</a></p>
+<p class="meta"><a href="../unesco/">همکاری با یونسکو</a></p>
 <h1>گزارش کارگاه روزنامه‌دیواری</h1>
 <p class="intro">گزارش مؤسسهٔ پندار از پروژهٔ آزمایشی سال ۱۳۸۸، با همان متن اصلی. <a href="../../assets/docs/wall-newspaper-report-2010.pdf">دریافت PDF</a></p>
 {(ROOT / "report-2010.html").read_text("utf-8")}
@@ -733,6 +776,8 @@ for path, title, desc, body in [
     ("writing/", "نوشته‌ها | نیما افشارنادری", "یادداشت‌های مطبوعاتی، نکته‌ها، نقد رستوران و کافه و متن‌های جان کلام و جان ماجرا، نوشتهٔ نیما افشارنادری.", WPAGE),
     ("projects/retro/", "هات‌داگ رترو؛ از ایده تا اجرا | نیما افشارنادری", "داستان ساخت هات‌داگ رترو، رستورانی ۱۶ صندلی در نوشهر: کانسپت، فضا، منو، بسته‌بندی و اجرا.", RETRO),
     ("projects/pendar/", "پندار؛ سایت، پادکست و مؤسسه | نیما افشارنادری", "پندار از ۱۳۷۹: سایت فرهنگی‌هنری پندارنت، پادکست پندار، مؤسسهٔ فرهنگی هنری پندار و شب ادبیات افغانستان.", PENDAR),
+    ("projects/graffiti/", "گرافیتی‌ها | نیما افشارنادری", "عکس‌های نیما افشارنادری از گرافیتی‌ها و دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶، و نمایشگاه گروهی گرافیتی ایرانی.", GRAFFITI),
+    ("social-responsibility/unesco/", "همکاری با یونسکو؛ آموزش روزنامه‌نگاری در مدرسه | نیما افشارنادری", "کارگاه روزنامه‌دیواری در ۱۲ مدرسهٔ تهران، ۱۳۸۸؛ پروژهٔ مؤسسهٔ پندار با همکاری یونسکو و آموزش و پرورش، همراه با گزارش و کتابچهٔ راهنما.", UNESCO),
     ("projects/pishkhan/", "پیشخوان کتاب | نیما افشارنادری", "پیشخوان کتاب: برنامهٔ ویدئویی، صفحهٔ فیس‌بوک، نشست‌های همخوان، سه فروشگاه در رشت، تهران و کرمان و پنداربازار.", PISHKHAN),
 ]:
     (ROOT / path).mkdir(parents=True, exist_ok=True)
@@ -741,4 +786,4 @@ nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="i
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
