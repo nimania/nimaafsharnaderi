@@ -224,3 +224,5 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .player p{font-size:14px;color:#cfcfcd}
 .player .actions{margin-top:12px}
 .player button{border:0;font-family:inherit;cursor:pointer}
+.series{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.series a{font-weight:650;color:var(--red)}

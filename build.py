@@ -198,6 +198,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 </article>
 <ul class="pieces">{"".join(wcard(w) for w in latest_w)}</ul>
 </div>
+<p class="series"><strong>مجموعه‌ها:</strong> <a href="{N}/jan-kalam/">جان کلام</a> <a href="{N}/jan-e-majara/">جان ماجرا</a> <a href="{N}/noktehaye-nima/">نکته‌های نیما</a> <a href="{N}/media/">آرشیو آثار</a></p>
 </div></section>
 
 <section class="sec" id="books"><div class="wrap">
@@ -299,12 +300,12 @@ PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
 <nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
 
-<section id="retro"><h2><a href="retro/">هات‌داگ رترو</a></h2><div class="prose">
+<section id="retro"><h2><a href="../projects/retro/">هات‌داگ رترو</a></h2><div class="prose">
 {logos("../", "retro")}
 <p class="meta">نوشهر، ۱۴۰۵. از ایده تا اجرا</p>
-<a href="retro/" tabindex="-1" aria-hidden="true"><img class="lead-img" src="../assets/retro-room.webp" alt="" width="1200" height="851" loading="lazy"></a>
+<a href="../projects/retro/" tabindex="-1" aria-hidden="true"><img class="lead-img" src="../assets/retro-room.webp" alt="" width="1200" height="851" loading="lazy"></a>
 <p>رستورانی ۱۶ صندلی با حال‌وهوای داینرهای دههٔ ۱۹۵۰ و ۱۹۶۰؛ از داستان و تم تا منو، فضا، بسته‌بندی و روال کار.</p>
-<p><a href="retro/">صفحهٔ هات‌داگ رترو</a></p>
+<p><a href="../projects/retro/">صفحهٔ هات‌داگ رترو</a></p>
 </div></section>
 
 <section id="meshki"><h2>مشکی مدیا</h2><div class="prose">
@@ -317,18 +318,18 @@ PROJECTS = f"""<div class="wrap page">
 <p><a href="https://www.youtube.com/@meshkimedia">مشکی مدیا در یوتیوب</a></p>
 </div></section>
 
-<section id="pendar"><h2><a href="pendar/">پندار</a></h2><div class="prose" id="podcast">
+<section id="pendar"><h2><a href="../projects/pendar/">پندار</a></h2><div class="prose" id="podcast">
 {logos("../", "pendar")}
 <p class="meta">تهران، از ۱۳۷۹. بنیان‌گذار و سردبیر سایت</p>
 <p>سایتی فرهنگی‌هنری از سال‌های اول وب فارسی، یکی از نخستین پادکست‌های فارسی و مؤسسه‌ای با همین نام.</p>
-<p><a href="pendar/">صفحهٔ پندار</a></p>
+<p><a href="../projects/pendar/">صفحهٔ پندار</a></p>
 </div></section>
 
-<section id="pishkhan"><h2><a href="pishkhan/">پیشخوان کتاب</a></h2><div class="prose">
+<section id="pishkhan"><h2><a href="../projects/pishkhan/">پیشخوان کتاب</a></h2><div class="prose">
 {logos("../", "pishkhan")}
 <p class="meta">پروژه‌ای از پندار</p>
 <p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک، سه فروشگاه در رشت، تهران و کرمان، و فروشگاه آنلاین پنداربازار.</p>
-<p><a href="pishkhan/">صفحهٔ پیشخوان کتاب</a></p>
+<p><a href="../projects/pishkhan/">صفحهٔ پیشخوان کتاب</a></p>
 </div></section>
 
 <section id="badbadak"><h2>بادبادک</h2><div class="prose">
@@ -444,7 +445,7 @@ PENDAR = f"""<div class="wrap page">
 </div></section>
 
 <section><h2>مؤسسهٔ فرهنگی هنری پندار</h2><div class="prose">
-<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="../pishkhan/">پیشخوان کتاب</a>، <a href="../../social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
+<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="../../projects/pishkhan/">پیشخوان کتاب</a>، <a href="../../social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
 </div></section>
 
 <section><h2>شب ادبیات افغانستان</h2><div class="prose">
