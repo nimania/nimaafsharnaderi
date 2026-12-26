@@ -4,7 +4,7 @@
 
 - متن‌ها در `build.py` و ظاهر در `assets/site.css` است. پس از تغییر: `python3 build.py`
 - انتشار: GitHub Pages، شاخهٔ `main`، پوشهٔ ریشه.
-- اتصال دامنهٔ تازه: مقدار `ORIGIN` در `build.py` را عوض کنید و دوباره بسازید.
+- این نشانی نسخهٔ بررسی است. سایت اصلی https://nimania.net از مخزن `nimania/nimasdiner` منتشر می‌شود: `tools/import-personal-home.py` این مخزن را وارد می‌کند و کامیت تأییدشده در `content/personal-home/SOURCE` می‌آید.
 - فونت استعداد با مجوز SIL OFL 1.1 (`assets/Estedad-OFL.txt`).
 - مرز نقشهٔ ایران (`map-iran.svg.html`) از Natural Earth (مالکیت عمومی) از راه بستهٔ `world-atlas`.
 
