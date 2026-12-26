@@ -45,9 +45,9 @@ VER = {f: hashlib.sha256((ROOT / "assets" / f).read_bytes()).hexdigest()[:8] for
 
 
 def shell(path, title, desc, body, up="", schema=None, index=True):
-    script = f'\n<script src="{up}assets/site.js?v={VER["site.js"]}" defer></script>' if "data-telegram" in body or "data-video" in body or "data-filter" in body else ""
+    script = f'\n<script src="{up}assets/site.js?v={VER["site.js"]}" defer></script>' if "data-telegram" in body or "data-video" in body or "data-filter" in body or "data-search" in body else ""
     home = up or "./"
-    cur = {p: ' aria-current="page"' if path.startswith(p) else "" for p in ("videos/", "writing/", "ketab/", "about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
+    cur = {p: ' aria-current="page"' if path.startswith(p) else "" for p in ("videos/", "writing/", "ketab/", "jostoju/", "about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     robots = "" if index and not DRAFT else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
@@ -86,6 +86,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <li><a href="{up}nameh/"{cur["nameh/"]}>نامه</a></li>
 <li><a href="{up}about/"{cur["about/"]}>دربارهٔ من</a></li>
 <li><a href="#contact">تماس</a></li>
+<li class="find-link"><a href="{up}jostoju/"{cur["jostoju/"]}>جست‌وجو</a></li>
 </ul></nav>
 </div></header>
 <main id="main">
@@ -758,6 +759,51 @@ for path, title, desc, body in [
 ]:
     (ROOT / path).mkdir(parents=True, exist_ok=True)
     (ROOT / path / "index.html").write_text(shell(path, title, desc, body, up="../" * path.count("/")), "utf-8")
+
+
+# جست‌وجو: همهٔ مطالب در خود صفحه است و در مرورگر صاف می‌شود؛ چیزی به جایی فرستاده نمی‌شود.
+def plain(h):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", h)).split())
+
+
+def sitem(kind, title, url, note, text="", attrs=""):
+    return (f'<li data-t="{html.escape(plain(text), quote=True)}"><p class="meta">{kind}</p><h2><a {attrs}href="{html.escape(url, quote=True)}">{title}</a></h2>'
+            + (f"<p>{note}</p>" if note else "") + "</li>")
+
+
+def part(body, anchor):
+    return re.search(rf'<section id="{anchor}">.*?</section>', body, re.S).group()
+
+
+U = "../"
+SITEMS = [
+    sitem("پروژه", "هات‌داگ رترو", U + "projects/retro/", "رستورانی ۱۶ صندلی در نوشهر، از ایده تا اجرا", RETRO),
+    sitem("پروژه", "پندار", U + "projects/pendar/", "سایت فرهنگی‌هنری، پادکست و مؤسسه", PENDAR),
+    sitem("پروژه", "پیشخوان کتاب", U + "projects/pishkhan/", "برنامهٔ ویدئویی، صفحهٔ کتاب و سه فروشگاه", PISHKHAN),
+    sitem("پروژه", "گرافیتی‌ها", U + "projects/graffiti/", "عکس‌هایی از دیوارنوشته‌های تهران", GRAFFITI),
+    sitem("پروژه", "مشکی مدیا", U + "projects/#meshki", "ری‌کپ سریال‌های ترکی و تحلیل ریتینگ", part(PROJECTS, "meshki")),
+    sitem("پروژه", "بادبادک", U + "projects/#badbadak", "برنامهٔ ویدئویی سبک زندگی", part(PROJECTS, "badbadak")),
+    sitem("پروژه", "مستندسازی", U + "projects/#documentary", "", part(PROJECTS, "documentary")),
+    sitem("پروژه", "مشاوره", U + "projects/#consulting", "", part(PROJECTS, "consulting")),
+    sitem("پروژه", "نقاشی و طراحی", U + "projects/#painting", "", part(PROJECTS, "painting")),
+    sitem("مسئولیت اجتماعی", "همکاری با یونسکو", U + "social-responsibility/unesco/", "آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران", UNESCO),
+    sitem("مسئولیت اجتماعی", "کمپین ایثار", U + "social-responsibility/#isar", "", part(SOCIAL, "isar")),
+    sitem("مسئولیت اجتماعی", "ترویج کتاب‌خوانی", U + "social-responsibility/#reading", "", part(SOCIAL, "reading")),
+    sitem("کتاب", "کتاب‌ها", U + "ketab/", "عکاسی، ترجمه، پژوهش و کتاب‌های رستوران‌داری", KETAB + " " + " ".join(t for _, t in BOOKS)),
+    sitem("صفحه", "جدول و سرگرمی", U + "jadval/", "حل آنلاین و سفارش جدول", "پیام جدول سودوکو کلمات متقاطع"),
+    sitem("صفحه", "نامه", U + "nameh/", "عضویت با ایمیل و انتخاب موضوع", "خبرنامه"),
+    sitem("صفحه", "دربارهٔ من", U + "about/", "", ABOUT),
+] + [sitem(w["label"] + "، " + jalali(w["date"]), html.escape(w["title"]), w["url"], html.escape(w["summary"])) for w in WRITING] \
+  + [sitem("ویدئو، " + vmeta(v), vtitle(v), f'https://www.youtube.com/watch?v={v["id"]}', "", v["title"], f'data-video="{v["id"]}" ') for v in VIDEOS]
+SEARCH = f"""<div class="wrap page list" data-search>
+<h1>جست‌وجو</h1>
+<form class="form find" role="search" action="./"><label for="q">در ویدئوها، نوشته‌ها، پروژه‌ها و کتاب‌ها</label><input type="text" id="q" name="q" autocomplete="off" enterkeyhint="search" placeholder="مثلاً کافه شوکا"></form>
+<p class="meta" role="status" aria-live="polite"></p>
+<ul class="wlist">{"".join(SITEMS)}</ul>
+<p class="diner-find"><a href="{N}/search/">جست‌وجو در نیما داینر</a>، برای کتاب‌ها، ابزارها و مطالب رستوران‌داری</p>
+</div>"""
+(ROOT / "jostoju").mkdir(exist_ok=True)
+(ROOT / "jostoju/index.html").write_text(shell("jostoju/", "جست‌وجو | نیما افشارنادری", "جست‌وجو در ویدئوها، نوشته‌ها، پروژه‌ها و کتاب‌های نیما افشارنادری.", SEARCH, up="../", index=False), "utf-8")
 nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
