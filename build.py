@@ -79,7 +79,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <li><a href="{up}projects/"{cur["projects/"]}>پروژه‌ها</a></li>
 <li><a href="{up}jadval/"{cur["jadval/"]}>جدول</a></li>
 <li><a href="{up}social-responsibility/"{cur["social-responsibility/"]}>مسئولیت اجتماعی</a></li>
-<li><a href="{N}/">نیما داینر</a></li>
+<li><a href="{N}/diner/">نیما داینر</a></li>
 <li><a href="{up}nameh/"{cur["nameh/"]}>نامه</a></li>
 <li><a href="{up}about/"{cur["about/"]}>دربارهٔ من</a></li>
 <li><a href="#contact">تماس</a></li>
@@ -248,7 +248,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <div>
 <h2>نیما داینر</h2>
 <p>کتاب، ابزار و مشاوره برای کسی که رستوران یا کافه دارد، یا می‌خواهد داشته باشد.</p>
-<div class="actions"><a class="btn dark" href="{N}/consultation/">مشاورهٔ ۹۰ دقیقه‌ای</a><a class="btn line" href="{N}/library/">کتابخانه</a><a class="btn line" href="{N}/">سایت نیما داینر</a></div>
+<div class="actions"><a class="btn dark" href="{N}/consultation/">مشاورهٔ ۹۰ دقیقه‌ای</a><a class="btn line" href="{N}/library/">کتابخانه</a><a class="btn line" href="{N}/diner/">سایت نیما داینر</a></div>
 </div>
 <ul class="books">{books}</ul>
 </div></section>"""
