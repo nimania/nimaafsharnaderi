@@ -25,6 +25,9 @@ LOGOS = {
     "tabiat-zendeh": "طبیعت زنده", "zardband": "زردبند",
 }
 
+# نشان‌های عمودی یا مربعی که در ارتفاع معمول خوانا نیستند
+TALL = {"rasht-municipality", "tehran-municipality", "cheshmeh", "maktab-tehran", "tabiat-zendeh"}
+
 
 def logos(up, *names):
     """Official logo files only, from assets/logos/. A name without a file is left out."""
@@ -32,7 +35,8 @@ def logos(up, *names):
     for n in names:
         for ext in ("svg", "png", "webp"):
             if (ROOT / f"assets/logos/{n}.{ext}").exists():
-                items.append(f'<li><img src="{up}assets/logos/{n}.{ext}" alt="لوگوی {LOGOS[n]}"></li>')
+                tall = ' class="tall"' if n in TALL else ""
+                items.append(f'<li><img{tall} src="{up}assets/logos/{n}.{ext}" alt="لوگوی {LOGOS[n]}"></li>')
                 break
     return f'<ul class="logos">{"".join(items)}</ul>' if items else ""
 
@@ -203,7 +207,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم. نسخهٔ صوتی‌شان در <a href="https://shows.acast.com/audio-novel">پادکست</a> هست.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
 <li><h3>مشکی مدیا</h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها. <a href="../projects/#meshki">شرح</a></p></li>
-<li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. روی دورهٔ تازهٔ مجلهٔ پیام جدول هم کار می‌کنم. <a href="../jadval/">نمونه و سفارش</a></p>{logos("../", "payam-ma", "payam-jadval")}</li>
+<li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. <a href="../jadval/">نمونه و سفارش</a></p>{logos("../", "payam-ma")}</li>
 </ul></div></section>
 
 <section><h2>کتاب‌ها</h2><div class="prose"><ul>
@@ -419,13 +423,10 @@ JADVAL = f"""<div class="wrap page">
 <div class="actions"><a class="btn dark" href="#order">سفارش جدول</a><a class="btn line" href="#play">حل جدول</a></div>
 
 <section id="work"><h2>نمونه‌کارها</h2><div class="prose">
-{logos("../", "payam-ma", "payam-jadval")}
+{logos("../", "payam-ma")}
 <h3>جدول روزانهٔ پیام ما</h3>
 <p>شنبه تا چهارشنبه در روزنامهٔ پیام ما، با چاشنی محیط زیست و توسعهٔ پایدار. پاسخ‌نامه در شمارهٔ بعد چاپ می‌شود.</p>
 <p><a href="https://payamema.ir/%d8%ac%d8%af%d9%88%d9%84-%d8%a7%d9%85%d8%b1%d9%88%d8%b2/">جدول امروز</a>، <a href="https://payamema.ir/jadval/">آرشیو جدول‌ها</a></p>
-<h3>پیام جدول</h3>
-<p>ماهنامهٔ جدول و سرگرمی، وابسته به پیام ما. شمارهٔ اول دورهٔ تازه: دی ۱۴۰۵.</p>
-<p><a href="https://www.instagram.com/payamejadval">اینستاگرام پیام جدول</a></p>
 </div></section>
 
 <section id="play"><h2>حل جدول</h2><div class="prose">

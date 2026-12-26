@@ -12,6 +12,6 @@
 
 فقط فایل رسمی، بدون بازطراحی، در `assets/logos/` با نام ثابت (svg یا png یا webp). سایت با `python3 build.py` لوگوی موجود را در جای خودش می‌گذارد و لوگوی بی‌فایل را نشان نمی‌دهد.
 
-- موجود: `retro`، `pendar`، `payam-ma`، `payam-jadval`، `meshki-media`، `graffiti`، `pishkhan`
-- منتظر فایل: `badbadak`، `isar`، `cheshmeh`، `rasht-municipality`، `tehran-municipality`، `maktab-tehran`، `cinere`، `tabiat-zendeh`، `zardband`، `bukhara`، `pendarbazaar`
+- موجود: `retro`، `pendar`، `payam-ma`، `payam-jadval`، `meshki-media`، `graffiti`، `pishkhan`، `cheshmeh`، `rasht-municipality`، `tehran-municipality`، `maktab-tehran`، `cinere`، `tabiat-zendeh`، `zardband`، `bukhara`
+- منتظر فایل: `badbadak`، `isar`، `pendarbazaar`
 - `unesco`: فقط با مجوز کتبی یونسکو
