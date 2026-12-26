@@ -168,7 +168,9 @@ def filters(items, label):
 feat_v = next((v for v in VIDEOS if v["id"] == VCFG["featured"]), VIDEOS[0])
 latest_v = [v for v in VIDEOS if v is not feat_v][:6]
 feat_w = next((w for w in WRITING if w["url"] == WCFG["featured"]), WRITING[0])
-latest_w = [w for w in WRITING if w is not feat_w][:4]
+# صفحهٔ اول از هر دسته فقط تازه‌ترین نوشته را نشان می‌دهد
+latest_w = [(k, t, next((w for w in WRITING if w["kind"] == k and w is not feat_w), None)) for k, t in KINDS]
+wcols = "".join(f'<li><p class="kind"><a href="writing/#{k}">{t}</a></p><h3><a href="{w["url"]}">{html.escape(w["title"])}</a></h3><p>{html.escape(w["summary"])}</p><p class="meta">{jalali(w["date"])}</p></li>' for k, t, w in latest_w if w)
 
 
 FIDIBO = "https://fidibo.com/book/67054-%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B9%DA%A9%D8%B3-%D9%86%D8%A7%D8%A8"
@@ -195,14 +197,11 @@ HOME = f"""<section class="hero"><div class="wrap">
 
 <section class="sec" id="writing"><div class="wrap">
 <div class="head"><h2>نوشته‌ها</h2><a class="more" href="writing/">همهٔ نوشته‌ها</a></div>
-<div class="writing">
-<article class="main-piece">
-<p class="meta">{feat_w["label"]}، {jalali(feat_w["date"])}</p>
+<article class="wfeat">
 <h3><a href="{feat_w["url"]}">{html.escape(feat_w["title"])}</a></h3>
-<p>{WCFG["featured_note"]}</p>
+<div><p>{WCFG["featured_note"]}</p><p class="meta">{feat_w["label"]}، {jalali(feat_w["date"])}</p></div>
 </article>
-<ul class="pieces">{"".join(wcard(w) for w in latest_w)}</ul>
-</div>
+<ul class="wcols">{wcols}</ul>
 <p class="series"><strong>مجموعه‌ها:</strong> <a href="{N}/jan-kalam/">جان کلام</a> <a href="{N}/jan-e-majara/">جان ماجرا</a> <a href="{N}/noktehaye-nima/">نکته‌های نیما</a> <a href="{N}/media/">آرشیو آثار</a></p>
 </div></section>
 
