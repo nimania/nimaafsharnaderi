@@ -208,7 +208,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 </ul>
 </div></section>
 
-<section class="diner slim" id="diner"><div class="wrap">
+<section class="diner" id="diner"><div class="wrap">
 <div><h2>نیما داینر</h2><p>کتاب، ابزار و مشاوره برای رستوران و کافه</p></div>
 <div class="actions" id="get-book"><a class="btn dark" href="{N}/diner/">سایت نیما داینر</a><a class="btn line" href="{N}/consultation/">مشاوره</a><a class="btn line" href="{N}/library/">کتابخانه</a><a class="btn line" href="{N}/diner/advertising/">آگهی و همکاری</a></div>
 </div></section>"""
