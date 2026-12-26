@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).parent
 
 def shell(path, title, desc, body, up="", schema=None, index=True):
     home = up or "./"
-    cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "social-responsibility/")}
+    cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "projects/", "social-responsibility/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     robots = "" if index else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
@@ -45,6 +45,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <li><a href="{home}#videos">ویدئوها</a></li>
 <li><a href="{home}#writing">نوشته‌ها</a></li>
 <li><a href="{home}#books">کتاب‌ها</a></li>
+<li><a href="{up}projects/"{cur["projects/"]}>پروژه‌ها</a></li>
 <li><a href="{up}social-responsibility/"{cur["social-responsibility/"]}>مسئولیت اجتماعی</a></li>
 <li><a href="{N}/">نیما داینر</a></li>
 <li><a href="{up}about/"{cur["about/"]}>دربارهٔ من</a></li>
@@ -122,6 +123,14 @@ HOME = f"""<section class="hero"><div class="wrap">
 </div>
 </div></section>
 
+<section class="sec" id="projects"><div class="wrap">
+<div class="head"><h2>پروژه‌ها</h2><a class="more" href="projects/">شرح پروژه‌ها</a></div>
+<div class="duo">
+<a href="projects/#retro"><img src="assets/retro-room.webp" alt="میز و صندلی قرمز هات‌داگ رترو با جعبهٔ برند روی میز" width="1200" height="851" loading="lazy"><h3>هات‌داگ رترو</h3><p>از ایده تا اجرای یک رستوران ۱۶ صندلی در نوشهر؛ ۱۴۰۵.</p></a>
+<a href="projects/#pendar" class="plain"><h3>پندار</h3><p>سایت فرهنگی‌هنری که از ۱۳۷۹ منتشرش کردم، و مؤسسه‌ای که پروژه‌های فرهنگی از دلش درآمد.</p></a>
+</div>
+</div></section>
+
 <section class="sec" id="social"><div class="wrap">
 <div class="head"><h2>مسئولیت اجتماعی</h2><a class="more" href="social-responsibility/">شرح پروژه‌ها</a></div>
 <ul class="programs">
@@ -158,6 +167,7 @@ ABOUT = f"""<div class="wrap page">
 </ul></div></section>
 
 <section><h2>پیش از این</h2><div class="prose"><ul>
+<li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="../projects/#pendar">شرح</a></p></li>
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>گردهمایی آنلاین کتاب‌خوان‌های ایرانی.</p></li>
@@ -168,6 +178,31 @@ ABOUT = f"""<div class="wrap page">
 <section><h2>چطور کار می‌کنم</h2><div class="prose">
 <p>از مسئله شروع می‌کنم، نه از نظریه. واقعیت، نقل‌قول، فرضیه و نظر خودم را از هم جدا می‌کنم و جایی که شواهد کافی نیست، همان را می‌گویم.</p>
 <p>در جان کلام، حرفِ گوینده را روایت می‌کنم. نقل یک دیدگاه به معنی تأیید آن نیست.</p>
+</div></section>
+</div>"""
+
+PROJECTS = f"""<div class="wrap page">
+<h1>پروژه‌ها</h1>
+
+<section id="retro"><h2>هات‌داگ رترو</h2><div class="prose">
+<p class="meta">نوشهر، ۱۴۰۵. از ایده تا اجرا</p>
+<p>رستورانی ۱۶ صندلی با حال‌وهوای داینرهای دههٔ ۱۹۵۰ و ۱۹۶۰. از داستان و تم شروع کردم و همان را تا منو، فضا، بسته‌بندی و روال کار آشپزخانه و سالن پیش بردم.</p>
+<ul class="shots">
+<li><img src="../assets/retro-neon.webp" alt="تابلوی نئون هات‌داگ رترو در شب" width="1000" height="750" loading="lazy"></li>
+<li><img src="../assets/retro-box.webp" alt="جعبهٔ قرمز و سفید هات‌داگ رترو با تصویرسازی فضایی" width="1000" height="750" loading="lazy"></li>
+<li class="wide"><img src="../assets/retro-room.webp" alt="سالن رترو؛ دیوار قرمز و آبی و میز دونفره" width="1200" height="851" loading="lazy"></li>
+</ul>
+<h3>کانسپت و داستان</h3><p>یک غذای ساده، در جایی که دلیلی برای نشستن بدهد: فیروزه‌ای، قرمز، شطرنجی و موسیقی همان سال‌ها.</p>
+<h3>منو</h3><p>منوی کوتاه با هات‌داگ در مرکز، تا آشپزخانهٔ کوچک از پسش بربیاید.</p>
+<h3>اجرا و راه‌اندازی</h3><p>پیگیری ساخت و تجهیز، نوشتن روال‌های کاری و باز کردن رستوران.</p>
+</div></section>
+
+<section id="pendar"><h2>پندار</h2><div class="prose">
+<p class="meta">تهران، از ۱۳۷۹. بنیان‌گذار و سردبیر سایت</p>
+<h3>سایت پندار (پندارنت)</h3>
+<p>سایتی فرهنگی‌هنری دربارهٔ ادبیات، موسیقی، سینما و نمایش و هنرهای تجسمی، از سال‌های اول وب فارسی. در طرح «پندار ۸۳» بخش‌های زندگی و فناوری اطلاعات هم به آن اضافه شد و قرار شد هر مطلب بتواند عکس، صدا، فیلم و نظر خواننده داشته باشد.</p>
+<h3>مؤسسهٔ فرهنگی هنری پندار</h3>
+<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. پیشخوان کتاب، <a href="../social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
 </div></section>
 </div>"""
 
@@ -208,10 +243,12 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "index.html").write_text(shell("", T, "سایت شخصی نیما افشارنادری: ویدئوها، نوشته‌ها، کتاب‌ها و مشاورهٔ نیما داینر.", HOME, schema=person), "utf-8")
 (ROOT / "about").mkdir(exist_ok=True)
 (ROOT / "about/index.html").write_text(shell("about/", "دربارهٔ نیما افشارنادری", "نیما افشارنادری کیست، امروز چه می‌کند و پیش از این چه کرده است.", ABOUT, up="../"), "utf-8")
+(ROOT / "projects").mkdir(exist_ok=True)
+(ROOT / "projects/index.html").write_text(shell("projects/", "پروژه‌ها | نیما افشارنادری", "پروژه‌های نیما افشارنادری: هات‌داگ رترو از ایده تا اجرا، سایت پندار و مؤسسهٔ فرهنگی هنری پندار.", PROJECTS, up="../"), "utf-8")
 (ROOT / "social-responsibility").mkdir(exist_ok=True)
 (ROOT / "social-responsibility/index.html").write_text(shell("social-responsibility/", "مسئولیت اجتماعی | نیما افشارنادری", "پروژه‌های اجتماعی نیما افشارنادری: آموزش روزنامه‌نگاری در مدرسه، کمپین ایثار و ترویج کتاب‌خوانی.", SOCIAL, up="../"), "utf-8")
 nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url></urlset>\n', "utf-8")
