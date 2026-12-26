@@ -173,7 +173,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <section class="sec" id="more"><div class="wrap">
 <ul class="programs two">
 <li><h3><a href="jadval/">جدول و سرگرمی</a></h3><p>طراحی جدول برای روزنامه، کافه، رستوران و سازمان؛ با یک جدول کوچک که همان‌جا حل می‌شود.</p></li>
-<li><h3><a href="nameh/">نامه</a></h3><p>ماهی یک نامه از من، دربارهٔ موضوع‌هایی که خودتان انتخاب می‌کنید.</p></li>
+<li><h3><a href="nameh/">نامه</a></h3><p>عضو شوید و موضوع‌هایتان را انتخاب کنید: رستوران‌داری، آشپزی، عکاسی، اقتصاد رفتاری و چند موضوع دیگر.</p></li>
 </ul>
 </div></section>
 
@@ -484,54 +484,63 @@ JADVAL = f"""<div class="wrap page">
 </div></section>
 </div>"""
 
+# نشانی /exec از signup/README.md؛ خالی یعنی فرم متن آماده برای تلگرام می‌دهد
+SIGNUP = ""
+WHO = ["رستوران یا کافه دارم", "در صنعت غذا کار می‌کنم", "می‌خواهم رستوران یا کافه راه بیندازم", "آشپزی را دوست دارم", "ویدئوها و نوشته‌هایتان را دنبال می‌کنم"]
+TOPICS = [
+    ("رستوران و صنعت غذا", ["راه‌اندازی و مدیریت رستوران", "منو و قیمت‌گذاری", "بازاریابی و شبکه‌های اجتماعی رستوران", "آشپزی و دستور غذا"]),
+    ("رفتار و رسانه", ["اقتصاد رفتاری و تصمیم‌گیری", "تحلیل خبر و رسانه", "جان کلام و کتاب"]),
+    ("هنر و سرگرمی", ["عکاسی", "نقاشی و روایت‌های شخصی", "جدول و معما"]),
+]
+topics = "".join(f'<div class="group"><p class="label">{g}</p>{opts("موضوع‌ها", items)}</div>' for g, items in TOPICS)
+PRIVACY = ("<p>اطلاعاتتان در فهرستی خصوصی در حساب گوگل من ثبت می‌شود و روی سایت نمی‌آید.</p>" if SIGNUP else
+           "<p>این صفحه چیزی را ذخیره نمی‌کند. متن درخواست در مرورگر خودتان ساخته می‌شود و خودتان آن را در تلگرام برای من می‌فرستید.</p>")
+
 NAMEH = f"""<div class="wrap page">
 <h1>نامه</h1>
-<p class="intro">ماهی یک نامه برایتان می‌نویسم: یک یادداشت کوتاه، چند خط دربارهٔ موضوعی که خودتان انتخاب کرده‌اید، و یک معما.</p>
-<div class="actions"><a class="btn dark" href="#join">می‌خواهم نامه بگیرم</a></div>
+<p class="intro">بگویید به چه چیزهایی علاقه دارید تا دربارهٔ همان‌ها برایتان بنویسم: از رستوران‌داری و آشپزی تا عکاسی و اقتصاد رفتاری.</p>
+<div class="actions"><a class="btn dark" href="#join">عضو می‌شوم</a></div>
 
-<section id="what"><h2>نامه چیست؟</h2><div class="prose">
-<p>نوشته‌ای است از من به شما، نه از یک رسانه به مخاطبانش. چیزی را می‌نویسم که در ویدئو جا نمی‌شود: فکری که هنوز کامل نیست، آدمی که از او یاد گرفته‌ام، یا پرسشی که جوابش را ندارم.</p>
-<h3>در هر نامه</h3>
-<ul class="dots">
-<li>یک یادداشت، حدود سیصد کلمه.</li>
-<li>یکی دو تکهٔ کوتاه از موضوع‌هایی که انتخاب کرده‌اید.</li>
-<li>یک معمای کوچک که پاسخش در نامهٔ بعد می‌آید.</li>
-<li>یک پرسش از شما. جواب بدهید؛ خودم می‌خوانم.</li>
-</ul>
-</div></section>
-
-<section id="difference"><h2>چه فرقی با خبرنامه دارد؟</h2><div class="prose">
-<ul class="dots">
-<li>خبرنامه خبر کارهای تازه را می‌دهد. نامه خودش نوشته‌ای تازه است و اول به دست شما می‌رسد.</li>
-<li>خبرنامه برای همه یکی است. بخشی از نامه به انتخاب شما بستگی دارد.</li>
-<li>خبرنامه یک‌طرفه است. نامه جواب هم دارد.</li>
-<li>ماهی یکی است، نه هر روز.</li>
-</ul>
-</div></section>
-
-<section id="join"><h2>نامه بگیرید</h2><div class="prose">
-<form class="form" data-telegram data-title="می‌خواهم نامه بگیرم">
-<fieldset data-min-one><legend>دربارهٔ چه چیزهایی برایتان بنویسم؟</legend>
-{opts("علاقه‌مندی‌ها", ["تحلیل رفتار و تصمیم", "جان کلام و کتاب", "رستوران و کافه", "جدول و سرگرمی", "عکس، نقاشی و روایت‌های شخصی"])}
+<section id="join"><h2>عضویت</h2><div class="prose">
+<p>نامه‌ها هنوز شروع نشده است. حالا عضو شوید تا از شمارهٔ اول برایتان بفرستم.</p>
+<form class="form" data-telegram data-endpoint="{SIGNUP}" data-title="می‌خواهم نامه بگیرم">
+<fieldset><legend>کدام دربارهٔ شما درست است؟ <span class="hint">اختیاری</span></legend>
+{opts("دربارهٔ من", WHO)}</fieldset>
+<fieldset data-min-one><legend>دربارهٔ چه چیزهایی برایتان بفرستم؟</legend>
+<div class="groups">{topics}</div>
 <p class="err" role="alert"></p></fieldset>
-<div class="field"><label class="label" for="n-mail">ایمیل</label><input id="n-mail" type="email" name="ایمیل" dir="ltr" autocomplete="email" required></div>
-<div class="field"><label class="label" for="n-name">نام <span class="hint">اختیاری</span></label><input id="n-name" type="text" name="نام" autocomplete="name"></div>
-<div class="field"><label class="label" for="n-social">صفحهٔ شما در شبکه‌های اجتماعی <span class="hint">اختیاری</span></label><input id="n-social" type="text" name="شبکه‌های اجتماعی" dir="ltr"></div>
+<div class="field"><label class="label" for="n-other">موضوع دیگری در نظر دارید؟ <span class="hint">اختیاری</span></label><input id="n-other" type="text" name="موضوع دیگر" data-key="other_topic" maxlength="200"></div>
+<div class="field"><label class="label" for="n-mail">ایمیل</label><input id="n-mail" type="email" name="ایمیل" data-key="email" dir="ltr" autocomplete="email" maxlength="254" required></div>
+<div class="field"><label class="label" for="n-name">نام <span class="hint">اختیاری</span></label><input id="n-name" type="text" name="نام" data-key="name" autocomplete="name" maxlength="100"></div>
+<div class="field"><label class="label" for="n-social">صفحهٔ شما در شبکه‌های اجتماعی <span class="hint">اختیاری</span></label><input id="n-social" type="text" name="شبکه‌های اجتماعی" data-key="social" dir="ltr" maxlength="200"></div>
 <fieldset><legend>نامهٔ کاغذی</legend>
-<label class="opt"><input type="checkbox" name="نامهٔ کاغذی" value="بله" data-paper><span>اگر روزی نامهٔ کاغذی فرستادم، برای من هم بفرست.</span></label>
+<label class="opt"><input type="checkbox" name="نامهٔ کاغذی" value="بله" data-key="paper" data-paper><span>اگر روزی نامهٔ کاغذی فرستادید، برای من هم بفرستید.</span></label>
 <p class="hint">قولش را نمی‌دهم، اما شاید یک روز پستچی نامه‌ای از من برایتان بیاورد.</p>
 <div data-paper-fields hidden>
-<div class="field"><label class="label" for="n-addr">نشانی پستی و کد پستی <span class="hint">اختیاری</span></label><textarea id="n-addr" name="نشانی" rows="3" autocomplete="street-address"></textarea></div>
-<div class="field"><label class="label" for="n-tel">شمارهٔ تلفن <span class="hint">اختیاری، برای پستچی</span></label><input id="n-tel" type="tel" name="تلفن" dir="ltr" autocomplete="tel"></div>
+<div class="field"><label class="label" for="n-addr">نشانی پستی و کد پستی <span class="hint">اختیاری</span></label><textarea id="n-addr" name="نشانی" data-key="address" rows="3" autocomplete="street-address" maxlength="500"></textarea></div>
+<div class="field"><label class="label" for="n-tel">شمارهٔ تلفن <span class="hint">اختیاری، برای پستچی</span></label><input id="n-tel" type="tel" name="تلفن" data-key="phone" dir="ltr" autocomplete="tel" maxlength="30"></div>
 </div></fieldset>
-<div class="actions"><button class="btn dark">آماده کردن درخواست</button></div>
+<label class="opt"><input type="checkbox" name="رضایت" value="بله" data-key="consent" required><span>موافقم نامه و اطلاعات مربوط به این موضوع‌ها برایم فرستاده شود.</span></label>
+<div class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="actions"><button class="btn dark">{"عضو می‌شوم" if SIGNUP else "آماده کردن درخواست"}</button></div>
+<p class="done" role="status"></p>
 {RESULT.replace("ID", "n-out")}
 </form>
 </div></section>
 
+<section id="what"><h2>نامه چیست؟</h2><div class="prose">
+<p>نوشته‌ای است از من به شما، نه از یک رسانه به مخاطبانش. چیزی را می‌نویسم که در ویدئو جا نمی‌شود، همراه با اطلاعات و تجربه‌هایی از موضوع‌هایی که انتخاب کرده‌اید.</p>
+<h3>چه فرقی با خبرنامه دارد؟</h3>
+<ul class="dots">
+<li>خبرنامه خبر کارهای تازه را می‌دهد. نامه خودش نوشته‌ای تازه است.</li>
+<li>خبرنامه برای همه یکی است. محتوای نامه به انتخاب شما بستگی دارد.</li>
+<li>خبرنامه یک‌طرفه است. به نامه می‌شود جواب داد.</li>
+</ul>
+</div></section>
+
 <section id="privacy"><h2>اطلاعات شما</h2><div class="prose">
-<p>این صفحه چیزی را ذخیره نمی‌کند. متن درخواست در مرورگر خودتان ساخته می‌شود و خودتان آن را در تلگرام برای من می‌فرستید.</p>
-<p>اطلاعاتتان را فقط برای فرستادن نامه استفاده می‌کنم و به کسی نمی‌دهم. هر وقت نخواستید، در تلگرام بنویسید تا پاکشان کنم.</p>
+{PRIVACY}
+<p>فقط برای فرستادن نامه از آن استفاده می‌کنم و به کسی نمی‌دهم. هر وقت نخواستید، در <a href="{TG}">تلگرام</a> بنویسید تا پاکش کنم.</p>
 </div></section>
 </div>"""
 
@@ -553,7 +562,7 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "jadval").mkdir(exist_ok=True)
 (ROOT / "jadval/index.html").write_text(shell("jadval/", "جدول و سرگرمی؛ نمونه و سفارش | نیما افشارنادری", "طراحی جدول کلمات متقاطع، سودوکو و سرگرمی فارسی برای روزنامه، رستوران، کافه و سازمان؛ نمونه‌کار، حل آنلاین و سفارش.", JADVAL, up="../"), "utf-8")
 (ROOT / "nameh").mkdir(exist_ok=True)
-(ROOT / "nameh/index.html").write_text(shell("nameh/", "نامه | نیما افشارنادری", "ماهی یک نامه از نیما افشارنادری: یک یادداشت کوتاه، موضوع‌هایی که خودتان انتخاب می‌کنید و یک معما.", NAMEH, up="../"), "utf-8")
+(ROOT / "nameh/index.html").write_text(shell("nameh/", "نامه | نیما افشارنادری", "عضویت در نامه‌های نیما افشارنادری دربارهٔ رستوران‌داری، صنعت غذا، آشپزی، عکاسی، اقتصاد رفتاری و کتاب.", NAMEH, up="../"), "utf-8")
 nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
