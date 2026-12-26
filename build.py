@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """سازندهٔ سایت. متن‌ها همین‌جا هستند؛ پس از تغییر: python3 build.py
 برای اتصال دامنهٔ تازه فقط ORIGIN را عوض کنید (همهٔ لینک‌های داخلی نسبی‌اند)."""
-import datetime, html, json, pathlib, re
+import datetime, hashlib, html, json, pathlib, re
 
 ORIGIN = "https://nimania.github.io/nimaafsharnaderi"
 YT = "https://www.youtube.com/@nimaafsharnaderi"
@@ -41,8 +41,11 @@ def logos(up, *names):
     return f'<ul class="logos">{"".join(items)}</ul>' if items else ""
 
 
+VER = {f: hashlib.sha256((ROOT / "assets" / f).read_bytes()).hexdigest()[:8] for f in ("site.js", "site.css")}  # نسخهٔ قدیمی از حافظهٔ مرورگر خوانده نشود
+
+
 def shell(path, title, desc, body, up="", schema=None, index=True):
-    script = f'\n<script src="{up}assets/site.js" defer></script>' if "data-telegram" in body or "data-video" in body or "data-filter" in body else ""
+    script = f'\n<script src="{up}assets/site.js?v={VER["site.js"]}" defer></script>' if "data-telegram" in body or "data-video" in body or "data-filter" in body else ""
     home = up or "./"
     cur = {p: ' aria-current="page"' if path.startswith(p) else "" for p in ("videos/", "writing/", "about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
@@ -65,7 +68,7 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <meta name="theme-color" content="#1b1c1e">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/Estedad.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v={VER["site.css"]}">
 {ld}
 </head>
 <body>
