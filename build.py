@@ -101,8 +101,8 @@ HOME = f"""<section class="hero"><div class="wrap">
 <p>گردشگری و خانهٔ دوم چگونه امکان سکونت را برای ساکنان دائمی شمال دشوارتر کرده‌اند.</p>
 </article>
 <ul class="pieces">
-<li><p class="meta">نکته‌های نیما</p><h3><a href="{N}/noktehaye-nima/baraye-emrooz-ham-are/">برای امروز هم می‌گفتی آره؟</a></h3><p>چرا وقت آزادِ دو هفتهٔ بعد را بیشتر از آنچه هست تصور می‌کنیم.</p></li>
-<li><p class="meta">جانِ ماجرا</p><h3><a href="{N}/jan-e-majara/bimarestanha-dar-jang/">بیمارستان‌ها در جنگ؛ قطعنامهٔ تازه چه می‌گوید؟</a></h3><p>اختلال دیجیتال در درمان هم وارد متن شورای امنیت شد.</p></li>
+<li><p class="meta"><a href="{N}/noktehaye-nima/">نکته‌های نیما</a></p><h3><a href="{N}/noktehaye-nima/baraye-emrooz-ham-are/">برای امروز هم می‌گفتی آره؟</a></h3><p>چرا وقت آزادِ دو هفتهٔ بعد را بیشتر از آنچه هست تصور می‌کنیم.</p></li>
+<li><p class="meta"><a href="{N}/jan-e-majara/">جانِ ماجرا</a></p><h3><a href="{N}/jan-e-majara/bimarestanha-dar-jang/">بیمارستان‌ها در جنگ؛ قطعنامهٔ تازه چه می‌گوید؟</a></h3><p>اختلال دیجیتال در درمان هم وارد متن شورای امنیت شد.</p></li>
 </ul>
 </div>
 </div></section>
