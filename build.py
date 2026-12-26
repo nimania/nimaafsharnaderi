@@ -11,6 +11,26 @@ ROLE = "روزنامه‌نگار و تحلیلگر رفتار و استراتژ
 ROOT = pathlib.Path(__file__).parent
 
 
+LOGOS = {
+    "retro": "هات‌داگ رترو", "pendar": "پندار", "payam-ma": "روزنامهٔ پیام ما",
+    "payam-jadval": "پیام جدول", "pishkhan": "پیشخوان کتاب", "badbadak": "بادبادک",
+    "isar": "کمپین ایثار", "unesco": "یونسکو", "cheshmeh": "نشر چشمه",
+    "rasht-municipality": "شهرداری رشت", "tehran-municipality": "شهرداری تهران",
+    "maktab-tehran": "مکتب تهران", "cinere": "سینره",
+}
+
+
+def logos(up, *names):
+    """Official logo files only, from assets/logos/. A name without a file is left out."""
+    items = []
+    for n in names:
+        for ext in ("svg", "png", "webp"):
+            if (ROOT / f"assets/logos/{n}.{ext}").exists():
+                items.append(f'<li><img src="{up}assets/logos/{n}.{ext}" alt="لوگوی {LOGOS[n]}"></li>')
+                break
+    return f'<ul class="logos">{"".join(items)}</ul>' if items else ""
+
+
 def shell(path, title, desc, body, up="", schema=None, index=True):
     home = up or "./"
     cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "projects/", "social-responsibility/")}
@@ -100,6 +120,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <div class="head"><h2>نوشته‌ها</h2><a class="more" href="{N}/media/">آرشیو آثار</a></div>
 <div class="writing">
 <article class="main-piece">
+{logos("", "payam-ma")}
 <p class="meta">روزنامهٔ پیام ما، ۲۴ آذر ۱۴۰۵</p>
 <h3><a href="https://payamema.ir/payam/179011/tourism-second-homes-housing-northern-iran/">چرا شمال ایران دیگر برای شمالی‌ها ساخته نمی‌شود؟</a></h3>
 <p>گردشگری و خانهٔ دوم چگونه امکان سکونت را برای ساکنان دائمی شمال دشوارتر کرده‌اند.</p>
@@ -160,7 +181,7 @@ ABOUT = f"""<div class="wrap page">
 <section><h2>امروز</h2><div class="prose"><ul>
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
-<li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم.</p></li>
+<li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. روی دورهٔ تازهٔ مجلهٔ پیام جدول هم کار می‌کنم.</p>{logos("../", "payam-ma", "payam-jadval")}</li>
 </ul></div></section>
 
 <section><h2>کتاب‌ها</h2><div class="prose"><ul>
@@ -177,7 +198,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/#pishkhan">شرح</a></p></li>
 <li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/#badbadak">شرح</a></p></li>
-<li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p></li>
+<li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p>{logos("../", "cheshmeh")}</li>
 </ul></div></section>
 
 <section><h2>چطور کار می‌کنم</h2><div class="prose">
@@ -191,6 +212,7 @@ PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
 
 <section id="retro"><h2>هات‌داگ رترو</h2><div class="prose">
+{logos("../", "retro")}
 <p class="meta">نوشهر، ۱۴۰۵. از ایده تا اجرا</p>
 <p>رستورانی ۱۶ صندلی با حال‌وهوای داینرهای دههٔ ۱۹۵۰ و ۱۹۶۰. از داستان و تم شروع کردم و همان را تا منو، فضا، بسته‌بندی و روال کار آشپزخانه و سالن پیش بردم.</p>
 <ul class="shots">
@@ -204,6 +226,7 @@ PROJECTS = f"""<div class="wrap page">
 </div></section>
 
 <section id="pendar"><h2>پندار</h2><div class="prose">
+{logos("../", "pendar")}
 <p class="meta">تهران، از ۱۳۷۹. بنیان‌گذار و سردبیر سایت</p>
 <h3>سایت پندار (پندارنت)</h3>
 <p>سایتی فرهنگی‌هنری دربارهٔ ادبیات، موسیقی، سینما و نمایش و هنرهای تجسمی، از سال‌های اول وب فارسی. در طرح «پندار ۸۳» بخش‌های زندگی و فناوری اطلاعات هم به آن اضافه شد و قرار شد هر مطلب بتواند عکس، صدا، فیلم و نظر خواننده داشته باشد.</p>
@@ -212,6 +235,7 @@ PROJECTS = f"""<div class="wrap page">
 </div></section>
 
 <section id="pishkhan"><h2>پیشخوان کتاب</h2><div class="prose">
+{logos("../", "pishkhan", "pendar", "cheshmeh", "rasht-municipality", "maktab-tehran")}
 <p class="meta">پروژه‌ای از پندار</p>
 <h3>برنامهٔ ویدئویی</h3>
 <p>از نخستین برنامه‌های مستقل فرهنگی یوتیوب که داخل ایران ساخته شد. هر قسمت سه کتاب تازه را با حضور نویسنده یا شاعرش معرفی می‌کرد. در ۱۳۹۰ با همکاری نشر چشمه منتشر می‌شد.</p>
@@ -228,6 +252,7 @@ PROJECTS = f"""<div class="wrap page">
 </div></section>
 
 <section id="badbadak"><h2>بادبادک</h2><div class="prose">
+{logos("../", "badbadak", "cinere")}
 <p class="meta">۱۳۹۰</p>
 <p>برنامه‌ای ویدئویی دربارهٔ سبک زندگی، با محوریت جوان‌ها: از معرفی پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز.</p>
 <p>بعدها وب‌سایت بادبادک با همکاری شرکت سینره کار کرد. سایت امروز فعال نیست.</p>
@@ -239,6 +264,7 @@ SOCIAL = f"""<div class="wrap page">
 <p class="intro">پروژه‌هایی که در آن‌ها رسانه وسیلهٔ آموزش و مشارکت بوده است.</p>
 
 <section id="school"><h2>همکاری با یونسکو</h2><div class="prose">
+{logos("../", "unesco", "pendar")}
 <p class="meta">تهران، بهمن ۱۳۸۸. مدیر پروژه</p>
 <h3>آموزش روزنامه‌نگاری در ۱۲ مدرسه</h3>
 <p>دانش‌آموزان ۱۲ مدرسهٔ دخترانه و پسرانه، از دبستان تا دبیرستان، در سه هفته یاد گرفتند خبر و گزارش بنویسند، مصاحبه کنند و روزنامه‌دیواری خودشان را دربیاورند. از هر مدرسه گروهی پنج‌نفره در کارگاه بود.</p>
@@ -255,6 +281,7 @@ SOCIAL = f"""<div class="wrap page">
 </div></section>
 
 <section id="isar"><h2>کمپین ایثار</h2><div class="prose">
+{logos("../", "isar", "pendar", "tehran-municipality")}
 <p class="meta">۱۳۹۳ و ۱۳۹۴. طراحی و اجرا</p>
 <p>کمپینی آنلاین که ایثار را در کارهای کوچک و روزمره نشان می‌داد: ترمز کردن برای عابر، یا یک دقیقه وقت گذاشتن برای کمک به کسی.</p>
 <p>وب‌سایت و صفحه‌های کمپین را راه انداختیم و با متن، عکس و ویدئو سراغ مخاطب رفتیم. از مردم می‌پرسیدیم ایثار برایشان چه معنایی دارد و واکنششان به هر قالب را می‌سنجیدیم.</p>

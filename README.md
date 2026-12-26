@@ -7,3 +7,11 @@
 - اتصال دامنهٔ تازه: مقدار `ORIGIN` در `build.py` را عوض کنید و دوباره بسازید.
 - فونت استعداد با مجوز SIL OFL 1.1 (`assets/Estedad-OFL.txt`).
 - مرز نقشهٔ ایران (`map-iran.svg.html`) از Natural Earth (مالکیت عمومی) از راه بستهٔ `world-atlas`.
+
+## لوگوها
+
+فقط فایل رسمی، بدون بازطراحی، در `assets/logos/` با نام ثابت (svg یا png یا webp). سایت با `python3 build.py` لوگوی موجود را در جای خودش می‌گذارد و لوگوی بی‌فایل را نشان نمی‌دهد.
+
+- موجود: `retro`، `pendar`، `payam-ma`
+- منتظر فایل: `payam-jadval`، `pishkhan`، `badbadak`، `isar`، `cheshmeh`، `rasht-municipality`، `tehran-municipality`، `maktab-tehran`، `cinere`
+- `unesco`: فقط با مجوز کتبی یونسکو
