@@ -15,3 +15,9 @@
 - موجود: `retro`، `pendar`، `payam-ma`، `payam-jadval`، `meshki-media`، `graffiti`، `pishkhan`، `cheshmeh`، `rasht-municipality`، `tehran-municipality`، `maktab-tehran`، `cinere`، `tabiat-zendeh`، `zardband`، `bukhara`
 - منتظر فایل: `badbadak`، `isar`، `pendarbazaar`
 - `unesco`: فقط با مجوز کتبی یونسکو
+
+## ویدئوها و نوشته‌ها
+
+- GitHub Actions هر چهار ساعت `tools/fetch_videos.py` و `tools/fetch_writing.py` را اجرا می‌کند، سایت را می‌سازد و منتشر می‌کند.
+- برنامهٔ هر ویدئو از نام آن در عنوان یوتیوب تشخیص داده می‌شود؛ فهرست برنامه‌ها، پلی‌لیست‌ها و ویدئوی بزرگ صفحهٔ اول (`featured`) در `content/video-programs.json` است.
+- یادداشت‌های مطبوعاتی و نوشتهٔ برگزیده دستی در `content/writing-sources.json` وارد می‌شوند؛ بقیه از سایت nimania.net می‌آید.

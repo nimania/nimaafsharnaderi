@@ -144,4 +144,19 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok, manual); else manual();
     });
   });
+
+  // دسته‌بندی ویدئوها و نوشته‌ها؛ انتخاب در نشانی صفحه می‌ماند.
+  document.querySelectorAll("[data-list]").forEach(function (box) {
+    var bar = box.querySelector(".filters"), btns = Array.from(bar.querySelectorAll("[data-filter]")), items = box.querySelectorAll("li[data-k]");
+    var show = function (k) {
+      if (!btns.some(function (b) { return b.dataset.filter === k; })) k = "";
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === k)); });
+      items.forEach(function (li) { li.hidden = !!k && li.dataset.k !== k; });
+      box.querySelectorAll("[data-about]").forEach(function (p) { p.hidden = p.dataset.about !== k; });
+    };
+    bar.hidden = false;
+    btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.filter); history.replaceState(null, "", b.dataset.filter ? "#" + b.dataset.filter : location.pathname); }); });
+    window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+    show(location.hash.slice(1));
+  });
 })();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """سازندهٔ سایت. متن‌ها همین‌جا هستند؛ پس از تغییر: python3 build.py
 برای اتصال دامنهٔ تازه فقط ORIGIN را عوض کنید (همهٔ لینک‌های داخلی نسبی‌اند)."""
-import json, pathlib
+import datetime, html, json, pathlib, re
 
 ORIGIN = "https://nimania.github.io/nimaafsharnaderi"
 YT = "https://www.youtube.com/@nimaafsharnaderi"
@@ -42,9 +42,9 @@ def logos(up, *names):
 
 
 def shell(path, title, desc, body, up="", schema=None, index=True):
-    script = f'\n<script src="{up}assets/site.js" defer></script>' if "data-telegram" in body else ""
+    script = f'\n<script src="{up}assets/site.js" defer></script>' if "data-telegram" in body or "data-filter" in body else ""
     home = up or "./"
-    cur = {p: ' aria-current="page"' if path == p else "" for p in ("about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
+    cur = {p: ' aria-current="page"' if path.startswith(p) else "" for p in ("videos/", "writing/", "about/", "projects/", "social-responsibility/", "jadval/", "nameh/")}
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     robots = "" if index and not DRAFT else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
@@ -73,8 +73,8 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <header class="top"><div class="wrap">
 <a class="name" href="{home}">نیما افشارنادری</a>
 <nav aria-label="ناوبری اصلی"><ul>
-<li><a href="{home}#videos">ویدئوها</a></li>
-<li><a href="{home}#writing">نوشته‌ها</a></li>
+<li><a href="{up}videos/"{cur["videos/"]}>ویدئوها</a></li>
+<li><a href="{up}writing/"{cur["writing/"]}>نوشته‌ها</a></li>
 <li><a href="{home}#books">کتاب‌ها</a></li>
 <li><a href="{up}projects/"{cur["projects/"]}>پروژه‌ها</a></li>
 <li><a href="{up}jadval/"{cur["jadval/"]}>جدول</a></li>
@@ -106,6 +106,66 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 """
 
 
+FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+MONTHS = "فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند".split()
+
+
+def jalali(iso):
+    """تاریخ میلادی ISO (زمان جهانی یا فقط روز) به تاریخ شمسی تهران."""
+    d = datetime.datetime.fromisoformat(iso)
+    if "T" in iso:
+        d = d + datetime.timedelta(hours=3, minutes=30)
+    y, m, day = d.year, d.month, d.day
+    n = 355666 + 365 * y + ((y + (m > 2)) + 3) // 4 - ((y + (m > 2)) + 99) // 100 + ((y + (m > 2)) + 399) // 400 + day + [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334][m - 1]
+    jy = -1595 + 33 * (n // 12053); n %= 12053
+    jy += 4 * (n // 1461); n %= 1461
+    if n > 365:
+        jy += (n - 1) // 365; n = (n - 1) % 365
+    jm, jd = (1 + n // 31, 1 + n % 31) if n < 186 else (7 + (n - 186) // 30, 1 + (n - 186) % 30)
+    return f"{jd} {MONTHS[jm - 1]} {jy}".translate(FA)
+
+
+VCFG = json.loads((ROOT / "content/video-programs.json").read_text("utf-8"))
+VIDEOS = json.loads((ROOT / "content/videos.json").read_text("utf-8"))
+PROGRAMS = {p["key"]: p for p in VCFG["programs"]}
+WCFG = json.loads((ROOT / "content/writing-sources.json").read_text("utf-8"))
+WRITING = json.loads((ROOT / "content/writing.json").read_text("utf-8"))
+KINDS = [("press", "یادداشت‌های مطبوعاتی"), ("nokteha", "نکته‌های نیما"), ("review", "نقد رستوران و کافه"), ("matn", "جان کلام و جان ماجرا")]
+
+
+def vtitle(v):
+    """نام برنامه جدا نشان داده می‌شود؛ پس از انتهای عنوان برداشته می‌شود."""
+    name = PROGRAMS.get(v["program"], {}).get("name")
+    t = re.sub(rf"\s*\|\s*{re.escape(name)}( با نیما افشارنادری)?\s*$", "", v["title"]) if name else v["title"]
+    return html.escape(t.replace("\u200c ", " ").strip("\u200c "))
+
+
+def vmeta(v):
+    name = PROGRAMS.get(v["program"], {}).get("name")
+    return f'{name}، {jalali(v["published"])}' if name else jalali(v["published"])
+
+
+def vcard(v, up, h="h3"):
+    return (f'<li data-k="{v["program"] or "other"}"><a href="https://www.youtube.com/watch?v={v["id"]}"><img src="{up}assets/videos/{v["id"]}.webp" alt="" width="640" height="360" loading="lazy">'
+            f'<{h}>{vtitle(v)}</{h}></a><p class="meta">{vmeta(v)}</p></li>')
+
+
+def wcard(w, h="h3"):
+    return (f'<li data-k="{w["kind"]}"><p class="meta">{w["label"]}، {jalali(w["date"])}</p><{h}><a href="{w["url"]}">{html.escape(w["title"])}</a></{h}><p>{html.escape(w["summary"])}</p></li>')
+
+
+def filters(items, label):
+    """دکمه‌های دسته‌بندی؛ بدون جاوااسکریپت پنهان می‌مانند و همهٔ فهرست دیده می‌شود."""
+    b = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"true" if not k else "false"}">{t}</button>' for k, t in [("", "همه")] + items)
+    return f'<div class="filters" role="group" aria-label="{label}" hidden>{b}</div>'
+
+
+feat_v = next((v for v in VIDEOS if v["id"] == VCFG["featured"]), VIDEOS[0])
+latest_v = [v for v in VIDEOS if v is not feat_v][:6]
+feat_w = next((w for w in WRITING if w["url"] == WCFG["featured"]), WRITING[0])
+latest_w = [w for w in WRITING if w is not feat_w][:4]
+
+
 FIDIBO = "https://fidibo.com/book/67054-%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B9%DA%A9%D8%B3-%D9%86%D8%A7%D8%A8"
 BOOKS = [("01", "مرجع جامع مدیریت رستوران"), ("02", "کوچک شروع کن"), ("03", "دوام بیاور"),
          ("06", "شف"), ("05", "منوی سودده")]
@@ -122,27 +182,21 @@ HOME = f"""<section class="hero"><div class="wrap">
 </div></section>
 
 <section class="sec" id="videos"><div class="wrap">
-<div class="head"><h2>ویدئوها</h2><a class="more" href="{YT}/videos">همهٔ ویدئوها در یوتیوب</a></div>
-<ul class="programs">
-<li><h3><a href="{YT}">برآیند</a></h3><p>دیدگاه‌ها، شواهد و پرسش‌های رقیب کنار هم، تا معلوم شود از جمع آن‌ها چه برمی‌آید.</p></li>
-<li><h3><a href="{N}/jan-kalam/">جان کلام</a></h3><p>روایت فشرده و وفادار از یک گفت‌وگو یا سخنرانی، با منبع روشن.</p></li>
-<li><h3><a href="{N}/jan-e-majara/">جانِ ماجرا</a></h3><p>پشت یک خبر: چه تغییر کرده، سندش چیست و چه چیز هنوز روشن نیست.</p></li>
-</ul>
+<div class="head"><h2>ویدئوها</h2><a class="more" href="videos/">همهٔ ویدئوها</a></div>
+<a class="vfeat" href="https://www.youtube.com/watch?v={feat_v["id"]}"><img src="assets/videos/{feat_v["id"]}.webp" alt="" width="640" height="360" loading="lazy"><span><strong>{vtitle(feat_v)}</strong><span class="note">{VCFG["featured_note"]}</span><span class="meta">{vmeta(feat_v)}</span></span></a>
+<h3 class="sub">تازه‌ترین‌ها</h3>
+<ul class="vgrid">{"".join(vcard(v, "", "h4") for v in latest_v)}</ul>
 </div></section>
 
 <section class="sec" id="writing"><div class="wrap">
-<div class="head"><h2>نوشته‌ها</h2><a class="more" href="{N}/media/">آرشیو آثار</a></div>
+<div class="head"><h2>نوشته‌ها</h2><a class="more" href="writing/">همهٔ نوشته‌ها</a></div>
 <div class="writing">
 <article class="main-piece">
-{logos("", "payam-ma")}
-<p class="meta">روزنامهٔ پیام ما، ۲۴ آذر ۱۴۰۵</p>
-<h3><a href="https://payamema.ir/payam/179011/tourism-second-homes-housing-northern-iran/">چرا شمال ایران دیگر برای شمالی‌ها ساخته نمی‌شود؟</a></h3>
-<p>گردشگری و خانهٔ دوم چگونه امکان سکونت را برای ساکنان دائمی شمال دشوارتر کرده‌اند.</p>
+<p class="meta">{feat_w["label"]}، {jalali(feat_w["date"])}</p>
+<h3><a href="{feat_w["url"]}">{html.escape(feat_w["title"])}</a></h3>
+<p>{WCFG["featured_note"]}</p>
 </article>
-<ul class="pieces">
-<li><p class="meta"><a href="{N}/noktehaye-nima/">نکته‌های نیما</a></p><h3><a href="{N}/noktehaye-nima/baraye-emrooz-ham-are/">برای امروز هم می‌گفتی آره؟</a></h3><p>چرا وقت آزادِ دو هفتهٔ بعد را بیشتر از آنچه هست تصور می‌کنیم.</p></li>
-<li><p class="meta"><a href="{N}/jan-e-majara/">جانِ ماجرا</a></p><h3><a href="{N}/jan-e-majara/bimarestanha-dar-jang/">بیمارستان‌ها در جنگ؛ قطعنامهٔ تازه چه می‌گوید؟</a></h3><p>اختلال دیجیتال در درمان هم وارد متن شورای امنیت شد.</p></li>
-</ul>
+<ul class="pieces">{"".join(wcard(w) for w in latest_w)}</ul>
 </div>
 </div></section>
 
@@ -161,11 +215,11 @@ HOME = f"""<section class="hero"><div class="wrap">
 <section class="sec" id="projects"><div class="wrap">
 <div class="head"><h2>پروژه‌ها</h2><a class="more" href="projects/">شرح پروژه‌ها</a></div>
 <div class="duo">
-<a href="projects/#retro"><img src="assets/retro-room.webp" alt="میز و صندلی قرمز هات‌داگ رترو با جعبهٔ برند روی میز" width="1200" height="851" loading="lazy"><h3>هات‌داگ رترو</h3><p>از ایده تا اجرای یک رستوران ۱۶ صندلی در نوشهر؛ ۱۴۰۵.</p></a>
+<a href="projects/retro/"><img src="assets/retro-room.webp" alt="میز و صندلی قرمز هات‌داگ رترو با جعبهٔ برند روی میز" width="1200" height="851" loading="lazy"><h3>هات‌داگ رترو</h3><p>از ایده تا اجرای یک رستوران ۱۶ صندلی در نوشهر؛ ۱۴۰۵.</p></a>
 <ul class="pieces">
 <li><h3><a href="projects/#meshki">مشکی مدیا</a></h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها.</p></li>
-<li><h3><a href="projects/#pendar">پندار</a></h3><p>سایت فرهنگی‌هنری از ۱۳۷۹، از نخستین پادکست‌های فارسی، و مؤسسه‌ای با همین نام.</p></li>
-<li><h3><a href="projects/#pishkhan">پیشخوان کتاب</a></h3><p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک و سه فروشگاه در رشت، تهران و کرمان.</p></li>
+<li><h3><a href="projects/pendar/">پندار</a></h3><p>سایت فرهنگی‌هنری از ۱۳۷۹، از نخستین پادکست‌های فارسی، و مؤسسه‌ای با همین نام.</p></li>
+<li><h3><a href="projects/pishkhan/">پیشخوان کتاب</a></h3><p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک و سه فروشگاه در رشت، تهران و کرمان.</p></li>
 <li><h3><a href="projects/#badbadak">بادبادک</a></h3><p>برنامهٔ ویدئویی سبک زندگی برای جوان‌ها؛ ۱۳۹۰.</p></li>
 <li><h3><a href="projects/#documentary">مستندسازی</a></h3><p>مستند عبدالرحیم جعفری، و «کی می‌رسد باران؟» دربارهٔ نیما یوشیج.</p></li>
 <li><h3><a href="projects/#painting">نقاشی و طراحی</a></h3><p>چهره‌هایی از شاعرها، نویسنده‌ها و آدم‌های تاریخ معاصر.</p></li>
@@ -218,19 +272,19 @@ ABOUT = f"""<div class="wrap page">
 </ul></div></section>
 
 <section><h2>پیش از این</h2><div class="prose"><ul>
-<li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="../projects/#pendar">شرح</a></p></li>
-<li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="../projects/#podcast">شرح</a></p></li>
+<li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="../projects/pendar/">شرح</a></p></li>
+<li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="../projects/pendar/#podcast">شرح</a></p></li>
 <li><h3>وبلاگ‌نویسی</h3><p>از نخستین وبلاگ‌نویسان فارسی بودم.</p></li>
 <li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="../social-responsibility/#school">شرح و مدارک</a></p></li>
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
-<li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/#pishkhan">شرح</a></p></li>
+<li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/pishkhan/">شرح</a></p></li>
 <li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/#badbadak">شرح</a></p></li>
 <li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره و زردبند.</p></li>
 <li><h3>نقاشی و طراحی</h3><p>بیشتر چهره می‌کشم. <a href="../projects/#painting">شرح</a></p></li>
 <li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/#graffiti">شرح</a></p></li>
 <li><h3>مستندسازی</h3><p>کارگردانی مشترک مستند عبدالرحیم جعفری، و دستیاری کارگردان در «کی می‌رسد باران؟» دربارهٔ نیما یوشیج. <a href="../projects/#documentary">شرح</a></p></li>
-<li><h3>پنداربازار</h3><p>فروشگاه آنلاین کتاب‌های پیشخوان کتاب، ۱۳۹۳. <a href="../projects/#pishkhan">شرح</a></p></li>
+<li><h3>پنداربازار</h3><p>فروشگاه آنلاین کتاب‌های پیشخوان کتاب، ۱۳۹۳. <a href="../projects/pishkhan/">شرح</a></p></li>
 <li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p>{logos("../", "cheshmeh")}</li>
 </ul></div></section>
 
@@ -245,19 +299,12 @@ PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
 <nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
 
-<section id="retro"><h2>هات‌داگ رترو</h2><div class="prose">
+<section id="retro"><h2><a href="retro/">هات‌داگ رترو</a></h2><div class="prose">
 {logos("../", "retro")}
 <p class="meta">نوشهر، ۱۴۰۵. از ایده تا اجرا</p>
-<p>رستورانی ۱۶ صندلی با حال‌وهوای داینرهای دههٔ ۱۹۵۰ و ۱۹۶۰. از داستان و تم شروع کردم و همان را تا منو، فضا، بسته‌بندی و روال کار آشپزخانه و سالن پیش بردم.</p>
-<p>طراحی با همکاری صوفیا عبداللهی بود. سس‌های دورهٔ اول هم کار اوست.</p>
-<ul class="shots">
-<li><img src="../assets/retro-neon.webp" alt="تابلوی نئون هات‌داگ رترو در شب" width="1000" height="750" loading="lazy"></li>
-<li><img src="../assets/retro-box.webp" alt="جعبهٔ قرمز و سفید هات‌داگ رترو با تصویرسازی فضایی" width="1000" height="750" loading="lazy"></li>
-<li class="wide"><img src="../assets/retro-room.webp" alt="سالن رترو؛ دیوار قرمز و آبی و میز دونفره" width="1200" height="851" loading="lazy"></li>
-</ul>
-<h3>کانسپت و داستان</h3><p>یک غذای ساده، در جایی که دلیلی برای نشستن بدهد: فیروزه‌ای، قرمز، شطرنجی و موسیقی همان سال‌ها.</p>
-<h3>منو</h3><p>منوی کوتاه با هات‌داگ در مرکز، تا آشپزخانهٔ کوچک از پسش بربیاید.</p>
-<h3>اجرا و راه‌اندازی</h3><p>پیگیری ساخت و تجهیز، نوشتن روال‌های کاری و باز کردن رستوران.</p>
+<a href="retro/" tabindex="-1" aria-hidden="true"><img class="lead-img" src="../assets/retro-room.webp" alt="" width="1200" height="851" loading="lazy"></a>
+<p>رستورانی ۱۶ صندلی با حال‌وهوای داینرهای دههٔ ۱۹۵۰ و ۱۹۶۰؛ از داستان و تم تا منو، فضا، بسته‌بندی و روال کار.</p>
+<p><a href="retro/">صفحهٔ هات‌داگ رترو</a></p>
 </div></section>
 
 <section id="meshki"><h2>مشکی مدیا</h2><div class="prose">
@@ -270,40 +317,18 @@ PROJECTS = f"""<div class="wrap page">
 <p><a href="https://www.youtube.com/@meshkimedia">مشکی مدیا در یوتیوب</a></p>
 </div></section>
 
-<section id="pendar"><h2>پندار</h2><div class="prose">
+<section id="pendar"><h2><a href="pendar/">پندار</a></h2><div class="prose" id="podcast">
 {logos("../", "pendar")}
 <p class="meta">تهران، از ۱۳۷۹. بنیان‌گذار و سردبیر سایت</p>
-<h3>سایت پندار (پندارنت)</h3>
-<p>سایتی فرهنگی‌هنری دربارهٔ ادبیات، موسیقی، سینما و نمایش و هنرهای تجسمی، از سال‌های اول وب فارسی. در طرح «پندار ۸۳» بخش‌های زندگی و فناوری اطلاعات هم به آن اضافه شد و قرار شد هر مطلب بتواند عکس، صدا، فیلم و نظر خواننده داشته باشد.</p>
-<p>گفت‌وگوی دویچه‌وله با من دربارهٔ پندار، ۱۳۸۶: <a href="https://x.com/nimania/status/1763472676708921766">«توقف فعالیت سایت فرهنگی پندار»</a>.</p>
-<h3 id="podcast">پادکست پندار</h3>
-<p>از ۱۳۸۴، از نخستین پادکست‌های فارسی. تهیه‌کننده‌اش بودم. علاء محسنی در اپیزودهایی از نمایش‌های روی صحنهٔ تهران می‌گفت و یارعلی پورمقدم، نویسنده و صاحب کافه شوکا، داستان‌هایش را با صدای خودش می‌خواند.</p>
-<p><a href="https://weblog.hamidreza.com/archives/theatre/3918.php">نوشتهٔ وبلاگ حمیدرضا دربارهٔ اپیزودهای تئاتر، شهریور ۱۳۸۴</a></p>
-<h3>مؤسسهٔ فرهنگی هنری پندار</h3>
-<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="#pishkhan">پیشخوان کتاب</a>، <a href="../social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
-<h3>شب ادبیات افغانستان</h3>
-{logos("../", "bukhara")}
-<p>پندار با مجلهٔ بخارا در برگزاری شب ادبیات افغانستان همکاری کرد؛ فروردین ۱۳۸۶، خانهٔ هنرمندان ایران.</p>
+<p>سایتی فرهنگی‌هنری از سال‌های اول وب فارسی، یکی از نخستین پادکست‌های فارسی و مؤسسه‌ای با همین نام.</p>
+<p><a href="pendar/">صفحهٔ پندار</a></p>
 </div></section>
 
-<section id="pishkhan"><h2>پیشخوان کتاب</h2><div class="prose">
-{logos("../", "pishkhan", "pendar", "cheshmeh", "rasht-municipality", "maktab-tehran")}
+<section id="pishkhan"><h2><a href="pishkhan/">پیشخوان کتاب</a></h2><div class="prose">
+{logos("../", "pishkhan")}
 <p class="meta">پروژه‌ای از پندار</p>
-<h3>برنامهٔ ویدئویی</h3>
-<p>از نخستین برنامه‌های مستقل فرهنگی یوتیوب که داخل ایران ساخته شد. هر قسمت سه کتاب تازه را با حضور نویسنده یا شاعرش معرفی می‌کرد. در ۱۳۹۰ با همکاری نشر چشمه منتشر می‌شد. برنامه را با مهران افشارنادری می‌ساختم.</p>
-<h3>صفحهٔ فیس‌بوک</h3>
-<p>یکی از بزرگ‌ترین پلتفرم‌های کتاب فارسی در فیس‌بوک: خبر و معرفی کتاب، گفت‌وگو و نظرسنجی از خواننده‌ها.</p>
-<h3>سه فروشگاه</h3>
-<p>پیشخوان کتاب در سه شهر هم فروشگاه داشت. امروز هیچ‌کدام فعال نیستند.</p>
-{MAP}
-<ul class="shops">
-<li><strong>رشت</strong> با همکاری شهرداری رشت</li>
-<li><strong>تهران</strong> با همکاری مکتب تهران</li>
-<li><strong>کرمان</strong> مستقل</li>
-</ul>
-<h3>پنداربازار</h3>
-{logos("../", "pendarbazaar")}
-<p>فروشگاه آنلاینی که در ۱۳۹۳ راه انداختم تا کتاب‌های فروشگاه‌های پیشخوان کتاب روی اینترنت هم فروخته شود.</p>
+<p>برنامهٔ ویدئویی، صفحهٔ بزرگ کتاب در فیس‌بوک، سه فروشگاه در رشت، تهران و کرمان، و فروشگاه آنلاین پنداربازار.</p>
+<p><a href="pishkhan/">صفحهٔ پیشخوان کتاب</a></p>
 </div></section>
 
 <section id="badbadak"><h2>بادبادک</h2><div class="prose">
@@ -354,6 +379,127 @@ PROJECTS = f"""<div class="wrap page">
 </div></section>
 </div>"""
 
+BACK = '<p class="meta"><a href="../">پروژه‌ها</a></p>'
+
+RETRO = f"""<div class="wrap page">
+{BACK}
+<h1>هات‌داگ رترو</h1>
+{logos("../../", "retro")}
+<p class="intro">رستورانی ۱۶ صندلی در نوشهر، با حال‌وهوای داینرهای دههٔ ۱۹۵۰ و ۱۹۶۰. از داستان و تم شروع کردم و همان را تا منو، فضا، بسته‌بندی و روال کار آشپزخانه و سالن پیش بردم. ۱۴۰۵.</p>
+<img class="wide-img" src="../../assets/retro-room.webp" alt="سالن رترو؛ دیوار قرمز و آبی و میز دونفره" width="1200" height="851">
+
+<section><h2>داستان و تم</h2><div class="prose">
+<p>یک غذای ساده، در جایی که دلیلی برای نشستن بدهد. رترو از دورانی الهام گرفت که غذای سریع با سرویس گرم و طراحی جسور همراه بود.</p>
+<p>چند نشانه همه‌جا تکرار شد تا برند زود شناخته شود: فیروزه‌ای، قرمز، زرد خردلی و طرح شطرنجی. موسیقی هم از همان سال‌ها بود: بلوز، راک‌اندرول و بوگی‌ووگی.</p>
+</div></section>
+
+<section><h2>فضا</h2><div class="prose">
+<p>با ۱۶ صندلی، هر متر حساب داشت: میزهای دونفره، دیوار دورنگ، کاشی شطرنجی و تابلوی نئونی که شب از خیابان دیده می‌شد.</p>
+<ul class="shots">
+<li><img src="../../assets/retro-neon.webp" alt="تابلوی نئون هات‌داگ رترو در شب" width="1000" height="750" loading="lazy"></li>
+<li><img src="../../assets/retro-drawings.webp" alt="نقاشی‌های ماژیکی از هات‌داگ و سس رترو، چسبیده به یخچال رستوران" width="1000" height="750" loading="lazy"></li>
+</ul>
+</div></section>
+
+<section><h2>منو</h2><div class="prose">
+<p>منو کوتاه بود، با هات‌داگ در مرکز، تا آشپزخانهٔ کوچک از پسش بربیاید: هات‌داگ با سس‌های مخصوص خود رترو، کاری‌ورست آلمانی و قهوهٔ دمی.</p>
+</div></section>
+
+<section><h2>بسته‌بندی</h2><div class="prose">
+<p>جعبه‌ها همان داستان را بیرون از رستوران می‌بردند: قرمز و سفید، حاشیهٔ شطرنجی و هات‌داگ‌هایی که در فضا سفر می‌کنند.</p>
+<ul class="shots">
+<li><img src="../../assets/retro-box.webp" alt="جعبهٔ قرمز و سفید هات‌داگ رترو با تصویرسازی فضایی" width="1000" height="750" loading="lazy"></li>
+<li><img src="../../assets/retro-sleeve.webp" alt="جعبهٔ کشویی سفید و قرمز رترو روی میز چوبی" width="1000" height="750" loading="lazy"></li>
+</ul>
+</div></section>
+
+<section><h2>اجرا</h2><div class="prose">
+<p>پیگیری ساخت و تجهیز، نوشتن روال‌های کاری و باز کردن رستوران.</p>
+</div></section>
+
+<section><h2>همکاران</h2><div class="prose"><ul class="dots">
+<li><strong>ایده و کانسپت:</strong> نیما افشارنادری و صوفیا عبداللهی</li>
+<li><strong>سس‌های دورهٔ اول:</strong> صوفیا عبداللهی</li>
+<li><strong>طراحی:</strong> موحد شکیبا و ابراهیم گرانپایه</li>
+<li><strong>راهنمایی:</strong> عیسی بهزادی، بنیان‌گذار باروک نوشهر</li>
+</ul></div></section>
+</div>"""
+
+PENDAR = f"""<div class="wrap page">
+{BACK}
+<h1>پندار</h1>
+{logos("../../", "pendar")}
+<p class="meta">تهران، از ۱۳۷۹. بنیان‌گذار و سردبیر سایت</p>
+
+<section><h2>سایت پندار (پندارنت)</h2><div class="prose">
+<p>سایتی فرهنگی‌هنری دربارهٔ ادبیات، موسیقی، سینما و نمایش و هنرهای تجسمی، از سال‌های اول وب فارسی. در طرح «پندار ۸۳» بخش‌های زندگی و فناوری اطلاعات هم به آن اضافه شد و قرار شد هر مطلب بتواند عکس، صدا، فیلم و نظر خواننده داشته باشد.</p>
+<p>گفت‌وگوی دویچه‌وله با من دربارهٔ پندار، ۱۳۸۶: <a href="https://x.com/nimania/status/1763472676708921766">«توقف فعالیت سایت فرهنگی پندار»</a>.</p>
+</div></section>
+
+<section id="podcast"><h2>پادکست پندار</h2><div class="prose">
+<p>از ۱۳۸۴، از نخستین پادکست‌های فارسی. تهیه‌کننده‌اش بودم. علاء محسنی در اپیزودهایی از نمایش‌های روی صحنهٔ تهران می‌گفت و یارعلی پورمقدم، نویسنده و صاحب کافه شوکا، داستان‌هایش را با صدای خودش می‌خواند.</p>
+<p><a href="https://weblog.hamidreza.com/archives/theatre/3918.php">نوشتهٔ وبلاگ حمیدرضا دربارهٔ اپیزودهای تئاتر، شهریور ۱۳۸۴</a></p>
+</div></section>
+
+<section><h2>مؤسسهٔ فرهنگی هنری پندار</h2><div class="prose">
+<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="../pishkhan/">پیشخوان کتاب</a>، <a href="../../social-responsibility/#school">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
+</div></section>
+
+<section><h2>شب ادبیات افغانستان</h2><div class="prose">
+{logos("../../", "bukhara")}
+<p>پندار با مجلهٔ بخارا در برگزاری شب ادبیات افغانستان همکاری کرد؛ فروردین ۱۳۸۶، خانهٔ هنرمندان ایران.</p>
+</div></section>
+</div>"""
+
+PISHKHAN = f"""<div class="wrap page">
+{BACK}
+<h1>پیشخوان کتاب</h1>
+{logos("../../", "pishkhan", "pendar", "cheshmeh", "rasht-municipality", "maktab-tehran")}
+<p class="meta">پروژه‌ای از پندار</p>
+
+<section><h2>برنامهٔ ویدئویی</h2><div class="prose">
+<p>از نخستین برنامه‌های مستقل فرهنگی یوتیوب که داخل ایران ساخته شد. هر قسمت سه کتاب تازه را با حضور نویسنده یا شاعرش معرفی می‌کرد. در ۱۳۹۰ با همکاری نشر چشمه منتشر می‌شد. برنامه را با مهران افشارنادری می‌ساختم.</p>
+</div></section>
+
+<section><h2>همخوان</h2><div class="prose">
+<p>شش هفته نشست کتاب‌خوانی گروهی در کافه‌کتاب‌های تهران، دربارهٔ کتاب‌های کارآفرینی، با همکاری کانون کارآفرینی ایران.</p>
+</div></section>
+
+<section><h2>صفحهٔ فیس‌بوک</h2><div class="prose">
+<p>یکی از بزرگ‌ترین پلتفرم‌های کتاب فارسی در فیس‌بوک: خبر و معرفی کتاب، گفت‌وگو و نظرسنجی از خواننده‌ها. در پاییز ۱۳۹۴ حدود ۱۶۲ هزار دنبال‌کننده داشت.</p>
+</div></section>
+
+<section><h2>سه فروشگاه</h2><div class="prose">
+<p>پیشخوان کتاب در سه شهر هم فروشگاه داشت. امروز هیچ‌کدام فعال نیستند.</p>
+{MAP}
+<ul class="shops">
+<li><strong>رشت</strong> با همکاری شهرداری رشت</li>
+<li><strong>تهران</strong> با همکاری مکتب تهران</li>
+<li><strong>کرمان</strong> مستقل</li>
+</ul>
+</div></section>
+
+<section><h2>پنداربازار</h2><div class="prose">
+{logos("../../", "pendarbazaar")}
+<p>فروشگاه آنلاینی که در ۱۳۹۳ راه انداختم تا کتاب‌های فروشگاه‌های پیشخوان کتاب روی اینترنت هم فروخته شود.</p>
+</div></section>
+</div>"""
+
+VPAGE = f"""<div class="wrap page list" data-list>
+<h1>ویدئوها</h1>
+<p class="intro">ویدئوهای تازهٔ کانال یوتیوبم، بر اساس برنامه. <a href="{YT}/videos">آرشیو کامل در یوتیوب</a></p>
+{filters([(p["key"], p["name"]) for p in VCFG["programs"] if any(v["program"] == p["key"] for v in VIDEOS)] + ([("other", "دیگر ویدئوها")] if any(not v["program"] for v in VIDEOS) else []), "برنامه‌ها")}
+{"".join(f'<p class="about" data-about="{p["key"]}" hidden>{p["about"]}</p>' for p in VCFG["programs"] if p["about"])}
+<ul class="vgrid">{"".join(vcard(v, "../", "h2") for v in VIDEOS)}</ul>
+</div>"""
+
+WPAGE = f"""<div class="wrap page list" data-list>
+<h1>نوشته‌ها</h1>
+<p class="intro">یادداشت‌های مطبوعاتی، نکته‌ها، نقد رستوران و کافه از ۱۳۸۵ تا امروز، و متن‌های جان کلام و جان ماجرا.</p>
+{filters([k for k in KINDS if any(w["kind"] == k[0] for w in WRITING)], "دسته‌ها")}
+<ul class="wlist">{"".join(wcard(w, "h2") for w in WRITING)}</ul>
+</div>"""
+
 SOCIAL = f"""<div class="wrap page">
 <h1>مسئولیت اجتماعی</h1>
 <p class="intro">پروژه‌هایی که در آن‌ها رسانه وسیلهٔ آموزش و مشارکت بوده است.</p>
@@ -384,7 +530,7 @@ SOCIAL = f"""<div class="wrap page">
 </div></section>
 
 <section id="reading"><h2>ترویج کتاب‌خوانی</h2><div class="prose">
-<h3><a href="../projects/#pishkhan">پیشخوان کتاب</a></h3>
+<h3><a href="../projects/pishkhan/">پیشخوان کتاب</a></h3>
 <p>رسانه و جمعی آنلاین برای کتاب‌خوان‌های ایرانی: خبر و ویدئوی کتاب، گفت‌وگو و نظرسنجی از خواننده‌ها.</p>
 <h3>همخوان</h3>
 <p>شش هفته نشست کتاب‌خوانی گروهی در کافه‌کتاب‌های تهران، دربارهٔ کتاب‌های کارآفرینی.</p>
@@ -576,8 +722,17 @@ T = f"نیما افشارنادری | {ROLE}"
 (ROOT / "jadval/index.html").write_text(shell("jadval/", "جدول و سرگرمی؛ نمونه و سفارش | نیما افشارنادری", "طراحی جدول کلمات متقاطع، سودوکو و سرگرمی فارسی برای روزنامه، رستوران، کافه و سازمان؛ نمونه‌کار، حل آنلاین و سفارش.", JADVAL, up="../"), "utf-8")
 (ROOT / "nameh").mkdir(exist_ok=True)
 (ROOT / "nameh/index.html").write_text(shell("nameh/", "نامه | نیما افشارنادری", "عضویت در نامه‌های نیما افشارنادری دربارهٔ رستوران‌داری، صنعت غذا، آشپزی، عکاسی، اقتصاد رفتاری و کتاب.", NAMEH, up="../"), "utf-8")
+for path, title, desc, body in [
+    ("videos/", "ویدئوها | نیما افشارنادری", "ویدئوهای تازهٔ نیما افشارنادری بر اساس برنامه: برآیند، جان کلام، جان ماجرا، کارنامه، دماسنج و نکته‌های نیما.", VPAGE),
+    ("writing/", "نوشته‌ها | نیما افشارنادری", "یادداشت‌های مطبوعاتی، نکته‌ها، نقد رستوران و کافه و متن‌های جان کلام و جان ماجرا، نوشتهٔ نیما افشارنادری.", WPAGE),
+    ("projects/retro/", "هات‌داگ رترو؛ از ایده تا اجرا | نیما افشارنادری", "داستان ساخت هات‌داگ رترو، رستورانی ۱۶ صندلی در نوشهر: کانسپت، فضا، منو، بسته‌بندی و اجرا.", RETRO),
+    ("projects/pendar/", "پندار؛ سایت، پادکست و مؤسسه | نیما افشارنادری", "پندار از ۱۳۷۹: سایت فرهنگی‌هنری پندارنت، پادکست پندار، مؤسسهٔ فرهنگی هنری پندار و شب ادبیات افغانستان.", PENDAR),
+    ("projects/pishkhan/", "پیشخوان کتاب | نیما افشارنادری", "پیشخوان کتاب: برنامهٔ ویدئویی، صفحهٔ فیس‌بوک، نشست‌های همخوان، سه فروشگاه در رشت، تهران و کرمان و پنداربازار.", PISHKHAN),
+]:
+    (ROOT / path).mkdir(parents=True, exist_ok=True)
+    (ROOT / path / "index.html").write_text(shell(path, title, desc, body, up="../" * path.count("/")), "utf-8")
 nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="intro">شاید نشانی عوض شده باشد.</p><div class="actions"><a class="btn dark" href="./">رفتن به صفحهٔ اول</a></div></div>'
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")

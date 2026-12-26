@@ -24,11 +24,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch new videos
+      - name: Fetch new videos and writings
         continue-on-error: true
         run: |
           python -m pip install --quiet --disable-pip-version-check "pillow==11.*"
-          python tools/fetch_videos.py
+          python tools/fetch_videos.py || true
+          python tools/fetch_writing.py
       - name: Build
         run: python build.py
       - name: Save new content

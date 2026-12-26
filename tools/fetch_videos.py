@@ -37,8 +37,10 @@ def feed(playlist):
         yield {"id": e.findtext("yt:videoId", "", NS), "title": " ".join(e.findtext("a:title", "", NS).split()), "published": e.findtext("a:published", "", NS)}
 
 
-def by_title(title):
-    return next((p["key"] for p in CFG["programs"] if plain(p["name"]) in plain(title)), "")
+def by_title(title, playlist=""):
+    """اگر نام چند برنامه در عنوان باشد، پلی‌لیست تعیین می‌کند."""
+    hits = [p["key"] for p in CFG["programs"] if plain(p["name"]) in plain(title)]
+    return playlist if playlist in hits or not hits else hits[0]
 
 
 def thumb(vid):
@@ -66,7 +68,7 @@ for key, pl in [("", "UULF" + CFG["channel"][2:])] + [(p["key"], p["playlist"]) 
     try:
         for v in feed(pl):
             ok += 1
-            v["program"] = by_title(v["title"]) or key or new.get(v["id"], {}).get("program", "")
+            v["program"] = by_title(v["title"], key or new.get(v["id"], {}).get("program", ""))
             new[v["id"]] = v
     except Exception as e:
         print("feed failed", pl, e, file=sys.stderr)
