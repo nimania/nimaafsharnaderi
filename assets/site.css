@@ -226,14 +226,3 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .player button{border:0;font-family:inherit;cursor:pointer}
 .series{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
 .series a{font-weight:650;color:var(--red)}
-.wfeat{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:end;padding-bottom:36px}
-.wfeat h3{font-size:clamp(30px,4.6vw,56px);font-weight:720;line-height:1.45}
-.wfeat .meta{margin-top:8px}
-.wcols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 28px}
-.wcols li{display:flex;flex-direction:column;border-top:2px solid var(--ink,#1b1c1d);padding-top:14px}
-.wcols .kind a{font-size:15px;font-weight:650;color:var(--red)}
-.wcols h3{font-size:19px;font-weight:680;line-height:1.7;margin:8px 0 6px}
-.wcols li>p:not(.kind):not(.meta){font-size:16px;line-height:1.9}
-.wcols .meta{margin-top:auto;padding-top:12px}
-@media(max-width:860px){.wfeat{grid-template-columns:1fr;gap:10px;padding-bottom:28px}.wcols{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.wcols{grid-template-columns:1fr;gap:26px}}

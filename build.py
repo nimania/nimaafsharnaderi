@@ -102,6 +102,10 @@ def shell(path, title, desc, body, up="", schema=None, index=True):
 <li><a href="https://www.instagram.com/nima.afsharnaderi">اینستاگرام</a></li>
 <li><a href="https://x.com/nimania">ایکس</a></li>
 <li><a href="{N}/photography/">عکاسی</a></li>
+<li><a href="{N}/jan-kalam/">جان کلام</a></li>
+<li><a href="{N}/jan-e-majara/">جان ماجرا</a></li>
+<li><a href="{N}/noktehaye-nima/">نکته‌های نیما</a></li>
+<li><a href="{N}/media/">آرشیو آثار</a></li>
 </ul>
 </div></footer>{script}
 </body>
@@ -167,10 +171,7 @@ def filters(items, label):
 
 feat_v = next((v for v in VIDEOS if v["id"] == VCFG["featured"]), VIDEOS[0])
 latest_v = [v for v in VIDEOS if v is not feat_v][:6]
-feat_w = next((w for w in WRITING if w["url"] == WCFG["featured"]), WRITING[0])
-# صفحهٔ اول از هر دسته فقط تازه‌ترین نوشته را نشان می‌دهد
-latest_w = [(k, t, next((w for w in WRITING if w["kind"] == k and w is not feat_w), None)) for k, t in KINDS]
-wcols = "".join(f'<li><p class="kind"><a href="writing/#{k}">{t}</a></p><h3><a href="{w["url"]}">{html.escape(w["title"])}</a></h3><p>{html.escape(w["summary"])}</p><p class="meta">{jalali(w["date"])}</p></li>' for k, t, w in latest_w if w)
+
 
 
 FIDIBO = "https://fidibo.com/book/67054-%DA%A9%D8%AA%D8%A7%D8%A8-%D8%B9%DA%A9%D8%B3-%D9%86%D8%A7%D8%A8"
@@ -193,16 +194,6 @@ HOME = f"""<section class="hero"><div class="wrap">
 <a class="vfeat" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={feat_v["id"]}"><img src="assets/videos/{feat_v["id"]}.webp" alt="" width="640" height="360" loading="lazy"><span><strong>{vtitle(feat_v)}</strong><span class="note">{VCFG["featured_note"]}</span><span class="meta">{vmeta(feat_v)}</span></span></a>
 <h3 class="sub">تازه‌ترین‌ها</h3>
 <ul class="vgrid">{"".join(vcard(v, "", "h4", False) for v in latest_v)}</ul>
-</div></section>
-
-<section class="sec" id="writing"><div class="wrap">
-<div class="head"><h2>نوشته‌ها</h2><a class="more" href="writing/">همهٔ نوشته‌ها</a></div>
-<article class="wfeat">
-<h3><a href="{feat_w["url"]}">{html.escape(feat_w["title"])}</a></h3>
-<div><p>{WCFG["featured_note"]}</p><p class="meta">{feat_w["label"]}، {jalali(feat_w["date"])}</p></div>
-</article>
-<ul class="wcols">{wcols}</ul>
-<p class="series"><strong>مجموعه‌ها:</strong> <a href="{N}/jan-kalam/">جان کلام</a> <a href="{N}/jan-e-majara/">جان ماجرا</a> <a href="{N}/noktehaye-nima/">نکته‌های نیما</a> <a href="{N}/media/">آرشیو آثار</a></p>
 </div></section>
 
 <section class="sec" id="books"><div class="wrap">
@@ -520,6 +511,7 @@ VPAGE = f"""<div class="wrap page list" data-list>
 WPAGE = f"""<div class="wrap page list" data-list>
 <h1>نوشته‌ها</h1>
 <p class="intro">یادداشت‌های مطبوعاتی، نکته‌ها، نقد رستوران و کافه از ۱۳۸۵ تا امروز، و متن‌های جان کلام و جان ماجرا.</p>
+<p class="series"><strong>مجموعه‌ها:</strong> <a href="{N}/jan-kalam/">جان کلام</a> <a href="{N}/jan-e-majara/">جان ماجرا</a> <a href="{N}/noktehaye-nima/">نکته‌های نیما</a> <a href="{N}/media/">آرشیو آثار</a></p>
 {filters([k for k in KINDS if any(w["kind"] == k[0] for w in WRITING)], "دسته‌ها")}
 <ul class="wlist">{"".join(wcard(w, "h2") for w in WRITING)}</ul>
 </div>"""
