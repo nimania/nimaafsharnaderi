@@ -222,7 +222,7 @@ KETAB = f"""<div class="wrap page list">
 <ul class="pieces">
 <li><p class="meta">کتاب عکس، شورآفرین، ۱۳۹۵</p><h2 class="big">آدم‌های معمولی ایران</h2><p>عکس‌هایم از زندگی روزمرهٔ آدم‌هایی که نه بازیگرند، نه سیاستمدار، نه ورزشکار؛ از تهران و سنندج تا جواهرده و بندر ترکمن.</p></li>
 <li class="withcover"><img src="../assets/book-aks-e-nab.webp" alt="جلد کتاب عکس ناب" width="211" height="289" loading="lazy"><div><p class="meta">ترجمه، شورآفرین، ۱۳۹۴</p><h2><a href="{FIDIBO}">عکس ناب</a></h2><p>۷۱ نکته برای عکاسی، نوشتهٔ الین رانتاکرانس و توبیاس هاگبرگ. <a href="https://x.com/nimania/status/1763240745710788920">متن کامل، رایگان</a></p></div></li>
-<li><p class="meta">پژوهش، خانه کتاب، ۱۳۹۶</p><div class="publication-mark"><h2>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h2><img src="../assets/logos/iran-book-house.png" alt="لوگوی خانه کتاب" width="598" height="806" loading="lazy"></div><p>ناشر، کتاب‌فروش و مروج کتاب از شبکه‌های اجتماعی چه استفاده‌ای می‌توانند بکنند.</p></li>
+<li class="publication-mark"><img src="../assets/logos/iran-book-house.png" alt="نشان مؤسسه خانهٔ کتاب" width="598" height="806" loading="lazy" decoding="async"><div><p class="meta">پژوهش، خانه کتاب، ۱۳۹۶</p><h2><a href="../projects/reading-research/">ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</a></h2><p>ناشر، کتاب‌فروش و مروج کتاب از شبکه‌های اجتماعی چه استفاده‌ای می‌توانند بکنند.</p></div></li>
 </ul>
 </div>
 </section>
@@ -246,7 +246,7 @@ ABOUT = f"""<div class="wrap page">
 <section><h2>کتاب‌ها</h2><div class="prose"><ul>
 <li><h3>آدم‌های معمولی ایران</h3><p>کتاب عکس، شورآفرین، ۱۳۹۵.</p></li>
 <li><h3>عکس ناب</h3><p>ترجمه، شورآفرین، ۱۳۹۴. <a href="https://x.com/nimania/status/1763240745710788920">متن کامل، رایگان</a>، یا نسخهٔ الکترونیکی در <a href="{FIDIBO}">فیدیبو</a>.</p></li>
-<li><div class="publication-mark"><h3>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h3><img src="../assets/logos/iran-book-house.png" alt="لوگوی خانه کتاب" width="598" height="806" loading="lazy"></div><p>پژوهش، خانه کتاب، ۱۳۹۶.</p></li>
+<li class="publication-mark"><img src="../assets/logos/iran-book-house.png" alt="نشان مؤسسه خانهٔ کتاب" width="598" height="806" loading="lazy" decoding="async"><div><h3><a href="../projects/reading-research/">ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</a></h3><p>پژوهش، خانه کتاب، ۱۳۹۶.</p></div></li>
 <li><h3>کتابخانهٔ نیما داینر</h3><p>مجموعهٔ کتاب‌هایم دربارهٔ رستوران‌داری، در <a href="{N}/library/">سایت نیما داینر</a>.</p></li>
 </ul></div></section>
 
@@ -258,7 +258,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/pishkhan/">شرح</a></p></li>
-<li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/#badbadak">شرح</a></p>{logos("../", "badbadak")}</li>
+<li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/badbadak/">شرح</a></p>{logos("../", "badbadak")}</li>
 <li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره، زردبند و این‌لی.</p>{logos("../", "tabiat-zendeh", "cinere", "zardband", "inlay")}</li>
 <li><h3>نقاشی و طراحی</h3><p>بیشتر چهره می‌کشم. <a href="../projects/#painting">شرح</a></p></li>
 <li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/graffiti/">شرح</a></p></li>
@@ -310,13 +310,13 @@ PROJECTS = f"""<div class="wrap page">
 <p><a href="../projects/pishkhan/">صفحهٔ پیشخوان کتاب</a></p>
 </div></section>
 
-<section id="badbadak"><h2>بادبادک</h2><div class="prose">
+<section id="badbadak"><h2><a href="../projects/badbadak/">بادبادک</a></h2><div class="prose">
 {logos("../", "badbadak", "cinere")}
 <p class="meta">۱۳۹۰</p>
 <p>برنامه‌ای ویدئویی دربارهٔ سبک زندگی، با محوریت جوان‌ها: از معرفی پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز.</p>
 <p>برنامه را با مهران افشارنادری می‌ساختم. مجری‌هایش مهرنوش گرگانی و مهران افشارنادری بودند.</p>
 <p>بعدها وب‌سایت بادبادک با همکاری سینره، برند شرکت طبیعت زنده، کار کرد. سایت امروز فعال نیست.</p>
-<figure class="archive-site"><a href="../assets/badbadak-site-1396.png"><img src="../assets/badbadak-site-1396.png" alt="تصویر آرشیوی صفحهٔ نخست وب‌سایت بادبادک در ۱۳ خرداد ۱۳۹۶" width="1742" height="1520" loading="lazy" decoding="async"></a><figcaption>صفحهٔ نخست وب‌سایت بادبادک، ۱۳ خرداد ۱۳۹۶. <a href="../assets/badbadak-site-1396.png">مشاهدهٔ تصویر کامل</a></figcaption></figure>
+<figure class="archive-site"><a href="../assets/badbadak-site-1396.png"><img src="../assets/badbadak-site-1396.png" alt="تصویر آرشیوی صفحهٔ نخست وب‌سایت بادبادک در ۱۳ خرداد ۱۳۹۶" width="1742" height="1520" loading="lazy" decoding="async"></a><figcaption>صفحهٔ نخست وب‌سایت بادبادک، ۱۳ خرداد ۱۳۹۶. <a href="../assets/badbadak-site-1396.png">مشاهدهٔ تصویر کامل</a></figcaption></figure><p><a href="../projects/badbadak/">پروندهٔ کامل بادبادک و آرشیو</a></p>
 </div></section>
 
 <section id="documentary"><h2>مستندسازی</h2><div class="prose">
@@ -411,13 +411,20 @@ PENDAR = f"""<div class="wrap page">
 <p>گفت‌وگوی دویچه‌وله با من دربارهٔ پندار، ۱۳۸۶: <a href="https://x.com/nimania/status/1763472676708921766">«توقف فعالیت سایت فرهنگی پندار»</a>.</p>
 </div></section>
 
+<section><h2>سیر تحول و افتخارات</h2><div class="prose"><ul class="case-timeline">
+<li><strong>۲ خرداد ۱۳۷۹</strong> راه‌اندازی رسمی پندارنت؛ ثبت دامنه در اردیبهشت همان سال، به روایت بنیان‌گذار.</li>
+<li><strong>آبان ۱۳۷۹</strong> گزارش اختصاصی پیرامون درگذشت فریدون مشیری؛ سپس مصاحبه‌های فرهنگی.</li>
+<li><strong>۱۳۸۱ تا ۱۳۸۳</strong> تأسیس مؤسسه و توسعهٔ سیستم مدیریت محتوای اختصاصی.</li>
+<li><strong>۱۳۸۵</strong> پندارنت و ایستگاه به عنوان برندگان سومین دورهٔ ذره‌بین طلایی معرفی شدند. گزارش هم‌زمان از پندار به‌عنوان رسانه‌ای با گزارش مستقل، پادکست و درگاه شخصی‌شونده یاد می‌کند.</li>
+<li><strong>۱۳۸۹</strong> گزارش منتشرشده دربارهٔ سومین جشنوارهٔ وب فارسی، پندار را برگزیدهٔ حوزهٔ فرهنگی معرفی کرده است.</li>
+</ul><p class="case-sources"><a href="https://emshabtv.blogspot.com/2006/09/pendarnet-istaghah.html">گزارش بهنام ناطقی، ۱۹ سپتامبر ۲۰۰۶</a> · <a href="https://www.sarkhat.com/fa/group/sthwuy/">بازنشر گفت‌وگو با بنیان‌گذار</a> · <a href="https://disna.blogfa.com/post/1608">گزارش جشنواره، ۱۳۸۹</a></p></div></section>
 <section id="podcast"><h2>پادکست پندار</h2><div class="prose">
 <p>از ۱۳۸۴، از نخستین پادکست‌های فارسی. تهیه‌کننده‌اش بودم. علاء محسنی در اپیزودهایی از نمایش‌های روی صحنهٔ تهران می‌گفت و یارعلی پورمقدم، نویسنده و صاحب کافه شوکا، داستان‌هایش را با صدای خودش می‌خواند.</p>
 <p><a href="https://weblog.hamidreza.com/archives/theatre/3918.php">نوشتهٔ وبلاگ حمیدرضا دربارهٔ اپیزودهای تئاتر، شهریور ۱۳۸۴</a></p>
 </div></section>
 
 <section><h2>مؤسسهٔ فرهنگی هنری پندار</h2><div class="prose">
-<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="../../projects/pishkhan/">پیشخوان کتاب</a>، <a href="../../social-responsibility/unesco/">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../../social-responsibility/#isar">کمپین ایثار</a> از پروژه‌های آن بود.</p>
+<p>مؤسسه از ۱۳۸۱ کار کرد و من مدیرش بودم. <a href="../../projects/pishkhan/">پیشخوان کتاب</a>، <a href="../../social-responsibility/unesco/">آموزش روزنامه‌نگاری در مدرسه</a> و <a href="../../social-responsibility/isar/">کمپین ایثار</a> از پروژه‌های آن بود.</p>
 </div></section>
 
 <section><h2>شب ادبیات افغانستان</h2><div class="prose">
@@ -447,7 +454,8 @@ GRAFFITI = f"""<div class="wrap page">
 </div></section>
 
 <section><h2>نمایشگاه</h2><div class="prose">
-<p>یکی از شرکت‌کنندگان نمایشگاه گروهی «گرافیتی ایرانی» در گالری مهروای تهران بودم؛ ۲۰۰۸، به مدیریت محسن رسول‌اف.</p>
+<p>یکی از شرکت‌کنندگان نمایشگاه گروهی «گرافیتی ایرانی» در گالری مهروای تهران بودم. نمایشگاه ۲۶ مرداد ۱۳۸۶ افتتاح شد؛ مریم فخیمی، محسن رسول‌اف، کیوان حیدری و نیما افشارنادری از مشارکت‌کنندگان بودند. در اعلان آن زمان، نمایشگاه به‌عنوان نخستین نمایشگاه گرافیتی در ایران معرفی شده بود.</p>
+<p class="case-sources"><a href="https://zamaaneh.com/radiocity/2007/08/post_234.html">گفت‌وگو و گزارش رادیو زمانه، ۱ شهریور ۱۳۸۶</a> · <a href="https://gerdbad.blogfa.com/post/184">اعلان نمایشگاه، ۲۴ مرداد ۱۳۸۶</a></p>
 </div></section>
 </div>"""
 
@@ -458,15 +466,19 @@ PISHKHAN = f"""<div class="wrap page">
 <p class="meta">پروژه‌ای از پندار</p>
 
 <section><h2>برنامهٔ ویدئویی</h2><div class="prose">
-<p>از نخستین برنامه‌های مستقل فرهنگی یوتیوب که داخل ایران ساخته شد. هر قسمت سه کتاب تازه را با حضور نویسنده یا شاعرش معرفی می‌کرد. در ۱۳۹۰ با همکاری نشر چشمه منتشر می‌شد. برنامه را با مهران افشارنادری می‌ساختم.</p>
+<p>از نخستین برنامه‌های مستقل فرهنگی یوتیوب که داخل ایران ساخته شد. هر قسمت سه کتاب تازه را با حضور نویسنده یا شاعرش معرفی می‌کرد. در ۱۳۹۰ با همکاری نشر چشمه منتشر می‌شد. برنامه را با مهران افشارنادری می‌ساختم. روایت‌های منتشرشدهٔ نویسندگان در تیر و مهر ۱۳۹۰، دو قسمت «خوان یازدهم» و «خوان هفدهم» را مستند می‌کنند.</p>
+<p class="case-sources"><a href="https://raziehansari.blogfa.com/post/262">روایت راضیه انصاری از خوان یازدهم</a> · <a href="https://mankhabdideham.blogfa.com/category/11/دو-کام-حبس">روایت مریم منصوری از خوان هفدهم</a> · <a href="https://raahak.com/?page_id=218">معرفی پروژه در راهک</a></p>
 </div></section>
 
 <section><h2>همخوان</h2><div class="prose">
 <p>شش هفته نشست کتاب‌خوانی گروهی در کافه‌کتاب‌های تهران، دربارهٔ کتاب‌های کارآفرینی، با همکاری کانون کارآفرینی ایران.</p>
+<figure class="case-archive"><img src="../../assets/hamkhwan-archive.webp" alt="طرح آرشیوی همخوان، کافه‌کتاب استارتاپی با نشان پندار و کانون کارآفرینی ایران" width="800" height="154" loading="lazy"><figcaption>طرح آرشیوی اطلاع‌رسانی نشست‌های همخوان.</figcaption></figure>
+<p>فعالیت رسانه‌ای جداگانهٔ #همخوان در ۱۳۹۴، با پرسش «آخرین کتابی که خواندید چیست؟»، در گزارش‌های ایران‌وایر با حضور رخشان بنی‌اعتماد و فاطمه معتمدآریا نیز ثبت شده است.</p>
+<p class="case-sources"><a href="https://iranwire.com/fa/blogs/6474/">۲۸ اردیبهشت ۱۳۹۴</a> · <a href="https://iranwire.com/fa/blogs/6522/">۱۴ خرداد ۱۳۹۴</a></p>
 </div></section>
 
 <section><h2>صفحهٔ فیس‌بوک</h2><div class="prose">
-<p>یکی از بزرگ‌ترین پلتفرم‌های کتاب فارسی در فیس‌بوک: خبر و معرفی کتاب، گفت‌وگو و نظرسنجی از خواننده‌ها. در پاییز ۱۳۹۴ حدود ۱۶۲ هزار دنبال‌کننده داشت.</p>
+<p>رسانه‌ای برای خبر و معرفی کتاب، گفت‌وگو و نظرسنجی از خواننده‌ها. در فرم معرفی فعالیت‌ها در سال ۱۳۹۴ حدود ۱۶۲ هزار دنبال‌کننده اعلام شده بود؛ این عدد خودگزارشی تاریخی است، نه آمار حسابرسی‌شده یا امروز.</p>
 </div></section>
 
 <section><h2>سه فروشگاه</h2><div class="prose">
@@ -481,9 +493,31 @@ PISHKHAN = f"""<div class="wrap page">
 
 <section><h2>پنداربازار</h2><div class="prose">
 {logos("../../", "pendarbazaar")}
-<p>فروشگاه آنلاینی که در ۱۳۹۳ راه انداختم تا کتاب‌های فروشگاه‌های پیشخوان کتاب روی اینترنت هم فروخته شود.</p>
+<p>فروشگاه آنلاینی که در ۱۳۹۳ راه انداختم تا کتاب‌های فروشگاه‌های پیشخوان کتاب روی اینترنت هم فروخته شود. در معرفی سازمانی آن زمان، همکاری با بیش از ۲۵ ناشر گزارش شده است. <a href="https://ph.linkedin.com/company/pendar-bazaar">معرفی پنداربازار</a>.</p><p>پژوهش مرتبط: <a href="../../projects/reading-research/">ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</a>.</p>
 </div></section>
 </div>"""
+
+BADBADAK = f"""<div class="wrap page">
+{BACK}<h1>بادبادک</h1>{logos("../../", "badbadak", "cinere")}
+<p class="meta">از ۱۳۹۰؛ تولید و توسعهٔ رسانهٔ سبک زندگی</p>
+<p class="intro">یک برنامهٔ ویدئویی برای جوانان، که بعدها به وب‌سایتی دربارهٔ فرهنگ و زندگی روزمره توسعه پیدا کرد.</p>
+<section><h2>از ویدئو تا وب‌سایت</h2><div class="prose"><p>در سال ۱۳۹۰ برنامه را با مهران افشارنادری می‌ساختیم؛ مهرنوش گرگانی و مهران اجرا می‌کردند. موضوعات از پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز بودند.</p><p>در ادامه، وب‌سایت بادبادک با همکاری سینره، برند طبیعت زنده، فعالیت کرد. نمونهٔ زیر از صفحهٔ نخست در ۱۳ خرداد ۱۳۹۶ است؛ وب‌سایت اکنون فعال نیست.</p>
+<figure class="case-archive"><a href="../../assets/badbadak-site-1396.png"><img src="../../assets/badbadak-site-1396.png" alt="صفحهٔ اول وب‌سایت بادبادک در ۱۳ خرداد ۱۳۹۶" width="1742" height="1520" loading="lazy"></a><figcaption>تصویر تاریخی سایت؛ برای دیدن جزئیات روی عکس کلیک کنید.</figcaption></figure></div></section>
+<section><h2>تجربهٔ رسانه و برند</h2><div class="prose">{logos("../../", "tabiat-zendeh", "cinere", "zardband", "inlay")}<p>در دورهٔ همکاری با طبیعت زنده، مشاورهٔ شبکه‌های اجتماعی برای سینره، زردبند و این‌لی نیز انجام دادم. بادبادک نمونه‌ای از تجربهٔ ساخت رسانه، طراحی محتوا و همکاری با برند است.</p><p class="meta">مستندات: تصویر تاریخی سایت، نشان پروژه و سابقهٔ همکاری ثبت‌شده در آرشیو شخصی؛ ادعایی دربارهٔ میزان اثرگذاری تجاری یا فروش مطرح نشده است.</p></div></section></div>"""
+
+ISAR = f"""<div class="wrap page">
+<p class="meta"><a href="../../social-responsibility/">مسئولیت اجتماعی</a></p><h1>کمپین ایثار</h1>{logos("../../", "isar", "pendar", "tehran-municipality")}
+<p class="meta">۱۳۹۳ و ۱۳۹۴؛ طراحی و اجرای رسانه‌ای با مؤسسهٔ پندار، در همکاری با شهرداری تهران</p>
+<p class="intro">بازتعریف ایثار در زندگی روزمره: کنش‌های کوچک شهروندی، مراقبت از دیگران و مشارکت اجتماعی.</p>
+<section><h2>طراحی و اجرا</h2><div class="prose"><p>محتوا با هدف شنیدن روایت مخاطبان و طرح پرسش‌های روزمره دربارهٔ معنای ایثار طراحی شد. متن، تصویر، لینک و بعدتر ویدئو در شبکه‌های اجتماعی آزموده شدند؛ واکنش‌ها، گفت‌وگوها و اصطلاحات مرتبط برای بهبود شیوهٔ روایت بررسی می‌شدند.</p><ul class="case-timeline"><li><strong>آذر ۱۳۹۳</strong> گزارش آغاز و پایش فعالیت‌های رسانه‌ای</li><li><strong>دی ۱۳۹۳</strong> ثبت روند انتشار و بررسی واکنش مخاطب در گزارش پروژه</li><li><strong>اسفند ۱۳۹۳ تا فروردین ۱۳۹۴</strong> افزودن قالب ویدئو و ادامهٔ مستندسازی</li></ul><p class="meta">منبع: گزارش‌های داخلی تاریخ‌دار آذر و دی ۱۳۹۳ و فروردین ۱۳۹۴ در آرشیو پروژه. این پرونده بر مبنای آن‌ها تهیه شده، نه ارزیابی مستقل اثر اجتماعی. اطلاعات خصوصی یا متن قراردادها منتشر نشده است.</p></div></section></div>"""
+
+READING = f"""<div class="wrap page">
+{BACK}<h1>ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی</h1>
+<div class="publication-mark"><img src="../../assets/logos/iran-book-house.png" alt="نشان خانه کتاب" width="598" height="806" loading="lazy"><p class="meta">پژوهش: نیما افشارنادری؛ خانه کتاب، ۱۳۹۶</p></div>
+<p class="intro">بررسی ظرفیت‌های رسانه‌های دیجیتال و شبکه‌های اجتماعی برای نشر، ترویج مطالعه و ارتباط میان کتاب، ناشر و خواننده.</p>
+<div class="case-facts"><div><strong>۱۳۹۴</strong><span>نسخهٔ پژوهشی</span></div><div><strong>۱۳۹۶</strong><span>انتشار کتاب</span></div><div><strong>۹۲</strong><span>صفحه</span></div></div>
+<section><h2>محورهای پژوهش</h2><div class="prose"><ul class="dots"><li>داده‌کاوی، نشر و چرخهٔ اقتصادی کتاب در بسترهای دیجیتال</li><li>تجربه‌های جهانی و تاریخ شبکه‌های اجتماعی فارسی</li><li>ترویج هدفمند و شناخت مخاطب</li><li>بازاریابی دیجیتال، شبکه‌های کتاب‌محور و Goodreads</li><li>پیشنهادهای اجرایی: جست‌وجو، رویداد آنلاین، ویدئو، خبرنامه و مدیریت موجودی</li></ul></div></section>
+<section><h2>شناسنامه و مدارک</h2><div class="prose"><p>پژوهش اولیه در ۱۳۹۴ در چارچوب دفتر مطالعات فرهنگی و کتابخوانی و برنامه‌ریزی وزارت فرهنگ و ارشاد اسلامی تهیه شد. کتاب در ۱۸ مهر ۱۳۹۶ توسط خانه کتاب منتشر شده است؛ ویراستار مهدی حشمتی، زیر نظر علی‌اصغر سیدآبادی.</p><p dir="ltr">ISBN: 978-600-222-405-7</p><p class="case-sources"><a href="https://samanketab.roshdmag.ir/fa/news/2785/">خبر و معرفی کتاب</a> · <a href="https://www.bookdiplo.org/IR/authority-%D8%AA%D8%B1%D9%88%DB%8C%D8%AC%20%D9%85%D8%B7%D8%A7%D9%84%D8%B9%D9%87">رکورد کتاب‌شناختی</a></p><p><a href="../../projects/pishkhan/">پروژهٔ مرتبط: پیشخوان کتاب</a></p></div></section></div>"""
 
 VPAGE = f"""<div class="wrap page list" data-list>
 <h1>ویدئوها</h1>
@@ -512,12 +546,12 @@ SOCIAL = f"""<div class="wrap page">
 <p><a href="../social-responsibility/unesco/">شرح کارگاه‌ها، گزارش و کتابچه</a></p>
 </div></section>
 
-<section id="isar"><h2>کمپین ایثار</h2><div class="prose">
+<section id="isar"><h2><a href="../social-responsibility/isar/">کمپین ایثار</a></h2><div class="prose">
 {logos("../", "isar", "pendar", "tehran-municipality")}
 <p class="meta">۱۳۹۳ و ۱۳۹۴. طراحی و اجرا</p>
 <p>کمپینی آنلاین که ایثار را در کارهای کوچک و روزمره نشان می‌داد: ترمز کردن برای عابر، یا یک دقیقه وقت گذاشتن برای کمک به کسی.</p>
 <p>وب‌سایت و صفحه‌های کمپین را راه انداختیم و با متن، عکس و ویدئو سراغ مخاطب رفتیم. از مردم می‌پرسیدیم ایثار برایشان چه معنایی دارد و واکنششان به هر قالب را می‌سنجیدیم.</p>
-<p>اجرا با مؤسسهٔ پندار بود، با همکاری شهرداری تهران.</p>
+<p>اجرا با مؤسسهٔ پندار بود، با همکاری شهرداری تهران.</p><p><a href="../social-responsibility/isar/">شرح پروژه و روند مستندشده</a></p>
 </div></section>
 
 <section id="reading"><h2>ترویج کتاب‌خوانی</h2><div class="prose">
@@ -526,7 +560,7 @@ SOCIAL = f"""<div class="wrap page">
 <h3>همخوان</h3>
 <p>شش هفته نشست کتاب‌خوانی گروهی در کافه‌کتاب‌های تهران، دربارهٔ کتاب‌های کارآفرینی.</p>
 <h3>پژوهش</h3>
-<p>«ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی»، که خانه کتاب در ۱۳۹۶ منتشر کرد.</p>
+<p><a href="../projects/reading-research/">«ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی»</a>، که خانه کتاب در ۱۳۹۶ منتشر کرد.</p>
 </div></section>
 </div>"""
 
@@ -536,12 +570,21 @@ UNESCO = f"""<div class="wrap page">
 {logos("../../", "unesco", "pendar")}
 <p class="meta">تهران، بهمن ۱۳۸۸. مدیر پروژه</p>
 <p class="intro">آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ دخترانه و پسرانه، از دبستان تا دبیرستان.</p>
+<div class="case-facts" aria-label="خلاصه پروژه"><div><strong>۱۲</strong><span>مدرسه</span></div><div><strong>۶۰</strong><span>دانش‌آموز</span></div><div><strong>۳</strong><span>هفته</span></div><div><strong>۴۲+</strong><span>ساعت حضور کارشناسان</span></div></div>
+<figure class="case-archive"><a href="../../assets/unesco-workshop-archive.webp"><img src="../../assets/unesco-workshop-archive.webp" alt="کتابچه‌های فارسی و انگلیسی و لوح‌های فشردهٔ طرح روزنامه‌دیواری" width="1053" height="1100" loading="lazy"></a><figcaption>کتابچه‌ها و لوح‌های فشردهٔ طرح، ۱۰ مارس ۲۰۱۰؛ برش از عکس آرشیوی نیما افشارنادری.</figcaption></figure>
 
 <section><h2>پروژه</h2><div class="prose">
 <p>از هر مدرسه گروهی پنج‌نفره در کارگاه بود؛ روی هم ۶۰ دانش‌آموز. در سه هفته یاد گرفتند خبر و گزارش بنویسند، مصاحبه کنند و روزنامه‌دیواری خودشان را دربیاورند.</p>
 <p>طراحی و اجرا با مؤسسهٔ پندار بود، با پشتیبانی دفتر منطقه‌ای یونسکو در ایران و همکاری آموزش و پرورش. یونسکو دوربین و ضبط صوت خبرنگاری در اختیار مدرسه‌ها گذاشت. برای رابطان مدرسه‌ها هم راهنمای کارگاه تهیه کردیم و یک جلسهٔ آموزشی چهارساعته گذاشتیم.</p>
 </div></section>
 
+<section><h2>مسیر اجرا</h2><div class="prose"><ul class="case-timeline">
+<li><strong>مهر ۱۳۸۷</strong> طراحی و ارائهٔ طرح به یونسکو</li>
+<li><strong>۱۲ ژانویه ۲۰۱۰</strong> توافق برای اجرای طرح</li>
+<li><strong>۱۹ ژانویه</strong> آموزش چهارساعتهٔ رابطان مدرسه‌ها</li>
+<li><strong>۲۳ ژانویه</strong> آغاز کلاس‌ها در پنج دبستان، یک راهنمایی و شش دبیرستان؛ شامل شش مدرسهٔ دخترانه و شش پسرانه</li>
+<li><strong>۲۰ فوریه</strong> تحویل ۱۲ روزنامه‌دیواری</li>
+<li><strong>مارس ۲۰۱۰</strong> تنظیم گزارش و مستندسازی</li></ul></div></section>
 <section><h2>چهار جلسه</h2><div class="prose">
 <ul class="shops">
 <li><strong>جلسهٔ اول</strong> خبر، گزارش و مصاحبه؛ اخلاق روزنامه‌نگاری و انصاف؛ انتخاب سوژه</li>
@@ -552,8 +595,9 @@ UNESCO = f"""<div class="wrap page">
 </div></section>
 
 <section><h2>نتیجه</h2><div class="prose">
+<p>گروه‌های دانش‌آموزی خودشان موضوع‌های واقعی مدرسه، نام و نشان نشریه، خبرها و تیترها را انتخاب می‌کردند؛ مربی نقش تسهیل‌گر داشت. جلسات دبستان ۶۰ و دیگر دوره‌ها ۹۰ دقیقه بود.</p>
 <p>کارگاه‌ها با ۱۲ روزنامه‌دیواری تمام شد، از هر مدرسه یکی. مربیان پندار بیش از ۴۲ ساعت در مدرسه‌ها بودند.</p>
-<p>گزارش پایانی، مشکل‌ها را هم ثبت کرده است: چهار ساعت آموزش برای رابطان کم بود و پیشنهاد شد دورهٔ بعد شش تا ده جلسه باشد.</p>
+<p>گزارش پایانی، مشکل‌ها را هم ثبت کرده است: چهار ساعت آموزش برای رابطان کم بود و پیشنهاد شد برای رابطان چهار تا شش جلسه و برای دانش‌آموزان شش تا ده جلسه در نظر گرفته شود؛ همچنین انتخاب دانش‌آموزان شفاف‌تر و کار عملی پررنگ‌تر شود.</p>
 </div></section>
 
 <section><h2>مدارک</h2><div class="prose">
@@ -562,7 +606,7 @@ UNESCO = f"""<div class="wrap page">
 <li><a href="../../assets/docs/wall-newspaper-report-2010.pdf">نسخهٔ PDF گزارش</a></li>
 <li><a href="../../assets/docs/wall-newspaper-guide-1388.pdf">کتابچهٔ راهنمای کارگاه، PDF، ۲۴ صفحه</a></li>
 </ul>
-<p class="meta">کتابچه: نوشتهٔ ولی‌الله خلیلی. اجرای پروژه: بهناز جلالی‌پور و مهران افشارنادری. ترجمه: فاطمه ضرابی و سحر اکبریان. گرافیک: زهرا رشید.</p>
+<p class="meta">مدیر پروژه: نیما افشارنادری؛ پشتیبان طرح: دفتر منطقه‌ای یونسکو در ایران؛ تهیه‌شده در مؤسسهٔ فرهنگی هنری پندار. کتابچه: نوشتهٔ ولی‌الله خلیلی. اجرای پروژه: بهناز جلالی‌پور و مهران افشارنادری. ترجمه: فاطمه ضرابی و سحر اکبریان. گرافیک: زهرا رشید.</p>
 </div></section>
 </div>"""
 
@@ -757,6 +801,9 @@ for path, title, desc, body in [
     ("projects/pendar/", "پندار؛ سایت، پادکست و مؤسسه | نیما افشارنادری", "پندار از ۱۳۷۹: سایت فرهنگی‌هنری پندارنت، پادکست پندار، مؤسسهٔ فرهنگی هنری پندار و شب ادبیات افغانستان.", PENDAR),
     ("projects/graffiti/", "گرافیتی‌ها | نیما افشارنادری", "عکس‌های نیما افشارنادری از گرافیتی‌ها و دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶، و نمایشگاه گروهی گرافیتی ایرانی.", GRAFFITI),
     ("social-responsibility/unesco/", "همکاری با یونسکو؛ آموزش روزنامه‌نگاری در مدرسه | نیما افشارنادری", "کارگاه روزنامه‌دیواری در ۱۲ مدرسهٔ تهران، ۱۳۸۸؛ پروژهٔ مؤسسهٔ پندار با همکاری یونسکو و آموزش و پرورش، همراه با گزارش و کتابچهٔ راهنما.", UNESCO),
+    ("projects/badbadak/", "بادبادک | نیما افشارنادری", "برنامهٔ ویدئویی سبک زندگی و وب‌سایت بادبادک؛ پرونده و آرشیو تاریخی.", BADBADAK),
+    ("projects/reading-research/", "ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی | نیما افشارنادری", "پروندهٔ پژوهش و کتاب منتشرشده توسط خانه کتاب در ۱۳۹۶.", READING),
+    ("social-responsibility/isar/", "کمپین ایثار | نیما افشارنادری", "پروندهٔ طراحی و اجرای رسانه‌ای کمپین ایثار با همکاری شهرداری تهران در ۱۳۹۳ و ۱۳۹۴.", ISAR),
     ("projects/pishkhan/", "پیشخوان کتاب | نیما افشارنادری", "پیشخوان کتاب: برنامهٔ ویدئویی، صفحهٔ فیس‌بوک، نشست‌های همخوان، سه فروشگاه در رشت، تهران و کرمان و پنداربازار.", PISHKHAN),
 ]:
     (ROOT / path).mkdir(parents=True, exist_ok=True)
@@ -784,13 +831,14 @@ SITEMS = [
     sitem("پروژه", "پیشخوان کتاب", U + "projects/pishkhan/", "برنامهٔ ویدئویی، صفحهٔ کتاب و سه فروشگاه", PISHKHAN),
     sitem("پروژه", "گرافیتی‌ها", U + "projects/graffiti/", "عکس‌هایی از دیوارنوشته‌های تهران", GRAFFITI),
     sitem("پروژه", "مشکی مدیا", U + "projects/#meshki", "ری‌کپ سریال‌های ترکی و تحلیل ریتینگ", part(PROJECTS, "meshki")),
-    sitem("پروژه", "بادبادک", U + "projects/#badbadak", "برنامهٔ ویدئویی سبک زندگی", part(PROJECTS, "badbadak")),
+    sitem("پروژه", "بادبادک", U + "projects/badbadak/", "برنامهٔ ویدئویی سبک زندگی", BADBADAK),
     sitem("پروژه", "مستندسازی", U + "projects/#documentary", "", part(PROJECTS, "documentary")),
     sitem("پروژه", "مشاوره", U + "projects/#consulting", "", part(PROJECTS, "consulting")),
     sitem("پروژه", "نقاشی و طراحی", U + "projects/#painting", "", part(PROJECTS, "painting")),
     sitem("مسئولیت اجتماعی", "همکاری با یونسکو", U + "social-responsibility/unesco/", "آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران", UNESCO),
-    sitem("مسئولیت اجتماعی", "کمپین ایثار", U + "social-responsibility/#isar", "", part(SOCIAL, "isar")),
+    sitem("مسئولیت اجتماعی", "کمپین ایثار", U + "social-responsibility/isar/", "", ISAR),
     sitem("مسئولیت اجتماعی", "ترویج کتاب‌خوانی", U + "social-responsibility/#reading", "", part(SOCIAL, "reading")),
+    sitem("پژوهش", "ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی", U + "projects/reading-research/", "خانه کتاب، ۱۳۹۶", READING),
     sitem("کتاب", "کتاب‌ها", U + "ketab/", "عکاسی، ترجمه، پژوهش و کتاب‌های رستوران‌داری", KETAB + " " + " ".join(t for _, t in BOOKS)),
     sitem("صفحه", "جدول و سرگرمی", U + "jadval/", "حل آنلاین و سفارش جدول", "پیام جدول سودوکو کلمات متقاطع"),
     sitem("صفحه", "نامه", U + "nameh/", "عضویت با ایمیل و انتخاب موضوع", "خبرنامه"),
@@ -810,4 +858,4 @@ nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="i
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url><url><loc>{ORIGIN}/projects/badbadak/</loc></url><url><loc>{ORIGIN}/projects/reading-research/</loc></url><url><loc>{ORIGIN}/social-responsibility/isar/</loc></url></urlset>\n', "utf-8")
