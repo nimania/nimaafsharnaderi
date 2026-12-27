@@ -22,7 +22,7 @@ LOGOS = {
     "rasht-municipality": "شهرداری رشت", "tehran-municipality": "شهرداری تهران",
     "maktab-tehran": "مکتب تهران", "cinere": "سینره",
     "bukhara": "مجلهٔ بخارا", "pendarbazaar": "پنداربازار",
-    "tabiat-zendeh": "طبیعت زنده", "zardband": "زردبند",
+    "tabiat-zendeh": "طبیعت زنده", "zardband": "زردبند", "inlay": "این‌لی",
 }
 
 # نشان‌های عمودی یا مربعی که در ارتفاع معمول خوانا نیستند
@@ -234,7 +234,7 @@ KETAB = f"""<div class="wrap page list">
 
 ABOUT = f"""<div class="wrap page">
 <h1>دربارهٔ من</h1>
-<p class="intro">نیما افشارنادری هستم، {ROLE}. موضوع کارم از سیاست و رسانه تا فرهنگ و رستوران عوض می‌شود، اما پرسشم معمولاً یکی است: چه انگیزه‌ها و محدودیت‌هایی این اتفاق را ساخته‌اند؟</p>
+<div class="about-lead"><p class="intro">نیما افشارنادری هستم، {ROLE}. موضوع کارم از سیاست و رسانه تا فرهنگ و رستوران عوض می‌شود، اما پرسشم معمولاً یکی است: چه انگیزه‌ها و محدودیت‌هایی این اتفاق را ساخته‌اند؟</p><figure class="about-portrait"><img src="../assets/nima-professional-2026.webp" width="826" height="1100" decoding="async" alt="پرترهٔ تازهٔ نیما افشارنادری"><figcaption>آذر ۱۴۰۵</figcaption></figure></div>
 
 <section><h2>امروز</h2><div class="prose"><ul>
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم. نسخهٔ صوتی‌شان در <a href="https://shows.acast.com/audio-novel">پادکست</a> هست.</p></li>
@@ -250,7 +250,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>کتابخانهٔ نیما داینر</h3><p>مجموعهٔ کتاب‌هایم دربارهٔ رستوران‌داری، در <a href="{N}/library/">سایت نیما داینر</a>.</p></li>
 </ul></div></section>
 
-<section><h2>پیش از این</h2><div class="prose"><ul>
+<section><h2>پیش از این</h2><figure class="career-portrait"><img src="../assets/nima-archival.webp" width="600" height="400" loading="lazy" decoding="async" alt="پرترهٔ آرشیوی نیما افشارنادری با کت و کراوات"><figcaption>پرترهٔ آرشیوی</figcaption></figure><div class="prose"><ul>
 <li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="../projects/pendar/">شرح</a></p></li>
 <li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="../projects/pendar/#podcast">شرح</a></p></li>
 <li><h3>وبلاگ‌نویسی</h3><p>از نخستین وبلاگ‌نویسان فارسی بودم.</p></li>
@@ -259,7 +259,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/pishkhan/">شرح</a></p></li>
 <li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/#badbadak">شرح</a></p>{logos("../", "badbadak")}</li>
-<li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره و زردبند.</p></li>
+<li><h3>مشاورهٔ شبکه‌های اجتماعی</h3><p>شرکت طبیعت زنده، برای برندهایی مثل سینره، زردبند و این‌لی.</p>{logos("../", "tabiat-zendeh", "cinere", "zardband", "inlay")}</li>
 <li><h3>نقاشی و طراحی</h3><p>بیشتر چهره می‌کشم. <a href="../projects/#painting">شرح</a></p></li>
 <li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/graffiti/">شرح</a></p></li>
 <li><h3>مستندسازی</h3><p>کارگردانی مشترک مستند عبدالرحیم جعفری، و دستیاری کارگردان در «کی می‌رسد باران؟» دربارهٔ نیما یوشیج. <a href="../projects/#documentary">شرح</a></p></li>
@@ -316,6 +316,7 @@ PROJECTS = f"""<div class="wrap page">
 <p>برنامه‌ای ویدئویی دربارهٔ سبک زندگی، با محوریت جوان‌ها: از معرفی پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز.</p>
 <p>برنامه را با مهران افشارنادری می‌ساختم. مجری‌هایش مهرنوش گرگانی و مهران افشارنادری بودند.</p>
 <p>بعدها وب‌سایت بادبادک با همکاری سینره، برند شرکت طبیعت زنده، کار کرد. سایت امروز فعال نیست.</p>
+<figure class="archive-site"><a href="../assets/badbadak-site-1396.png"><img src="../assets/badbadak-site-1396.png" alt="تصویر آرشیوی صفحهٔ نخست وب‌سایت بادبادک در ۱۳ خرداد ۱۳۹۶" width="1742" height="1520" loading="lazy" decoding="async"></a><figcaption>صفحهٔ نخست وب‌سایت بادبادک، ۱۳ خرداد ۱۳۹۶. <a href="../assets/badbadak-site-1396.png">مشاهدهٔ تصویر کامل</a></figcaption></figure>
 </div></section>
 
 <section id="documentary"><h2>مستندسازی</h2><div class="prose">
@@ -328,8 +329,8 @@ PROJECTS = f"""<div class="wrap page">
 </div></section>
 
 <section id="consulting"><h2>مشاورهٔ شبکه‌های اجتماعی</h2><div class="prose">
-{logos("../", "tabiat-zendeh", "cinere", "zardband")}
-<p>مشاور شبکه‌های اجتماعی شرکت طبیعت زنده بودم، برای برندهایی مثل سینره و زردبند.</p>
+{logos("../", "tabiat-zendeh", "cinere", "zardband", "inlay")}
+<p>مشاور شبکه‌های اجتماعی شرکت طبیعت زنده بودم، برای برندهایی مثل سینره، زردبند و این‌لی.</p>
 </div></section>
 
 <section id="painting"><h2>نقاشی و طراحی</h2><div class="prose">
