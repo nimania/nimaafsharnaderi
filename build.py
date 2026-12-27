@@ -422,7 +422,8 @@ PENDAR = f"""<div class="wrap page">
 
 <section><h2>شب ادبیات افغانستان</h2><div class="prose">
 {logos("../../", "bukhara")}
-<p>پندار با مجلهٔ بخارا در برگزاری شب ادبیات افغانستان همکاری کرد؛ فروردین ۱۳۸۶، خانهٔ هنرمندان ایران.</p>
+<p>بیست‌وهشتمین شب از شب‌های بخارا به مناسبت انتشار کتاب «فرهنگ داستان‌نویسی افغانستان» با همکاری مجلهٔ اینترنتی پندار و انتشارات شهاب برگزار شد؛ ۱۹ فروردین ۱۳۸۶، تالار بتهوون خانهٔ هنرمندان ایران. <a href="https://zamaaneh.com/literature/2007/04/post_232.html">گزارش رادیو زمانه از مراسم</a>.</p>
+<figure class="historical-posters"><div><a href="../../assets/pendar-afghan-literature-poster.jpg"><img src="../../assets/pendar-afghan-literature-poster.jpg" alt="پوستر عمودی شب ادبیات افغانستان" width="203" height="244" loading="lazy" decoding="async"></a><a href="../../assets/pendar-afghan-literature-invitation.jpg"><img src="../../assets/pendar-afghan-literature-invitation.jpg" alt="دعوت‌نامهٔ شب ادبیات افغانستان، با عنوان فارسی و انگلیسی" width="406" height="236" loading="lazy" decoding="async"></a></div><figcaption>پوستر و دعوت‌نامهٔ تاریخی شب ادبیات افغانستان، ۱۳۸۶؛ از آرشیو نیما افشارنادری.</figcaption></figure>
 </div></section>
 </div>"""
 
