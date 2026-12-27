@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).parent
 DRAFT = True
 
 LOGOS = {
-    "retro": "هات‌داگ رترو", "pendar": "پندار", "payam-ma": "روزنامهٔ پیام ما",
+    "asia": "روزنامهٔ آسیا", "retro": "هات‌داگ رترو", "pendar": "پندار", "payam-ma": "روزنامهٔ پیام ما",
     "payam-jadval": "پیام جدول", "pishkhan": "پیشخوان کتاب", "badbadak": "بادبادک",
     "meshki-media": "مشکی مدیا", "graffiti": "نمایشگاه گرافیتی",
     "isar": "کمپین ایثار", "unesco": "یونسکو", "cheshmeh": "نشر چشمه",
@@ -256,6 +256,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>وبلاگ‌نویسی</h3><p>از نخستین وبلاگ‌نویسان فارسی بودم.</p></li>
 <li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="../social-responsibility/unesco/">شرح و مدارک</a></p></li>
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
+<li><h3>روزنامهٔ آسیا</h3><p>مسئول راه‌اندازی و مدیریت وب‌سایت‌های فارسی و انگلیسی روزنامهٔ آسیا، حدود ۱۳۸۶. <a href="../projects/#asia">شرح</a></p>{logos("../", "asia")}</li>
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/pishkhan/">شرح</a></p></li>
 <li><h3>بادبادک</h3><p>برنامهٔ ویدئویی سبک زندگی، ۱۳۹۰. <a href="../projects/badbadak/">شرح</a></p>{logos("../", "badbadak")}</li>
@@ -276,7 +277,7 @@ ABOUT = f"""<div class="wrap page">
 MAP = (ROOT / "map-iran.svg.html").read_text("utf-8")
 PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
-<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
+<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#asia">روزنامهٔ آسیا</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
 
 <section id="retro"><h2><a href="../projects/retro/">هات‌داگ رترو</a></h2><div class="prose">
 {logos("../", "retro")}
@@ -301,6 +302,13 @@ PROJECTS = f"""<div class="wrap page">
 <p class="meta">تهران، از ۱۳۷۹. بنیان‌گذار و سردبیر سایت</p>
 <p>سایتی فرهنگی‌هنری از سال‌های اول وب فارسی، یکی از نخستین پادکست‌های فارسی و مؤسسه‌ای با همین نام.</p>
 <p><a href="../projects/pendar/">صفحهٔ پندار</a></p>
+</div></section>
+
+<section id="asia"><h2>روزنامهٔ آسیا</h2><div class="prose">
+{logos("../", "asia")}
+<p class="meta">تهران، حدود ۱۳۸۶ (تاریخ تقریبی)</p>
+<p>مسئول راه‌اندازی و مدیریت وب‌سایت روزنامهٔ اقتصادی آسیا در دو نسخهٔ فارسی و انگلیسی بودم.</p>
+<p class="meta">سال دقیق همکاری هنوز از اسناد آرشیوی احراز نشده است.</p>
 </div></section>
 
 <section id="pishkhan"><h2><a href="../projects/pishkhan/">پیشخوان کتاب</a></h2><div class="prose">
@@ -828,6 +836,7 @@ U = "../"
 SITEMS = [
     sitem("پروژه", "هات‌داگ رترو", U + "projects/retro/", "رستورانی ۱۶ صندلی در نوشهر، از ایده تا اجرا", RETRO),
     sitem("پروژه", "پندار", U + "projects/pendar/", "سایت فرهنگی‌هنری، پادکست و مؤسسه", PENDAR),
+    sitem("پروژه", "روزنامهٔ آسیا", U + "projects/#asia", "راه‌اندازی و مدیریت وب‌سایت فارسی و انگلیسی، حدود ۱۳۸۶", part(PROJECTS, "asia")),
     sitem("پروژه", "پیشخوان کتاب", U + "projects/pishkhan/", "برنامهٔ ویدئویی، صفحهٔ کتاب و سه فروشگاه", PISHKHAN),
     sitem("پروژه", "گرافیتی‌ها", U + "projects/graffiti/", "عکس‌هایی از دیوارنوشته‌های تهران", GRAFFITI),
     sitem("پروژه", "مشکی مدیا", U + "projects/#meshki", "ری‌کپ سریال‌های ترکی و تحلیل ریتینگ", part(PROJECTS, "meshki")),
