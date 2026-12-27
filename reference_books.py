@@ -6,6 +6,7 @@ CSS = ".ref-page{padding:30px 0 64px}.ref-page .crumb{font-size:13px;color:var(-
 
 HOME_LINK = '<li><a href="references/"><h3>ارجاعات و منابع</h3><p>کتاب‌ها و آثاری که در برنامه‌ها به آن‌ها اشاره شده است</p></a></li>'
 PAGE_LINK = '<p class="intro"><a href="../references/">ارجاعات و منابع نیما</a>؛ کتاب‌ها و آثاری که در برنامه‌ها به آن‌ها اشاره شده است.</p>'
+VIDEO_BOOKS = "<aside class=\"program-reference\" aria-label=\"منابع برنامه ایران ۲۰۲۷؛ معمای قدرت\" style=\"border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:20px 0 24px\"><p class=\"meta\">ارجاعات این قسمت از جان کلام</p><p style=\"font-size:18px;font-weight:700;line-height:1.75\"><a href=\"https://youtu.be/7qCwncYLfoI\" style=\"color:var(--red)\">ایران ۲۰۲۷؛ معمای قدرت ↗</a></p><div style=\"display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px\"><a class=\"btn line\" href=\"../references/hirschman-exit-voice-loyalty/\" style=\"min-height:44px;padding:7px 14px;max-width:100%;white-space:normal\">خروج، اعتراض و وفاداری · هیرشمن ←</a><a class=\"btn line\" href=\"../references/olson-logic-of-collective-action/\" style=\"min-height:44px;padding:7px 14px;max-width:100%;white-space:normal\">منطق کنش جمعی · اولسون ←</a></div></aside>"
 SEARCH_LINK = '<li data-t="کتاب منابع هیرشمن اولسون خروج اعتراض وفاداری منطق کنش جمعی"><p class="meta">ارجاعات و منابع</p><h2><a href="../references/">ارجاعات و منابع نیما</a></h2><p>کتاب‌های اشاره‌شده در برنامه‌ها</p></li>'
 
 def build_references(root, shell, origin):
@@ -17,7 +18,7 @@ def build_references(root, shell, origin):
         target = root / path / "index.html"
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(page,"utf-8")
-    for file,needle,addition in [('index.html','<ul class="dir">',HOME_LINK),('ketab/index.html','<h1>کتاب‌ها</h1>',PAGE_LINK),('videos/index.html','<h1>ویدئوها</h1>',PAGE_LINK),('jostoju/index.html','<ul class="wlist">',SEARCH_LINK)]:
+    for file,needle,addition in [('index.html','<ul class="dir">',HOME_LINK),('ketab/index.html','<h1>کتاب‌ها</h1>',PAGE_LINK),('videos/index.html','<h1>ویدئوها</h1>',PAGE_LINK+VIDEO_BOOKS),('jostoju/index.html','<ul class="wlist">',SEARCH_LINK)]:
         target=root/file
         raw=target.read_text("utf-8")
         assert needle in raw,file
