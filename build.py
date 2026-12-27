@@ -254,9 +254,13 @@ ABOUT = f"""<div class="wrap page">
 <section><h2>پیش از این</h2><figure class="career-portrait"><img src="../assets/nima-archival.webp" width="600" height="400" loading="lazy" decoding="async" alt="پرترهٔ آرشیوی نیما افشارنادری با کت و کراوات"><figcaption>پرترهٔ آرشیوی</figcaption></figure><div class="prose"><ul>
 <li><h3>پندار</h3><p>سایت و مؤسسهٔ فرهنگی‌هنری، از ۱۳۷۹. <a href="../projects/pendar/">شرح</a></p></li>
 <li><h3>پادکست پندار</h3><p>تهیه‌کنندهٔ یکی از نخستین پادکست‌های فارسی، از ۱۳۸۴. <a href="../projects/pendar/#podcast">شرح</a></p></li>
-<li><h3>وبلاگ‌نویسی</h3><p>از نخستین وبلاگ‌نویسان فارسی بودم.</p></li>
+<li><h3>وبلاگ‌نویسی</h3><p>از نسل آغازین وبلاگ‌نویسان فارسی در ۱۳۸۰؛ سلمان جریری در خاطرات بیستمین سالگرد وبلاگ فارسی به معرفی وبلاگ من در هفته‌های نخست و نقش پندار اشاره کرده است. <a href="https://www.globalpersian.com/salman/weblog.html">روایت سلمان جریری</a>.</p></li>
 <li><h3>همکاری با یونسکو</h3><p>مدیر دورهٔ آموزش روزنامه‌نگاری در ۱۲ مدرسهٔ تهران، ۱۳۸۸. <a href="../social-responsibility/unesco/">شرح و مدارک</a></p></li>
 <li><h3>پاتوق، مجلهٔ زیگزاگ</h3><p>ستون نقد رستوران، ۱۳۷۹ تا ۱۳۸۱.</p></li>
+<li><h3>دنیای کامپیوتر و ارتباطات</h3><p>مطلب «گوشه و کنار»، شهریور ۱۳۸۳. <a href="https://www.magiran.com/volume/9242">فهرست شمارهٔ ۲۵، صفحهٔ ۷۰</a>.</p></li>
+<li><h3>سایت‌نامه، روزنامهٔ اعتماد</h3><p>بررسی وب‌سایت‌ها و رسانه‌های دیجیتال؛ نمونهٔ مستند: سایت‌نامهٔ تابناک، ۲۳ بهمن ۱۳۹۱. <a href="https://www.magiran.com/newspapertoc/24739">شمارهٔ ۲۶۱۴ اعتماد</a>.</p></li>
+<li><h3>نوشتن به انگلیسی</h3><p>مقاله دربارهٔ فرصت‌ها و محدودیت‌های زبان فارسی در اینترنت و رقابت پلتفرم‌های دیجیتال، ۲۰ دسامبر ۲۰۲۳. <a href="https://nimania.medium.com/cage-fighting-soaring-for-the-local-languages-cda2ef5011d6">متن در Medium</a> · <a href="https://nimania.medium.com/">آرشیو نوشته‌های انگلیسی</a>.</p></li>
+<li><h3>عکاسی و تصویرسازی</h3><p>نمونه‌کارهای تصویری در حوزهٔ طبیعت، فرهنگ، زندگی روزمره، معماری و غذا. <a href="https://www.shutterstock.com/nb/g/nimania">آرشیو حرفه‌ای Shutterstock</a> · <a href="{N}/photography/">عکاسی در سایت</a>.</p></li>
 <li><h3>روزنامهٔ آسیا</h3><p>مسئول راه‌اندازی و مدیریت وب‌سایت‌های فارسی و انگلیسی روزنامهٔ آسیا، ۱۳۸۵ تا ۱۳۸۶. <a href="../projects/#asia">شرح</a></p>{logos("../", "asia")}</li>
 <li><h3>نشانی: مالزی</h3><p>مرجع خبری ایرانیان مالزی، ۱۳۹۰ تا ۱۳۹۲.</p></li>
 <li><h3>پیشخوان کتاب</h3><p>برنامهٔ ویدئویی، صفحهٔ فیس‌بوک و سه فروشگاه کتاب. <a href="../projects/pishkhan/">شرح</a></p></li>
@@ -572,7 +576,12 @@ VPAGE = f"""<div class="wrap page list" data-list>
 
 WPAGE = f"""<div class="wrap page list" data-list>
 <h1>نوشته‌ها</h1>
-<p class="intro">یادداشت‌های مطبوعاتی، نکته‌ها، نقد رستوران و کافه از ۱۳۸۵ تا امروز، و متن‌های جان کلام و جان ماجرا.</p>
+<p class="intro">یادداشت‌های مطبوعاتی، نکته‌ها، نقد رستوران و کافه از سال‌های اولیهٔ وب فارسی تا امروز، و متن‌های جان کلام و جان ماجرا.</p>
+<section><h2>آرشیو رسانه و فناوری</h2><div class="prose"><ul class="shops">
+<li><strong>گوشه و کنار</strong> ماهنامهٔ دنیای کامپیوتر و ارتباطات، شمارهٔ ۲۵، شهریور ۱۳۸۳، صفحهٔ ۷۰. <a href="https://www.magiran.com/volume/9242">فهرست شماره</a>.</li>
+<li><strong>سایت‌نامه</strong> بررسی وب‌سایت‌ها در روزنامهٔ اعتماد؛ نمونهٔ تابناک در شمارهٔ ۲۶۱۴، ۲۳ بهمن ۱۳۹۱، صفحهٔ ۹. <a href="https://www.magiran.com/newspapertoc/24739">فهرست شماره</a>.</li>
+<li><strong>زبان‌های محلی و رقابت پلتفرم‌ها</strong> مقالهٔ انگلیسی دربارهٔ زبان فارسی در اینترنت، ۲۰ دسامبر ۲۰۲۳. <a href="https://nimania.medium.com/cage-fighting-soaring-for-the-local-languages-cda2ef5011d6" lang="en" dir="ltr">The Cage Fighting, Soaring for the Local Languages</a>.</li>
+</ul><p><a href="https://nimania.medium.com/">سایر نوشته‌های انگلیسی در Medium</a></p></div></section>
 <p class="series"><strong>مجموعه‌ها:</strong> <a href="{N}/jan-kalam/">جان کلام</a> <a href="{N}/jan-e-majara/">جان ماجرا</a> <a href="{N}/noktehaye-nima/">نکته‌های نیما</a> <a href="{N}/media/">آرشیو آثار</a></p>
 {filters([k for k in KINDS if any(w["kind"] == k[0] for w in WRITING)], "دسته‌ها")}
 <ul class="wlist">{"".join(wcard(w, "h2") for w in WRITING)}</ul>
@@ -885,6 +894,7 @@ SITEMS = [
     sitem("مسئولیت اجتماعی", "کمپین ایثار", U + "social-responsibility/isar/", "", ISAR),
     sitem("مسئولیت اجتماعی", "ترویج کتاب‌خوانی", U + "social-responsibility/#reading", "", part(SOCIAL, "reading")),
     sitem("پژوهش", "ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی", U + "projects/reading-research/", "خانه کتاب، ۱۳۹۶", READING),
+    sitem("مقاله", "سایت‌نامه و آرشیو رسانه و فناوری", U + "writing/", "روزنامه اعتماد، ماهنامه دنیای کامپیوتر و ارتباطات، و نوشته‌های انگلیسی", WPAGE),
     sitem("کتاب", "کتاب‌ها", U + "ketab/", "عکاسی، ترجمه، پژوهش و کتاب‌های رستوران‌داری", KETAB + " " + " ".join(t for _, t in BOOKS)),
     sitem("صفحه", "جدول و سرگرمی", U + "jadval/", "حل آنلاین و سفارش جدول", "پیام جدول سودوکو کلمات متقاطع"),
     sitem("صفحه", "نامه", U + "nameh/", "عضویت با ایمیل و انتخاب موضوع", "خبرنامه"),
