@@ -916,3 +916,7 @@ nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="i
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url><url><loc>{ORIGIN}/projects/websites/</loc></url><url><loc>{ORIGIN}/projects/badbadak/</loc></url><url><loc>{ORIGIN}/projects/reading-research/</loc></url><url><loc>{ORIGIN}/social-responsibility/isar/</loc></url></urlset>\n', "utf-8")
+
+# Reference catalogue; generated from maintained book records.
+from reference_books import build_references
+build_references(ROOT, shell, ORIGIN)
