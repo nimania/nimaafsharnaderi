@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).parent
 DRAFT = True
 
 LOGOS = {
-    "asia": "روزنامهٔ آسیا", "retro": "هات‌داگ رترو", "pendar": "پندار", "payam-ma": "روزنامهٔ پیام ما",
+    "kalam-tv": "کلام‌تی‌وی", "asia": "روزنامهٔ آسیا", "retro": "هات‌داگ رترو", "pendar": "پندار", "payam-ma": "روزنامهٔ پیام ما",
     "payam-jadval": "پیام جدول", "pishkhan": "پیشخوان کتاب", "badbadak": "بادبادک",
     "meshki-media": "مشکی مدیا", "graffiti": "نمایشگاه گرافیتی",
     "isar": "کمپین ایثار", "unesco": "یونسکو", "cheshmeh": "نشر چشمه",
@@ -26,7 +26,7 @@ LOGOS = {
 }
 
 # نشان‌های عمودی یا مربعی که در ارتفاع معمول خوانا نیستند
-TALL = {"rasht-municipality", "tehran-municipality", "cheshmeh", "maktab-tehran", "tabiat-zendeh"}
+TALL = {"kalam-tv", "rasht-municipality", "tehran-municipality", "cheshmeh", "maktab-tehran", "tabiat-zendeh"}
 
 
 def logos(up, *names):
@@ -332,10 +332,10 @@ PROJECTS = f"""<div class="wrap page">
 </div></section>
 
 <section id="badbadak"><h2><a href="../projects/badbadak/">بادبادک</a></h2><div class="prose">
-{logos("../", "badbadak", "cinere")}
+{logos("../", "badbadak", "kalam-tv", "cinere")}
 <p class="meta">۱۳۹۰</p>
 <p>برنامه‌ای ویدئویی دربارهٔ سبک زندگی، با محوریت جوان‌ها: از معرفی پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز.</p>
-<p>برنامه را با مهران افشارنادری می‌ساختم. مجری‌هایش مهرنوش گرگانی و مهران افشارنادری بودند.</p>
+<p>برنامه را با مهران افشارنادری می‌ساختم. مجری‌هایش مهرنوش گرگانی و مهران افشارنادری بودند. کلام‌تی‌وی اولین پلتفرم توزیع ویدئوهای بادبادک بود.</p><p><a href="https://www.facebook.com/badbadakmedia">بادبادک در فیسبوک</a></p>
 <p>بعدها وب‌سایت بادبادک با همکاری سینره، برند شرکت طبیعت زنده، کار کرد. سایت امروز فعال نیست.</p>
 <figure class="archive-site"><a href="../assets/badbadak-site-1396.png"><img src="../assets/badbadak-site-1396.png" alt="تصویر آرشیوی صفحهٔ نخست وب‌سایت بادبادک در ۱۳ خرداد ۱۳۹۶" width="1742" height="1520" loading="lazy" decoding="async"></a><figcaption>صفحهٔ نخست وب‌سایت بادبادک، ۱۳ خرداد ۱۳۹۶. <a href="../assets/badbadak-site-1396.png">مشاهدهٔ تصویر کامل</a></figcaption></figure><p><a href="../projects/badbadak/">پروندهٔ کامل بادبادک و آرشیو</a></p>
 </div></section>
@@ -522,10 +522,10 @@ PISHKHAN = f"""<div class="wrap page">
 </div>"""
 
 BADBADAK = f"""<div class="wrap page">
-{BACK}<h1>بادبادک</h1>{logos("../../", "badbadak", "cinere")}
+{BACK}<h1>بادبادک</h1>{logos("../../", "badbadak", "kalam-tv", "cinere")}
 <p class="meta">از ۱۳۹۰؛ تولید و توسعهٔ رسانهٔ سبک زندگی</p>
 <p class="intro">یک برنامهٔ ویدئویی برای جوانان، که بعدها به وب‌سایتی دربارهٔ فرهنگ و زندگی روزمره توسعه پیدا کرد.</p>
-<section><h2>از ویدئو تا وب‌سایت</h2><div class="prose"><p>در سال ۱۳۹۰ برنامه را با مهران افشارنادری می‌ساختیم؛ مهرنوش گرگانی و مهران اجرا می‌کردند. موضوعات از پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز بودند.</p><p>در ادامه، وب‌سایت بادبادک با همکاری سینره، برند طبیعت زنده، فعالیت کرد. نمونهٔ زیر از صفحهٔ نخست در ۱۳ خرداد ۱۳۹۶ است؛ وب‌سایت اکنون فعال نیست.</p>
+<section><h2>از ویدئو تا وب‌سایت</h2><div class="prose"><p>در سال ۱۳۹۰ برنامه را با مهران افشارنادری می‌ساختیم؛ مهرنوش گرگانی و مهران اجرا می‌کردند. موضوعات از پاتوق‌ها و کافه‌ها تا فیلم و رویدادهای روز بودند. کلام‌تی‌وی نخستین پلتفرم توزیع ویدئوهای بادبادک بود.</p><p><a href="https://www.facebook.com/badbadakmedia">صفحهٔ بادبادک در فیسبوک</a></p><p>در ادامه، وب‌سایت بادبادک با همکاری سینره، برند طبیعت زنده، فعالیت کرد. نمونهٔ زیر از صفحهٔ نخست در ۱۳ خرداد ۱۳۹۶ است؛ وب‌سایت اکنون فعال نیست.</p>
 <figure class="case-archive"><a href="../../assets/badbadak-site-1396.png"><img src="../../assets/badbadak-site-1396.png" alt="صفحهٔ اول وب‌سایت بادبادک در ۱۳ خرداد ۱۳۹۶" width="1742" height="1520" loading="lazy"></a><figcaption>تصویر تاریخی سایت؛ برای دیدن جزئیات روی عکس کلیک کنید.</figcaption></figure></div></section>
 <section><h2>تجربهٔ رسانه و برند</h2><div class="prose">{logos("../../", "tabiat-zendeh", "cinere", "zardband", "inlay")}<p>در دورهٔ همکاری با طبیعت زنده، مشاورهٔ شبکه‌های اجتماعی برای سینره، زردبند و این‌لی نیز انجام دادم. بادبادک نمونه‌ای از تجربهٔ ساخت رسانه، طراحی محتوا و همکاری با برند است.</p><p class="meta">مستندات: تصویر تاریخی سایت، نشان پروژه و سابقهٔ همکاری ثبت‌شده در آرشیو شخصی؛ ادعایی دربارهٔ میزان اثرگذاری تجاری یا فروش مطرح نشده است.</p></div></section></div>"""
 
