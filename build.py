@@ -202,6 +202,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <ul class="dir">
 <li id="books"><a href="ketab/"><h3>کتاب‌ها</h3><p>عکاسی، ترجمه، پژوهش و کتاب‌های رستوران‌داری</p></a></li>
 <li id="projects"><a href="projects/"><h3>پروژه‌ها</h3><p>هات‌داگ رترو، پندار، پیشخوان کتاب، مستند، نقاشی و گرافیتی</p></a></li>
+<li id="websites"><a href="projects/websites/"><h3>طراحی و مدیریت وب‌سایت</h3><p>خدمات راه‌اندازی رسانه، فروشگاه و وب‌سایت سازمانی</p></a></li>
 <li><a href="writing/"><h3>نوشته‌ها</h3><p>یادداشت‌ها، نکته‌ها و نقد رستوران و کافه</p></a></li>
 <li id="social"><a href="social-responsibility/"><h3>مسئولیت اجتماعی</h3><p>همکاری با یونسکو، کمپین ایثار و ترویج کتاب‌خوانی</p></a></li>
 <li id="more"><a href="jadval/"><h3>جدول و سرگرمی</h3><p>حل آنلاین و سفارش جدول</p></a></li>
@@ -265,9 +266,15 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>گرافیتی‌ها</h3><p>عکس‌هایی از دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶. <a href="../projects/graffiti/">شرح</a></p></li>
 <li><h3>مستندسازی</h3><p>کارگردانی مشترک مستند عبدالرحیم جعفری، و دستیاری کارگردان در «کی می‌رسد باران؟» دربارهٔ نیما یوشیج. <a href="../projects/#documentary">شرح</a></p></li>
 <li><h3>پنداربازار</h3><p>فروشگاه آنلاین کتاب‌های پیشخوان کتاب، ۱۳۹۳. <a href="../projects/pishkhan/">شرح</a></p></li>
-<li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه.</p>{logos("../", "cheshmeh")}</li>
+<li><h3>آی‌چشمه</h3><p>طراحی و راه‌اندازی کتاب‌فروشی آنلاین، با نشر چشمه، ۱۳۹۴. <a href="../projects/websites/">نمونه‌کارهای وب</a></p>{logos("../", "cheshmeh")}</li>
 </ul></div></section>
 
+<section><h2>داوری و افتخارات</h2><div class="prose"><ul class="shops">
+<li><strong>داوری جشنواره‌ها</strong> جشنوارهٔ وبلاگ‌نویسی و جشنوارهٔ وب و موبایل ایران.</li>
+<li><strong>ذره‌بین طلایی، ۱۳۸۵</strong> برگزیده‌شدن پندار در حوزهٔ بهینه‌سازی برای موتورهای جست‌وجو (SEO). <a href="https://emshabtv.blogspot.com/2006/09/pendarnet-istaghah.html">گزارش هم‌زمان</a></li>
+<li><strong>ترویج کتاب‌خوانی</strong> دریافت جایزهٔ ترویج کتاب برای پیشخوان کتاب.</li>
+<li><strong>فتوبلاگ برگزیده، ۱۳۸۶</strong> به‌همراه مهران افشارنادری، در جشنوارهٔ قورباغه طلایی ۲۰۰۶؛ <a href="https://gerdbad.blogfa.com/post/62">گزارش مراسم ۶ اردیبهشت ۱۳۸۶</a>.</li>
+</ul><p class="meta">سال و عنوان دقیق برخی دوره‌های داوری و جایزهٔ پیشخوان در آرشیو تکمیل خواهد شد.</p><p><a href="../projects/websites/">خدمات طراحی، راه‌اندازی و مدیریت وب‌سایت</a></p></div></section>
 <section><h2>چطور کار می‌کنم</h2><div class="prose">
 <p>از مسئله شروع می‌کنم، نه از نظریه. واقعیت، نقل‌قول، فرضیه و نظر خودم را از هم جدا می‌کنم و جایی که شواهد کافی نیست، همان را می‌گویم.</p>
 <p>در جان کلام، حرفِ گوینده را روایت می‌کنم. نقل یک دیدگاه به معنی تأیید آن نیست.</p>
@@ -277,7 +284,7 @@ ABOUT = f"""<div class="wrap page">
 MAP = (ROOT / "map-iran.svg.html").read_text("utf-8")
 PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
-<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#asia">روزنامهٔ آسیا</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
+<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#asia">روزنامهٔ آسیا</a></li><li><a href="../projects/websites/">طراحی و مدیریت وب‌سایت</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
 
 <section id="retro"><h2><a href="../projects/retro/">هات‌داگ رترو</a></h2><div class="prose">
 {logos("../", "retro")}
@@ -312,6 +319,7 @@ PROJECTS = f"""<div class="wrap page">
 <h3>همکاران پروژه</h3><ul class="shops"><li><strong>مدیر فنی:</strong> امین رجایی</li><li><strong>بخش انگلیسی:</strong> سحر اکبریان</li><li><strong>تحریریه:</strong> آرمان اسلامبولچی و مهدی رشیدی</li></ul>
 </div></section>
 
+<section id="websites"><h2><a href="../projects/websites/">طراحی، راه‌اندازی و مدیریت وب‌سایت</a></h2><div class="prose"><p>تجربهٔ بیش از دو دهه در پروژه‌های شخصی، رسانه‌ای، فروشگاهی و رویدادی؛ از طراحی تا راه‌اندازی و مدیریت، متناسب با نیاز پروژه.</p><p><a href="../projects/websites/">خدمات و هفت نمونه‌کار</a></p></div></section>
 <section id="pishkhan"><h2><a href="../projects/pishkhan/">پیشخوان کتاب</a></h2><div class="prose">
 {logos("../", "pishkhan")}
 <p class="meta">پروژه‌ای از پندار</p>
@@ -424,7 +432,7 @@ PENDAR = f"""<div class="wrap page">
 <li><strong>۲ خرداد ۱۳۷۹</strong> راه‌اندازی رسمی پندارنت؛ ثبت دامنه در اردیبهشت همان سال، به روایت بنیان‌گذار.</li>
 <li><strong>آبان ۱۳۷۹</strong> گزارش اختصاصی پیرامون درگذشت فریدون مشیری؛ سپس مصاحبه‌های فرهنگی.</li>
 <li><strong>۱۳۸۱ تا ۱۳۸۳</strong> تأسیس مؤسسه و توسعهٔ سیستم مدیریت محتوای اختصاصی.</li>
-<li><strong>۱۳۸۵</strong> پندارنت و ایستگاه به عنوان برندگان سومین دورهٔ ذره‌بین طلایی معرفی شدند. گزارش هم‌زمان از پندار به‌عنوان رسانه‌ای با گزارش مستقل، پادکست و درگاه شخصی‌شونده یاد می‌کند.</li>
+<li><strong>۱۳۸۵</strong> پندارنت و ایستگاه به عنوان برندگان سومین دورهٔ ذره‌بین طلایی معرفی شدند؛ جایزهٔ ایران سئو (Iran SEO) با تمرکز بر دیده‌شدن در موتورهای جست‌وجو و معیارهای فنی سایت‌ها. گزارش هم‌زمان از پندار به‌عنوان رسانه‌ای با گزارش مستقل، پادکست و درگاه شخصی‌شونده یاد می‌کند.</li>
 <li><strong>۱۳۸۹</strong> گزارش منتشرشده دربارهٔ سومین جشنوارهٔ وب فارسی، پندار را برگزیدهٔ حوزهٔ فرهنگی معرفی کرده است.</li>
 </ul><p class="case-sources"><a href="https://emshabtv.blogspot.com/2006/09/pendarnet-istaghah.html">گزارش بهنام ناطقی، ۱۹ سپتامبر ۲۰۰۶</a> · <a href="https://www.sarkhat.com/fa/group/sthwuy/">بازنشر گفت‌وگو با بنیان‌گذار</a> · <a href="https://disna.blogfa.com/post/1608">گزارش جشنواره، ۱۳۸۹</a></p></div></section>
 <section id="podcast"><h2>پادکست پندار</h2><div class="prose">
@@ -472,7 +480,7 @@ PISHKHAN = f"""<div class="wrap page">
 {BACK}
 <h1>پیشخوان کتاب</h1>
 {logos("../../", "pishkhan", "pendar", "cheshmeh", "rasht-municipality", "maktab-tehran")}
-<p class="meta">پروژه‌ای از پندار</p>
+<p class="meta">پروژه‌ای از پندار؛ دریافت جایزهٔ ترویج کتاب</p>
 
 <section><h2>برنامهٔ ویدئویی</h2><div class="prose">
 <p>از نخستین برنامه‌های مستقل فرهنگی یوتیوب که داخل ایران ساخته شد. هر قسمت سه کتاب تازه را با حضور نویسنده یا شاعرش معرفی می‌کرد. در ۱۳۹۰ با همکاری نشر چشمه منتشر می‌شد. برنامه را با <strong>مهران افشارنادری</strong> می‌ساختم. روایت‌های منتشرشدهٔ نویسندگان در تیر و مهر ۱۳۹۰، دو قسمت «خوان یازدهم» و «خوان هفدهم» را مستند می‌کنند.</p>
@@ -529,6 +537,30 @@ READING = f"""<div class="wrap page">
 <div class="case-facts"><div><strong>۱۳۹۴</strong><span>نسخهٔ پژوهشی</span></div><div><strong>۱۳۹۶</strong><span>انتشار کتاب</span></div><div><strong>۹۲</strong><span>صفحه</span></div></div>
 <section><h2>محورهای پژوهش</h2><div class="prose"><ul class="dots"><li>داده‌کاوی، نشر و چرخهٔ اقتصادی کتاب در بسترهای دیجیتال</li><li>تجربه‌های جهانی و تاریخ شبکه‌های اجتماعی فارسی</li><li>ترویج هدفمند و شناخت مخاطب</li><li>بازاریابی دیجیتال، شبکه‌های کتاب‌محور و Goodreads</li><li>پیشنهادهای اجرایی: جست‌وجو، رویداد آنلاین، ویدئو، خبرنامه و مدیریت موجودی</li></ul></div></section>
 <section><h2>شناسنامه و مدارک</h2><div class="prose"><p>پژوهش اولیه در ۱۳۹۴ در چارچوب دفتر مطالعات فرهنگی و کتابخوانی و برنامه‌ریزی وزارت فرهنگ و ارشاد اسلامی تهیه شد. کتاب در ۱۸ مهر ۱۳۹۶ توسط خانه کتاب منتشر شده است؛ ویراستار مهدی حشمتی، زیر نظر علی‌اصغر سیدآبادی.</p><p dir="ltr">ISBN: 978-600-222-405-7</p><p class="case-sources"><a href="https://samanketab.roshdmag.ir/fa/news/2785/">خبر و معرفی کتاب</a> · <a href="https://www.bookdiplo.org/IR/authority-%D8%AA%D8%B1%D9%88%DB%8C%D8%AC%20%D9%85%D8%B7%D8%A7%D9%84%D8%B9%D9%87">رکورد کتاب‌شناختی</a></p><p><a href="../../projects/pishkhan/">پروژهٔ مرتبط: پیشخوان کتاب</a></p></div></section></div>"""
+
+WEBSITES = f"""<div class="wrap page">
+{BACK}
+<h1>طراحی، راه‌اندازی و مدیریت وب‌سایت</h1>
+<p class="intro">از وب‌سایت شخصی تا رسانهٔ خبری، فروشگاه آنلاین و سامانهٔ رویداد. تجربهٔ کار حرفه‌ای با وب از سال‌های نخست وب فارسی، و همراهی در چرخهٔ طراحی، راه‌اندازی و مدیریت محتوا.</p>
+<div class="actions"><a class="btn dark" href="{TG}">گفت‌وگو دربارهٔ پروژهٔ شما</a></div>
+<section><h2>خدمات</h2><div class="prose"><ul class="shops">
+<li><strong>طراحی</strong> شناخت مخاطب و هدف، معماری اطلاعات، هویت بصری و تجربهٔ کاربری موبایل و دسکتاپ.</li>
+<li><strong>راه‌اندازی</strong> پیاده‌سازی وب‌سایت، ساختار انتشار محتوا و امکانات موردنیاز، آماده‌سازی دامنه و انتشار.</li>
+<li><strong>مدیریت و توسعه</strong> مدیریت محتوا و به‌روزرسانی، توسعهٔ تدریجی ساختار و بهبود دیده‌شدن در موتورهای جست‌وجو، متناسب با توافق پروژه.</li>
+</ul></div></section>
+<section><h2>نمونه‌کارهای منتخب</h2><div class="prose"><p>نقش من در اغلب این پروژه‌ها طراحی، راه‌اندازی و مدیریت وب‌سایت بوده است، با همکاری تیم‌های متفاوت در هر پروژه.</p>
+<ul class="case-timeline">
+<li><strong>۱۳۸۰</strong><h3>جمال رحمتی</h3><p>وب‌سایت شخصی.</p></li>
+<li><strong>۱۳۸۱</strong><h3>اردشیر رستمی</h3><p>وب‌سایت شخصی.</p></li>
+<li><strong>۱۳۸۲</strong><h3>خبرگزاری اقتصادی ایران</h3><p>وب‌سایت رسانهٔ خبری اقتصادی.</p></li>
+<li><strong>۱۳۸۵–۱۳۸۶</strong><h3><a href="../../projects/#asia">روزنامهٔ آسیا</a></h3>{logos("../../", "asia")}<p>راه‌اندازی و مدیریت نسخه‌های فارسی و انگلیسی.</p></li>
+<li><strong>۱۳۹۳</strong><h3>هفتهٔ فناوری اطلاعات و ارتباطات پارسی‌زبانان</h3><p>وب‌سایت رویداد.</p></li>
+<li><strong>۱۳۹۴</strong><h3>کتاب‌فروشی آنلاین آی‌چشمه</h3>{logos("../../", "cheshmeh")}<p>طراحی و راه‌اندازی فروشگاه آنلاین با نشر چشمه.</p></li>
+<li><strong>۱۴۰۵</strong><h3><a href="https://kermancsr.ir/">سومین همایش و نمایشگاه ملی مسئولیت اجتماعی و حاکمیت شرکتی در صنایع و معادن</a></h3><p>وب‌سایت رویداد، معرفی برنامه و برگزارکنندگان و سامانهٔ ثبت‌نام و پیگیری درخواست‌ها.</p></li>
+</ul></div></section>
+<section><h2>تجربهٔ مرتبط</h2><div class="prose"><p><a href="../../projects/pendar/">پندار</a> در سال ۱۳۸۵ برندهٔ جایزهٔ ذره‌بین طلایی، با تمرکز بر سئو و معیارهای فنی وب شد. <a href="https://emshabtv.blogspot.com/2006/09/pendarnet-istaghah.html">گزارش هم‌زمان</a>. همچنین در جشنواره‌های وبلاگ‌نویسی و وب و موبایل تجربهٔ داوری داشته‌ام.</p></div></section>
+<section><h2>درخواست همکاری</h2><div class="prose"><p>برای شروع، نوع وب‌سایت، هدف اصلی، مخاطب و امکاناتی را که لازم دارید در پیام بفرستید. بر اساس نیاز پروژه، دامنهٔ کار و شیوهٔ همکاری را مشخص می‌کنیم.</p><div class="actions"><a class="btn dark" href="{TG}">ارسال درخواست در تلگرام</a></div></div></section>
+</div>"""
 
 VPAGE = f"""<div class="wrap page list" data-list>
 <h1>ویدئوها</h1>
@@ -812,6 +844,7 @@ for path, title, desc, body in [
     ("projects/pendar/", "پندار؛ سایت، پادکست و مؤسسه | نیما افشارنادری", "پندار از ۱۳۷۹: سایت فرهنگی‌هنری پندارنت، پادکست پندار، مؤسسهٔ فرهنگی هنری پندار و شب ادبیات افغانستان.", PENDAR),
     ("projects/graffiti/", "گرافیتی‌ها | نیما افشارنادری", "عکس‌های نیما افشارنادری از گرافیتی‌ها و دیوارنوشته‌های تهران، ۱۳۸۵ و ۱۳۸۶، و نمایشگاه گروهی گرافیتی ایرانی.", GRAFFITI),
     ("social-responsibility/unesco/", "همکاری با یونسکو؛ آموزش روزنامه‌نگاری در مدرسه | نیما افشارنادری", "کارگاه روزنامه‌دیواری در ۱۲ مدرسهٔ تهران، ۱۳۸۸؛ پروژهٔ مؤسسهٔ پندار با همکاری یونسکو و آموزش و پرورش، همراه با گزارش و کتابچهٔ راهنما.", UNESCO),
+    ("projects/websites/", "طراحی، راه‌اندازی و مدیریت وب‌سایت | نیما افشارنادری", "خدمات طراحی، راه‌اندازی و مدیریت سایت‌های رسانه‌ای، شخصی، فروشگاه آنلاین و رویداد؛ نمونه‌کارها از ۱۳۸۰ تا ۱۴۰۵.", WEBSITES),
     ("projects/badbadak/", "بادبادک | نیما افشارنادری", "برنامهٔ ویدئویی سبک زندگی و وب‌سایت بادبادک؛ پرونده و آرشیو تاریخی.", BADBADAK),
     ("projects/reading-research/", "ظرفیت‌های شبکه‌های اجتماعی برای ترویج کتابخوانی | نیما افشارنادری", "پروندهٔ پژوهش و کتاب منتشرشده توسط خانه کتاب در ۱۳۹۶.", READING),
     ("social-responsibility/isar/", "کمپین ایثار | نیما افشارنادری", "پروندهٔ طراحی و اجرای رسانه‌ای کمپین ایثار با همکاری شهرداری تهران در ۱۳۹۳ و ۱۳۹۴.", ISAR),
@@ -839,6 +872,7 @@ U = "../"
 SITEMS = [
     sitem("پروژه", "هات‌داگ رترو", U + "projects/retro/", "رستورانی ۱۶ صندلی در نوشهر، از ایده تا اجرا", RETRO),
     sitem("پروژه", "پندار", U + "projects/pendar/", "سایت فرهنگی‌هنری، پادکست و مؤسسه", PENDAR),
+    sitem("خدمات", "طراحی، راه‌اندازی و مدیریت وب‌سایت", U + "projects/websites/", "خدمات و نمونه‌کارهای حرفه‌ای وب", WEBSITES),
     sitem("پروژه", "روزنامهٔ آسیا", U + "projects/#asia", "راه‌اندازی و مدیریت وب‌سایت فارسی و انگلیسی، ۱۳۸۵ تا ۱۳۸۶", part(PROJECTS, "asia")),
     sitem("پروژه", "پیشخوان کتاب", U + "projects/pishkhan/", "برنامهٔ ویدئویی، صفحهٔ کتاب و سه فروشگاه", PISHKHAN),
     sitem("پروژه", "گرافیتی‌ها", U + "projects/graffiti/", "عکس‌هایی از دیوارنوشته‌های تهران", GRAFFITI),
@@ -870,4 +904,4 @@ nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="i
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url><url><loc>{ORIGIN}/projects/badbadak/</loc></url><url><loc>{ORIGIN}/projects/reading-research/</loc></url><url><loc>{ORIGIN}/social-responsibility/isar/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url><url><loc>{ORIGIN}/projects/websites/</loc></url><url><loc>{ORIGIN}/projects/badbadak/</loc></url><url><loc>{ORIGIN}/projects/reading-research/</loc></url><url><loc>{ORIGIN}/social-responsibility/isar/</loc></url></urlset>\n', "utf-8")
