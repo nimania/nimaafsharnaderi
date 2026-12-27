@@ -246,3 +246,6 @@ button.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [data-search] [role=status]{min-height:2em}
 .diner-find{max-width:760px;border-top:1px solid var(--line);margin-top:8px;padding-top:18px}
 @media(max-width:860px){.top .wrap{position:relative}.top .find-link{position:absolute;inset-inline-end:20px;top:12px}}
+
+/* Publication institution mark, next to the research title. */
+.publication-mark{display:grid;grid-template-columns:minmax(0,1fr) clamp(48px,8vw,66px);align-items:center;gap:12px}.publication-mark img{display:block;width:100%;height:auto;max-height:88px;object-fit:contain}.publication-mark h2,.publication-mark h3{margin:0;min-width:0}
