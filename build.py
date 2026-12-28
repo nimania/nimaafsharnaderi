@@ -241,6 +241,7 @@ ABOUT = f"""<div class="wrap page">
 <li><h3>یوتیوب</h3><p>هر روز در <a href="{YT}">کانالم</a> خبر، تحلیل و جان کلام منتشر می‌کنم. نسخهٔ صوتی‌شان در <a href="https://shows.acast.com/audio-novel">پادکست</a> هست.</p></li>
 <li><h3>نیما داینر</h3><p>دربارهٔ رستوران‌داری <a href="{N}/library/">کتاب</a> می‌نویسم و به صاحبان رستوران و کافه <a href="{N}/consultation/">مشاوره</a> می‌دهم.</p></li>
 <li><h3>مشکی مدیا</h3><p>ری‌کپ سریال‌های ترکی و تحلیل ریتینگ روزانهٔ آن‌ها. <a href="../projects/#meshki">شرح</a></p></li>
+<li><h3>همایش ملی مسئولیت اجتماعی و حاکمیت شرکتی کرمان</h3><p>۱۴۰۵؛ مدیر تولید محتوا و مسئول طراحی، راه‌اندازی و مدیریت وب‌سایت رسمی سومین دورهٔ همایش و نمایشگاه. <a href="../projects/#kerman-csr">شرح فعالیت</a> · <a href="https://kermancsr.ir/?organizers=1">معرفی رسمی تیم اجرایی</a></p></li>
 <li><h3>یادداشت و جدول</h3><p>برای روزنامهٔ پیام ما یادداشت می‌نویسم و جدول کلمات متقاطع طراحی می‌کنم. <a href="../jadval/">نمونه و سفارش</a></p>{logos("../", "payam-ma")}</li>
 </ul></div></section>
 
@@ -288,7 +289,7 @@ ABOUT = f"""<div class="wrap page">
 MAP = (ROOT / "map-iran.svg.html").read_text("utf-8")
 PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
-<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#asia">روزنامهٔ آسیا</a></li><li><a href="../projects/websites/">طراحی و مدیریت وب‌سایت</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
+<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#asia">روزنامهٔ آسیا</a></li><li><a href="#kerman-csr">همایش کرمان</a></li><li><a href="../projects/websites/">طراحی و مدیریت وب‌سایت</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
 
 <section id="retro"><h2><a href="../projects/retro/">هات‌داگ رترو</a></h2><div class="prose">
 {logos("../", "retro")}
@@ -321,6 +322,13 @@ PROJECTS = f"""<div class="wrap page">
 <p>مسئول راه‌اندازی و مدیریت وب‌سایت روزنامهٔ اقتصادی آسیا در دو نسخهٔ فارسی و انگلیسی بودم.</p>
 <p>این همکاری در دورهٔ سردبیری ایرج جمشیدی و با همراهی آیدین جمشیدی انجام شد.</p>
 <h3>همکاران پروژه</h3><ul class="shops"><li><strong>مدیر فنی:</strong> امین رجایی</li><li><strong>بخش انگلیسی:</strong> سحر اکبریان</li><li><strong>تحریریه:</strong> آرمان اسلامبولچی و مهدی رشیدی</li></ul>
+</div></section>
+
+<section id="kerman-csr"><h2>سومین همایش و نمایشگاه ملی مسئولیت اجتماعی و حاکمیت شرکتی در صنایع و معادن</h2><div class="prose">
+<p class="meta">کرمان، ۱۴۰۵. مدیر تولید محتوا</p>
+<p>طراحی، راه‌اندازی و مدیریت وب‌سایت رسمی همایش، معماری اطلاعات و سامان‌دهی محتوای برنامه‌ها، کارگاه‌ها، بازدیدهای میدانی و نمایشگاه؛ توسعهٔ سامانهٔ ثبت‌نام و پیگیری متقاضیان.</p>
+<p>در این پروژه، اطلاعات رویداد، معرفی سخنرانان و برگزارکنندگان و فرم‌های مستقل حضور و نمایشگاه در یک سامانهٔ عمومی یکپارچه شده‌اند.</p>
+<p><a href="https://kermancsr.ir/">وب‌سایت رسمی همایش</a> · <a href="https://kermancsr.ir/?organizers=1">معرفی رسمی تیم اجرایی</a> · <a href="../projects/websites/">نمونه‌کارهای وب</a></p>
 </div></section>
 
 <section id="websites"><h2><a href="../projects/websites/">طراحی، راه‌اندازی و مدیریت وب‌سایت</a></h2><div class="prose"><p>تجربهٔ بیش از دو دهه در پروژه‌های شخصی، رسانه‌ای، فروشگاهی و رویدادی؛ از طراحی تا راه‌اندازی و مدیریت، متناسب با نیاز پروژه.</p><p><a href="../projects/websites/">خدمات و هفت نمونه‌کار</a></p></div></section>
@@ -561,7 +569,7 @@ WEBSITES = f"""<div class="wrap page">
 <li><strong>۱۳۸۵–۱۳۸۶</strong><h3><a href="../../projects/#asia">روزنامهٔ آسیا</a></h3>{logos("../../", "asia")}<p>راه‌اندازی و مدیریت نسخه‌های فارسی و انگلیسی.</p></li>
 <li><strong>۱۳۹۳</strong><h3>هفتهٔ فناوری اطلاعات و ارتباطات پارسی‌زبانان</h3><p>وب‌سایت رویداد.</p></li>
 <li><strong>۱۳۹۴</strong><h3>کتاب‌فروشی آنلاین آی‌چشمه</h3>{logos("../../", "cheshmeh")}<p>طراحی و راه‌اندازی فروشگاه آنلاین با نشر چشمه.</p></li>
-<li><strong>۱۴۰۵</strong><h3><a href="https://kermancsr.ir/">سومین همایش و نمایشگاه ملی مسئولیت اجتماعی و حاکمیت شرکتی در صنایع و معادن</a></h3><p>وب‌سایت رویداد، معرفی برنامه و برگزارکنندگان و سامانهٔ ثبت‌نام و پیگیری درخواست‌ها.</p></li>
+<li><strong>۱۴۰۵</strong><h3><a href="https://kermancsr.ir/">سومین همایش و نمایشگاه ملی مسئولیت اجتماعی و حاکمیت شرکتی در صنایع و معادن</a></h3><p>طراحی، راه‌اندازی و مدیریت وب‌سایت رسمی رویداد؛ معرفی برنامه و برگزارکنندگان، سامانهٔ ثبت‌نام حضور، کارگاه و نمایشگاه و پیگیری متقاضیان. همچنین مدیر تولید محتوای همایش. <a href="../../projects/#kerman-csr">شرح فعالیت</a></p></li>
 </ul></div></section>
 <section><h2>تجربهٔ مرتبط</h2><div class="prose"><p><a href="../../projects/pendar/">پندار</a> در سال ۱۳۸۵ برندهٔ جایزهٔ ذره‌بین طلایی، با تمرکز بر سئو و معیارهای فنی وب شد. <a href="https://emshabtv.blogspot.com/2006/09/pendarnet-istaghah.html">گزارش هم‌زمان</a>. همچنین در جشنواره‌های وبلاگ‌نویسی و وب و موبایل تجربهٔ داوری داشته‌ام.</p></div></section>
 <section><h2>درخواست همکاری</h2><div class="prose"><p>برای شروع، نوع وب‌سایت، هدف اصلی، مخاطب و امکاناتی را که لازم دارید در پیام بفرستید. بر اساس نیاز پروژه، دامنهٔ کار و شیوهٔ همکاری را مشخص می‌کنیم.</p><div class="actions"><a class="btn dark" href="{TG}">ارسال درخواست در تلگرام</a></div></div></section>
@@ -591,6 +599,12 @@ WPAGE = f"""<div class="wrap page list" data-list>
 SOCIAL = f"""<div class="wrap page">
 <h1>مسئولیت اجتماعی</h1>
 <p class="intro">پروژه‌هایی که در آن‌ها رسانه وسیلهٔ آموزش و مشارکت بوده است.</p>
+
+<section id="kerman-csr"><h2>همایش ملی مسئولیت اجتماعی و حاکمیت شرکتی کرمان</h2><div class="prose">
+<p class="meta">۱۴۰۵. مدیر تولید محتوا</p>
+<p>همکاری در سومین دورهٔ همایش و نمایشگاه ملی صنایع و معادن، با تمرکز بر تولید محتوا و توسعهٔ زیرساخت اطلاع‌رسانی و ثبت‌نام رویداد.</p>
+<p><a href="../projects/#kerman-csr">شرح فعالیت</a> · <a href="https://kermancsr.ir/">وب‌سایت رسمی</a></p>
+</div></section>
 
 <section id="school"><h2><a href="../social-responsibility/unesco/">همکاری با یونسکو</a></h2><div class="prose">
 {logos("../", "unesco", "pendar")}
