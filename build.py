@@ -771,7 +771,7 @@ DOKAN = """<div class="dokan">
   </div>
 </div>"""
 (ROOT / "dokan").mkdir(exist_ok=True)
-(ROOT / "dokan/index.html").write_text(shell("dokan/", "دکان نیما | اقتصاد فروش و رفتار مشتری", "دکان نیما، رسانهٔ نیما افشارنادری دربارهٔ اقتصاد رفتاری، فروش، خرده‌فروشی، رفتار مشتری، بازاریابی و توجه برای مغازه‌ها، فروشگاه‌های آنلاین و برندها.", DOKAN, up="../").replace("</head>", '<link rel="stylesheet" href="../assets/dokan.css">\\n</head>').replace(ORIGIN + "/assets/og.jpg", ORIGIN + "/assets/dokan-portrait.webp").replace('content="#1b1c1e"', 'content="#063b2c"'), "utf-8")
+(ROOT / "dokan/index.html").write_text(shell("dokan/", "دکان نیما | اقتصاد فروش و رفتار مشتری", "دکان نیما، رسانهٔ نیما افشارنادری دربارهٔ اقتصاد رفتاری، فروش، خرده‌فروشی، رفتار مشتری، بازاریابی و توجه برای مغازه‌ها، فروشگاه‌های آنلاین و برندها.", DOKAN, up="../").replace("</head>", '<link rel="stylesheet" href="../assets/dokan.css">\n</head>').replace(ORIGIN + "/assets/og.jpg", ORIGIN + "/assets/dokan-portrait.webp").replace('content="#1b1c1e"', 'content="#063b2c"'), "utf-8")
 
 person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
     "@type": "Person", "name": "نیما افشارنادری", "alternateName": "Nima Afshar Naderi", "jobTitle": ROLE,
