@@ -201,6 +201,7 @@ HOME = f"""<section class="hero"><div class="wrap">
 <h2>صفحه‌ها</h2>
 <ul class="dir">
 <li id="books"><a href="ketab/"><h3>کتاب‌ها</h3><p>عکاسی، ترجمه، پژوهش و کتاب‌های رستوران‌داری</p></a></li>
+<li><a href="dokan/"><h3>دکان نیما</h3><p>اقتصاد فروش، رفتار مشتری و بازاریابی</p></a></li>
 <li id="projects"><a href="projects/"><h3>پروژه‌ها</h3><p>هات‌داگ رترو، پندار، پیشخوان کتاب، مستند، نقاشی و گرافیتی</p></a></li>
 <li><a href="writing/"><h3>نوشته‌ها</h3><p>یادداشت‌ها، نکته‌ها و نقد رستوران و کافه</p></a></li>
 <li id="social"><a href="social-responsibility/"><h3>مسئولیت اجتماعی</h3><p>همکاری با یونسکو، کمپین ایثار و ترویج کتاب‌خوانی</p></a></li>
@@ -276,7 +277,9 @@ ABOUT = f"""<div class="wrap page">
 MAP = (ROOT / "map-iran.svg.html").read_text("utf-8")
 PROJECTS = f"""<div class="wrap page">
 <h1>پروژه‌ها</h1>
-<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
+<nav class="index" aria-label="فهرست پروژه‌ها"><ul><li><a href="../dokan/">دکان نیما</a></li><li><a href="#retro">هات‌داگ رترو</a></li><li><a href="#meshki">مشکی مدیا</a></li><li><a href="#pendar">پندار</a></li><li><a href="#pishkhan">پیشخوان کتاب</a></li><li><a href="#badbadak">بادبادک</a></li><li><a href="#documentary">مستندسازی</a></li><li><a href="#consulting">مشاوره</a></li><li><a href="#painting">نقاشی و طراحی</a></li><li><a href="#graffiti">گرافیتی‌ها</a></li><li><a href="../jadval/">جدول و سرگرمی</a></li></ul></nav>
+
+<section id="dokan"><h2><a href="../dokan/">دکان نیما</a></h2><div class="prose"><p>اقتصاد فروش و رفتارشناسی خرید و توجه برای همه؛ از مغازه‌ها تا فروشگاه‌های آنلاین و صاحبان پیج.</p><p><a href="../dokan/">صفحهٔ دکان نیما ←</a></p></div></section>
 
 <section id="retro"><h2><a href="../projects/retro/">هات‌داگ رترو</a></h2><div class="prose">
 {logos("../", "retro")}
@@ -728,6 +731,48 @@ NAMEH = f"""<div class="wrap page">
 </div></section>
 </div>"""
 
+DOKAN = """<div class="dokan">
+  <div class="dk-shop">
+    <div class="dk-awning" aria-hidden="true"></div>
+    <div class="dk-wrap dk-hero">
+      <div class="dk-copy">
+        <p class="dk-brand">دکان نیما <span> | اقتصاد فروش</span></p>
+        <h1>چرا وایمیستن،<br> چرا می‌خرن؟</h1>
+        <p class="dk-lead">پشت‌صحنهٔ خرید، فروش و توجه؛ از مغازهٔ سر کوچه تا فروشگاه آنلاین و برندهای بزرگ. با نیما افشارنادری، اقتصاد رفتاری را به تصمیم‌های واقعی کسب‌وکار وصل می‌کنیم.</p>
+        <div class="dk-actions"><a class="dk-btn dk-primary" href="https://instagram.com/nima.dokan">دنبال کردن در اینستاگرام <span aria-hidden="true">←</span></a><a class="dk-btn dk-secondary" href="#dk-topics">موضوعات دکان</a></div>
+      </div>
+      <figure class="dk-portrait"><img src="../assets/dokan-portrait.webp" alt="پرترهٔ طراحی‌شدهٔ نیما افشارنادری با کلاه زیتونی" width="720" height="720" fetchpriority="high"><figcaption>نیما افشارنادری <small>روزنامه‌نگار و تحلیلگر رفتار و استراتژی</small></figcaption></figure>
+    </div>
+  </div>
+  <div class="dk-wrap">
+    <section class="dk-block" id="dk-topics">
+      <h2>از اینجا شروع کن</h2>
+      <p class="dk-intro">سه موضوع آغازین دکان؛ یک رفتار روزمره، یک سؤال برای خریدار و یک نکته برای فروشنده.</p>
+      <div class="dk-cards">
+        <article class="dk-card"><span class="dk-tag">وفاداری مشتری</span><h3>دو تا مهر الکی</h3><p>چرا کارتی که چند مهر از قبل دارد، می‌تواند احتمال بازگشت مشتری را بیشتر کند؟</p></article>
+        <article class="dk-card"><span class="dk-tag">اثر قیمت صفر</span><h3>مفتش گرونه</h3><p>چرا کلمهٔ «رایگان» گاهی ما را به انتخابی می‌کشاند که در نهایت به‌صرفه نیست؟</p></article>
+        <article class="dk-card"><span class="dk-tag">تأیید اجتماعی و توجه</span><h3>به هیچی نگاه کن</h3><p>آیا توجه دیگران می‌تواند توجه ما را جلب کند، حتی پیش از اینکه بدانیم موضوع چیست؟</p></article>
+      </div>
+      <p><a class="dk-link" href="https://instagram.com/nima.dokan">ویدئوهای دکان در اینستاگرام ←</a></p>
+    </section>
+    <section class="dk-block dk-audience">
+      <h2>هر پیج یک دکان است.</h2>
+      <div class="dk-cards">
+        <article><h3>برای خریدارها</h3><p>رفتار خودمان را بشناسیم و آگاهانه‌تر انتخاب کنیم.</p></article>
+        <article><h3>برای فروشنده‌ها</h3><p>بفهمیم چه چیزی اعتماد، توجه و خرید دوباره می‌سازد.</p></article>
+        <article><h3>برای برندها و صاحبان پیج</h3><p>به جای تکیه بر حدس، تجربهٔ مشتری را بهتر طراحی کنیم.</p></article>
+      </div>
+    </section>
+    <section class="dk-collab" id="dk-collab">
+      <div><h2>با دکان همکاری کنیم؟</h2><p>اگر صاحب مغازه، فروشگاه آنلاین یا برند هستید و برای فروش، رفتار مشتری یا یک همکاری محتوایی مسئله‌ای دارید، درباره‌اش گفت‌وگو کنیم.</p></div>
+      <a class="dk-btn dk-primary" href="https://t.me/nimaafsharnaderi">گفت‌وگو با نیما ←</a>
+    </section>
+    <section class="dk-sister"><p><strong>صنعت غذا و رستوران‌داری؟</strong> نیما داینر رسانهٔ تخصصی مدیریت رستوران و کافه است.</p><a class="dk-link" href="https://nimania.net/diner/">رفتن به نیما داینر ←</a></section>
+  </div>
+</div>"""
+(ROOT / "dokan").mkdir(exist_ok=True)
+(ROOT / "dokan/index.html").write_text(shell("dokan/", "دکان نیما | اقتصاد فروش و رفتار مشتری", "دکان نیما، رسانهٔ نیما افشارنادری دربارهٔ اقتصاد رفتاری، فروش، خرده‌فروشی، رفتار مشتری، بازاریابی و توجه برای مغازه‌ها، فروشگاه‌های آنلاین و برندها.", DOKAN, up="../").replace("</head>", '<link rel="stylesheet" href="../assets/dokan.css">\\n</head>').replace(ORIGIN + "/assets/og.jpg", ORIGIN + "/assets/dokan-portrait.webp").replace('content="#1b1c1e"', 'content="#063b2c"'), "utf-8")
+
 person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
     "@type": "Person", "name": "نیما افشارنادری", "alternateName": "Nima Afshar Naderi", "jobTitle": ROLE,
     "url": ORIGIN + "/", "image": ORIGIN + "/assets/portrait.webp",
@@ -808,4 +853,4 @@ nf = '<div class="wrap page"><h1>این صفحه پیدا نشد</h1><p class="i
 # صفحهٔ ۴۰۴ در هر عمقی نشان داده می‌شود؛ پس نشانی‌هایش کامل است
 base = ORIGIN + "/"
 (ROOT / "404.html").write_text(shell("404.html", "صفحه پیدا نشد | نیما افشارنادری", "صفحه پیدا نشد.", nf.replace('href="./"', f'href="{base}"'), up=base, index=False), "utf-8")
-(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{ORIGIN}/</loc></url><url><loc>{ORIGIN}/about/</loc></url><url><loc>{ORIGIN}/videos/</loc></url><url><loc>{ORIGIN}/writing/</loc></url><url><loc>{ORIGIN}/ketab/</loc></url><url><loc>{ORIGIN}/projects/</loc></url><url><loc>{ORIGIN}/dokan/</loc></url><url><loc>{ORIGIN}/projects/retro/</loc></url><url><loc>{ORIGIN}/projects/pendar/</loc></url><url><loc>{ORIGIN}/projects/pishkhan/</loc></url><url><loc>{ORIGIN}/projects/graffiti/</loc></url><url><loc>{ORIGIN}/social-responsibility/unesco/</loc></url><url><loc>{ORIGIN}/jadval/</loc></url><url><loc>{ORIGIN}/nameh/</loc></url><url><loc>{ORIGIN}/social-responsibility/</loc></url><url><loc>{ORIGIN}/social-responsibility/report-2010/</loc></url></urlset>\n', "utf-8")
